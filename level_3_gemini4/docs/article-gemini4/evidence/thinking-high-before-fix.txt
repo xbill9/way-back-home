@@ -1,0 +1,8 @@
+# Captured 2026-12-06 15:12 from the backend log (scan_accuracy.py --rounds 1, THINKING_LEVEL=HIGH,
+# gemini-4-live, ADK 2.16.0 + adk_patches, tools declared with response_scheduling=SILENT, i.e.
+# NON_BLOCKING + SILENT). Copied verbatim from the terminal: the log file itself was overwritten by
+# the re-run after the fix (server-gemini-4-live-thinking-high.log). 17 lines matched error|1007|1008;
+# the scan client got no reply and exited with "ConnectionClosedError: no close frame received or sent".
+2026-12-06 15:12:35,400 - ERROR - APIError in live flow: 1007 None. Function response scheduling is not supported for this model.
+2026-12-06 15:12:35,401 - ERROR - Root node biometric_agent failed.
+websockets.exceptions.ConnectionClosedError: received 1007 (invalid frame payload data) Function response scheduling is not supported for this model.; then sent 1007 (invalid frame payload data) Function response scheduling is not supported for this model.

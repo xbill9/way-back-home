@@ -12,6 +12,7 @@ from .live_models import (
     build_live_model,
     get_model_id,
     is_gemini_4_live,
+    thinks_deeply,
 )
 
 load_dotenv()
@@ -121,6 +122,16 @@ MODEL_ID = get_model_id()
 # from this copy.)
 def _tool_scheduling_mode(model_id: str) -> str:
     mode = os.getenv("SCHEDULING", "").strip().upper()
+    if thinks_deeply(model_id):
+        # Deeper thinking refuses function response scheduling outright (1007 at
+        # setup), so SCHEDULING cannot apply; see live_models.thinks_deeply().
+        if mode:
+            print(
+                f"WARNING: SCHEDULING={mode} ignored: THINKING_LEVEL above MINIMAL "
+                "refuses function response scheduling",
+                file=sys.stderr,
+            )
+        return ""
     if not mode and is_gemini_4_live(model_id):
         mode = "SILENT"
     return mode if mode in ("SILENT", "WHEN_IDLE", "INTERRUPT") else ""
@@ -148,6 +159,13 @@ def _build_tools(model_id: str = MODEL_ID) -> list[FunctionTool]:
     # Measured, 10 scans: exactly 1 call per scan, 10/10 spoken, 10/10 correct,
     # confirmation at 1.73s median / 2.21s worst -- against 18 calls and 2.90s
     # worst under BLOCKING, and matching 3.1's one-call-per-scan discipline.
+    # Deeper thinking requires NON_BLOCKING declarations instead. (In ADK 2.16 a
+    # tool with response_scheduling set is also declared NON_BLOCKING, so the
+    # SILENT default is NON_BLOCKING + SILENT.)
+    if thinks_deeply(model_id):
+        for tool in tools:
+            tool.behavior = types.Behavior.NON_BLOCKING
+        return tools
     mode = _tool_scheduling_mode(model_id)
     if mode:
         for tool in tools:

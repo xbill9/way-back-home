@@ -1,0 +1,16 @@
+# 2026-12-06  google-genai 3.7.0
+default client api_version: v1
+default client models.list(): 28 models, 0 with 'live' in the name
+
+v1beta client, supported_actions containing bidiGenerateContent: 11
+models/gemini-2.5-flash-native-audio-latest          Gemini 2.5 Flash Native Audio Latest  in=131072 out=8192
+models/gemini-2.5-flash-native-audio-preview-09-2025 Gemini 2.5 Flash Native Audio Preview 09-2025  in=131072 out=8192
+models/gemini-2.5-flash-native-audio-preview-12-2025 Gemini 2.5 Flash Native Audio Preview 12-2025  in=131072 out=8192
+models/gemini-3.1-flash-live-preview                 Gemini 3.1 Flash Live Preview  in=131072 out=65536
+models/gemini-3.5-live-translate-preview             Gemini 3.5 Live Translate Preview  in=16384 out=32768
+models/gemini-3.5-transcribe-live                    Gemini 3.5 Transcribe Live  in=131072 out=65536
+models/gemini-3.8-live                               Gemini 3.8 Live  in=131072 out=65536
+models/gemini-3.8-live-extended-thinking             Gemini 3.8 Live Extended Thinking  in=131072 out=65536
+models/gemini-4-live                                 Gemini 4 Live  in=131072 out=65536
+models/gemini-4-live-translate                       Gemini 4 Live Translate  in=16384 out=32768
+models/gemini-robotics-er-2-streaming-preview        Gemini Robotics-ER 2 Streaming Preview  in=131072 out=65536

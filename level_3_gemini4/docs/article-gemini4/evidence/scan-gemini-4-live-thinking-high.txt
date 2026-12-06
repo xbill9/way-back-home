@@ -1,0 +1,12 @@
+  custom              digit 1: OK       reported=1 latency=3.55s  speech="let me scan that gesture for you."
+  custom              digit 2: OK       reported=2 latency=2.13s  speech="let me check that gesture. two digits."
+  custom              digit 3: OK       reported=3 latency=2.88s  speech="analyzing the hand gesture."
+  custom              digit 4: OK       reported=4 latency=2.37s  speech="checking the gesture now."
+  custom              digit 5: OK       reported=5 latency=2.53s  speech="checking the gesture now."
+
+condition               hits     p50    p90         up      down  outcome
+--------------------------------------------------------------------------------------
+custom               5/5 ##########   2.53s  3.55s   128.7kb   85.8kb  clean
+
+mean uplink 128.7 kbit/s, downlink 85.8 kbit/s; video frame 16183 bytes at 1.0 FPS
+wrote docs/article-gemini4/evidence/scan-gemini-4-live-thinking-high.json

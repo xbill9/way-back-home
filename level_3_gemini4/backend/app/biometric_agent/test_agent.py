@@ -58,6 +58,33 @@ class TestBiometricAgent(unittest.TestCase):
                     f"{model} / {tool.name}",
                 )
 
+    def test_deeper_thinking_gets_non_blocking_and_no_scheduling(self):
+        """THINKING_LEVEL above MINIMAL refuses response scheduling outright.
+
+        Measured 2026-12-06: THINKING_LEVEL=HIGH with the SILENT default closed
+        every session at setup with `1007 Function response scheduling is not
+        supported for this model.` The docs require NON_BLOCKING declarations
+        in that mode, and SCHEDULING cannot override it.
+        """
+        from unittest import mock
+
+        for level in ("LOW", "MEDIUM", "HIGH"):
+            env = {"THINKING_LEVEL": level, "SCHEDULING": "SILENT"}
+            with self.subTest(level=level), mock.patch.dict(os.environ, env):
+                for tool in _build_tools("models/gemini-4-live"):
+                    self.assertIsNone(tool.response_scheduling, tool.name)
+                    self.assertEqual(tool.behavior, types.Behavior.NON_BLOCKING)
+
+    def test_minimal_thinking_keeps_silent(self):
+        from unittest import mock
+
+        with mock.patch.dict(os.environ, {"THINKING_LEVEL": "minimal"}):
+            for tool in _build_tools("models/gemini-4-live"):
+                self.assertEqual(
+                    tool.response_scheduling, types.FunctionResponseScheduling.SILENT
+                )
+                self.assertIsNone(tool.behavior)
+
     def test_other_models_get_no_scheduling(self):
         """Everything else keeps BLOCKING, which is what level_3_new sends.
 

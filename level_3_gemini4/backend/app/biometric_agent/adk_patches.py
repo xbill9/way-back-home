@@ -34,6 +34,8 @@ added in a comment on 2026-12-06).
 
 from __future__ import annotations
 
+import os
+
 from google.adk.utils import model_name_utils
 
 _ORIGINAL_IS_GEMINI_3_X_LIVE = model_name_utils._is_gemini_3_x_live
@@ -49,7 +51,13 @@ def _is_gemini_3_x_or_later_live(model_string: str | None) -> bool:
 
 
 def apply() -> None:
-    """Rebind ADK's Live-generation check. Safe to call more than once."""
+    """Rebind ADK's Live-generation check. Safe to call more than once.
+
+    `ADK_PATCHES=0` skips it, for measuring what the patch changes; never set it
+    in a deployment.
+    """
+    if os.getenv("ADK_PATCHES", "1").strip() == "0":
+        return
     if model_name_utils._is_gemini_3_x_live is not _is_gemini_3_x_or_later_live:
         model_name_utils._is_gemini_3_x_live = _is_gemini_3_x_or_later_live
 

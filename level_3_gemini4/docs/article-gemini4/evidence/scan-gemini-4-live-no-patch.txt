@@ -1,0 +1,17 @@
+  custom              digit 1: WRONG    reported=3 latency=0.33s  speech="three digits."
+  custom              digit 2: WRONG    reported=3 latency=0.35s  speech="three digits."
+  custom              digit 3: OK       reported=3 latency=0.45s  speech="three digits."
+  custom              digit 4: WRONG    reported=3 latency=0.35s  speech="three digits."
+  custom              digit 5: WRONG    reported=2 latency=0.41s  speech="two digits."
+  custom              digit 1: WRONG    reported=5 latency=0.35s  speech="five digits."
+  custom              digit 2: WRONG    reported=4 latency=0.33s  speech="four digits."
+  custom              digit 3: WRONG    reported=1 latency=0.35s  speech="one digit."
+  custom              digit 4: WRONG    reported=3 latency=0.48s  speech="three digits."
+  custom              digit 5: WRONG    reported=4 latency=0.51s  speech="four digits."
+
+condition               hits     p50    p90         up      down  outcome
+--------------------------------------------------------------------------------------
+custom               1/10 #.........   0.35s  0.51s   128.7kb   32.2kb  9 wrong
+
+mean uplink 128.7 kbit/s, downlink 32.2 kbit/s; video frame 16183 bytes at 1.0 FPS
+wrote docs/article-gemini4/evidence/scan-gemini-4-live-no-patch.json

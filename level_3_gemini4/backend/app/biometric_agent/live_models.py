@@ -71,6 +71,22 @@ def supports_thinking(model_id: str) -> bool:
     return is_gemini_4_live(model_id)
 
 
+def thinking_level() -> str:
+    """`THINKING_LEVEL`, read at call time (agent.py loads .env after import)."""
+    return os.getenv("THINKING_LEVEL", DEFAULT_THINKING_LEVEL).strip().upper()
+
+
+def thinks_deeply(model_id: str) -> bool:
+    """Gemini 4 Live above MINIMAL thinking: LOW, MEDIUM or HIGH.
+
+    The model's deeper-thinking mode requires NON_BLOCKING declarations and
+    refuses function response scheduling: with SILENT set, every session closed
+    at setup with `1007 Function response scheduling is not supported for this
+    model.` (scan_accuracy.py, THINKING_LEVEL=HIGH, 2026-12-06).
+    """
+    return supports_thinking(model_id) and thinking_level() != "MINIMAL"
+
+
 def is_live_only(model_id: str) -> bool:
     """Whether the model speaks bidiGenerateContent and nothing else."""
     return "live" in normalize_model_id(model_id)
@@ -118,9 +134,6 @@ def build_generate_content_config(
     """
     if not supports_thinking(model_id):
         return None
-    # Read at call time, not import time: agent.py calls load_dotenv() after
-    # importing this module.
-    thinking_level = os.getenv("THINKING_LEVEL", DEFAULT_THINKING_LEVEL).strip().upper()
     return types.GenerateContentConfig(
-        thinking_config=types.ThinkingConfig(thinking_level=thinking_level),
+        thinking_config=types.ThinkingConfig(thinking_level=thinking_level()),
     )

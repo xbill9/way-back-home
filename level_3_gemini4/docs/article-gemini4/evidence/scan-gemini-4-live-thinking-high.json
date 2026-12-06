@@ -1,0 +1,76 @@
+[
+  {
+    "label": "custom",
+    "fps": 1.0,
+    "seconds": 45.3,
+    "trials": 5,
+    "hits": 5,
+    "wrong": 0,
+    "refused": 0,
+    "silent": 0,
+    "p50": 2.53,
+    "p90": 3.55,
+    "up_kbps": 128.7,
+    "video_kbps": 128.7,
+    "audio_kbps": 0.0,
+    "down_kbps": 85.8,
+    "avg_frame_bytes": 16183,
+    "results": [
+      {
+        "outcome": "hit",
+        "reported": 1,
+        "latency": 3.55,
+        "calls": 1,
+        "speech": "let me scan that gesture for you.",
+        "condition": "custom",
+        "round": 1,
+        "expected": 1,
+        "frames": 9
+      },
+      {
+        "outcome": "hit",
+        "reported": 2,
+        "latency": 2.13,
+        "calls": 1,
+        "speech": "let me check that gesture. two digits.",
+        "condition": "custom",
+        "round": 1,
+        "expected": 2,
+        "frames": 9
+      },
+      {
+        "outcome": "hit",
+        "reported": 3,
+        "latency": 2.88,
+        "calls": 1,
+        "speech": "analyzing the hand gesture.",
+        "condition": "custom",
+        "round": 1,
+        "expected": 3,
+        "frames": 9
+      },
+      {
+        "outcome": "hit",
+        "reported": 4,
+        "latency": 2.37,
+        "calls": 1,
+        "speech": "checking the gesture now.",
+        "condition": "custom",
+        "round": 1,
+        "expected": 4,
+        "frames": 9
+      },
+      {
+        "outcome": "hit",
+        "reported": 5,
+        "latency": 2.53,
+        "calls": 1,
+        "speech": "checking the gesture now.",
+        "condition": "custom",
+        "round": 1,
+        "expected": 5,
+        "frames": 9
+      }
+    ]
+  }
+]

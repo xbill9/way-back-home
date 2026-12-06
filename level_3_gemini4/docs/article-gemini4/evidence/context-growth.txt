@@ -1,0 +1,14 @@
+# Extracted from the backend logs of two scan_accuracy.py --rounds 2 sessions on gemini-4-live, 2026-12-06.
+# Same backend, same 10 scans; only ADK_PATCHES differs. Lines are verbatim grep output.
+
+== server-gemini-4-live-default.log  (ADK_PATCHES=unset (patch on))
+2026-12-06 15:03:50,908 - INFO - Received binary image frame #90
+2026-12-06 15:02:19,479 - INFO - [USAGE] context=866 output=None
+2026-12-06 15:03:49,554 - INFO - [USAGE] context=3829 output=None
+error lines: 0
+
+== server-gemini-4-live-no-patch.log  (ADK_PATCHES=0)
+2026-12-06 15:16:32,020 - INFO - Received binary image frame #90
+2026-12-06 15:14:59,462 - INFO - [USAGE] context=866 output=None
+2026-12-06 15:16:31,963 - INFO - [USAGE] context=1950 output=None
+error lines: 0
