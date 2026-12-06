@@ -17,22 +17,20 @@ Measured against the real endpoint on 2026-12-05 with a `~/gemini.key` key:
 
 That is walkie-talkie's rule set plus thinking, which walkie-talkie refused.
 
-ADK 2.8.0 decides how to speak the Live protocol from the model *name*:
+ADK (2.16.0) decides how to speak the Live protocol from the model *name*:
 `_is_gemini_3_x_live()` means "starts with `gemini-3.` and contains `-live`",
-which `gemini-4-live` fails. See `Gemini4LiveGemini`.
+which `gemini-4-live` fails. `adk_patches` (imported below) fixes the check.
 """
 
 from __future__ import annotations
 
-import contextlib
 import os
 import sys
-from collections.abc import AsyncGenerator
 
-from google.adk.models.base_llm_connection import BaseLlmConnection
 from google.adk.models.google_llm import Gemini
-from google.adk.models.llm_request import LlmRequest
 from google.genai import types
+
+from . import adk_patches  # noqa: F401  -- applies the ADK patches on import
 
 GEMINI_4_LIVE = "models/gemini-4-live"
 DEFAULT_MODEL_ID = GEMINI_4_LIVE
@@ -94,44 +92,17 @@ def get_model_id() -> str:
     return model_id
 
 
-class Gemini4LiveGemini(Gemini):
-    """`Gemini` with the Gemini 3.x Live wire behaviour forced on.
-
-    ADK infers that behaviour from the model name, and `gemini-4-live` does not
-    start with `gemini-3.`, so without this every 3.x branch in
-    `GeminiLlmConnection` takes the legacy path:
-
-    * realtime media goes out as `send_realtime_input(media=...)` instead of
-      the split `audio=` / `video=` fields;
-    * tool calls are buffered until `turn_complete` instead of being yielded
-      as they arrive, which strands a call that lands after turn_complete;
-    * input transcription is accumulated as partials rather than taken as the
-      single final event.
-
-    The flag is computed in `GeminiLlmConnection.__init__` from the model name
-    and never read from config, so the seam is one assignment on the connection
-    ADK just built. A subclass, not a patch. Delete it once ADK recognises
-    `gemini-4-*-live`.
-    """
-
-    @contextlib.asynccontextmanager
-    async def connect(
-        self, llm_request: LlmRequest
-    ) -> AsyncGenerator[BaseLlmConnection, None]:
-        async with super().connect(llm_request) as connection:
-            connection._is_gemini_3_x_live = True
-            yield connection
-
-
 def build_live_model(model_id: str) -> str | Gemini:
     """The value to hand to `Agent(model=...)`.
 
-    Gemini 4 Live ids get the subclass above; everything else stays a string,
-    resolved by ADK's registry as before.
+    Gemini 4 Live ids get a plain `Gemini` instance, because ADK's registry
+    does not resolve the `models/`-prefixed id (2.16.0: "Model
+    models/gemini-4-live not found"). Everything else stays a string, resolved
+    by ADK's registry as before. The wire behaviour comes from `adk_patches`.
     """
     model_id = normalize_model_id(model_id)
     if is_gemini_4_live(model_id):
-        return Gemini4LiveGemini(model=model_id)
+        return Gemini(model=model_id)
     return model_id
 
 

@@ -90,10 +90,10 @@ def trigger_heavy_metal_mode():
 MODEL_ID = get_model_id()
 
 
-# Tools. Bare callables on every model, which is exactly what level_3_new
-# sends: BLOCKING is call -> result -> one spoken confirmation, the flow rule 6
-# describes. `response_scheduling` is never set here, and each of the three ways
-# of setting it was measured against the real endpoint before that was settled.
+# Tools. Bare callables on every model except Gemini 4 Live, which gets
+# `response_scheduling=SILENT` (see _tool_scheduling_mode) paired with main.py's
+# spoken-confirmation prompt. The notes below are the walkie-talkie
+# measurements that shaped that choice.
 #
 #   SILENT     the result never triggers generation, and the model emits the
 #              call with no speech of its own -- so nothing is left to say the

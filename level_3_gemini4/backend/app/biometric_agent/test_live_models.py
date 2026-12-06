@@ -19,7 +19,6 @@ from .live_models import (
     CLI_FALLBACK_MODEL,
     DEFAULT_MODEL_ID,
     GEMINI_4_LIVE,
-    Gemini4LiveGemini,
     build_generate_content_config,
     build_live_model,
     get_model_id,
@@ -90,44 +89,67 @@ class TestCapabilityMatrix(unittest.TestCase):
 
 
 class TestModelConstruction(unittest.TestCase):
-    def test_gemini_4_live_becomes_an_instance(self):
+    def test_gemini_4_live_becomes_a_plain_gemini_instance(self):
+        """ADK's registry rejects the `models/`-prefixed id, so hand it an instance."""
         model = build_live_model(GEMINI_4_LIVE)
-        self.assertIsInstance(model, Gemini4LiveGemini)
+        self.assertIs(type(model), Gemini)
         self.assertEqual(model.model, GEMINI_4_LIVE)
 
     def test_other_ids_stay_strings(self):
         """Unchanged path: ADK resolves the name exactly as it did before."""
         self.assertEqual(build_live_model(PRE_4), PRE_4)
 
-    def test_wrapper_forces_the_gemini_3_x_live_protocol(self):
-        """Without this, tool calls are buffered until turn_complete.
 
-        ADK selects the 3.x path by name (`gemini-3.` prefix), which
-        `gemini-4-live` fails.
-        """
-        self.assertTrue(issubclass(Gemini4LiveGemini, Gemini))
+class TestAdkPatch(unittest.TestCase):
+    """adk_patches: ADK 2.16.0 picks the 3.x Live protocol by a `gemini-3.` name check."""
 
-        captured = {}
+    def test_check_accepts_gemini_4_live_and_keeps_the_rest(self):
+        from google.adk.utils import model_name_utils as u
 
-        class FakeConnection:
-            _is_gemini_3_x_live = False
+        for name in (GEMINI_4_LIVE, "gemini-4-live", PRE_4, "gemini-3.8-live"):
+            with self.subTest(name=name):
+                self.assertTrue(u._is_gemini_3_x_live(name))
+        for name in (
+            TRANSLATE,
+            "gemini-3.5-live-translate-preview",
+            "gemini-2.5-flash-native-audio-latest",
+            "gemini-4-neon",
+            None,
+        ):
+            with self.subTest(name=name):
+                self.assertFalse(u._is_gemini_3_x_live(name))
 
-        import contextlib
+    def test_both_adk_call_sites_see_the_patch(self):
+        """Both read the check through the module attribute, not a local copy."""
+        from google.adk.flows.llm_flows import basic
+        from google.adk.models import gemini_llm_connection
 
-        @contextlib.asynccontextmanager
-        async def fake_connect(self, llm_request):
-            yield FakeConnection()
+        from . import adk_patches
 
-        async def run():
-            with mock.patch.object(Gemini, "connect", fake_connect):
-                async with Gemini4LiveGemini(model=GEMINI_4_LIVE).connect(None) as conn:
-                    captured["flag"] = conn._is_gemini_3_x_live
+        patched = adk_patches._is_gemini_3_x_or_later_live
+        self.assertIs(basic.model_name_utils._is_gemini_3_x_live, patched)
+        self.assertIs(
+            gemini_llm_connection.model_name_utils._is_gemini_3_x_live, patched
+        )
 
-        import asyncio
+    def test_real_connection_takes_the_3_x_path(self):
+        """Without this, tool calls are buffered until turn_complete."""
+        from google.adk.models.gemini_llm_connection import GeminiLlmConnection
 
-        asyncio.run(run())
-        self.assertTrue(captured["flag"])
+        conn = GeminiLlmConnection(gemini_session=object(), model_version=GEMINI_4_LIVE)
+        self.assertTrue(conn._is_gemini_3_x_live)
 
+    def test_apply_is_idempotent(self):
+        from google.adk.utils import model_name_utils as u
+
+        from . import adk_patches
+
+        adk_patches.apply()
+        adk_patches.apply()
+        self.assertIs(u._is_gemini_3_x_live, adk_patches._is_gemini_3_x_or_later_live)
+
+
+class TestThinkingConfig(unittest.TestCase):
     def test_thinking_config_defaults_to_minimal(self):
         self.assertIsNone(build_generate_content_config(PRE_4))
 
