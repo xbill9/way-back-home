@@ -317,6 +317,64 @@ same key. That error is what a non-allowlisted project looks like; it is not a
 transport or API-version problem. (ADK already uses `v1alpha` for the API-key
 path -- `Gemini._live_api_version`.)
 
+### Scheduling and the repeat-call run (moved from CLAUDE.md)
+
+Worked out on walkie-talkie; the same fix carries over to Gemini 4 Live (see "Gemini 4 Live"). Where this says "EAP models", the code now asks `is_gemini_4_live()`.
+
+**The repeat run is fixed, and the fix came from the wire trace.** `SCHEDULING=SILENT` on EAP models, paired with `main.py` asking for the spoken confirmation on the first call (`STORM_NUDGE_AFTER`, which defaults to 1 when the tool result is silent). They are one design, not two knobs — SILENT alone is a mute scanner, which is exactly how it shipped once.
+
+**What was happening**, traced with `ADK_DEBUG=1` (unmutes ADK's own logging, including the responses it sends):
+
+```
+RECV tool_call
+RECV generation_complete      <- 4ms
+RECV turn_complete            <- turn over, nothing spoken
+SEND function response        <- 5ms, correct id
+     ~628ms
+RECV tool_call                <- a NEW turn, same decision, calls again
+```
+
+Every repeat is a **complete turn**, and **our own answer starts the next one**: under `BLOCKING` the tool result prompts the model to continue, and walkie-talkie continues by re-reading the same video and re-calling instead of speaking. So a "storm" was N full request/response cycles that we were driving, one per answer. `SILENT` means "add the result to context, do not trigger generation" — no trigger, no next turn, no loop.
+
+That trace also **falsifies the assumption ADK is built on**. `gemini_llm_connection.py` says *"Gemini 3.x Live does not emit turn_complete until it receives the tool response"*, and yields tool calls immediately to avoid a deadlock. Measured on walkie-talkie: turn_complete arrived **before** our response **38 times out of 38**, median 4 ms after the call. The shim is still required (ADK selects that path by model name, and these ids do not match), but not for the reason ADK gives.
+
+| | calls/scan | spoke | accuracy | scan → voice |
+|---|---|---|---|---|
+| `BLOCKING` (previous default) | 18 over 10 scans | 10/10 | 10/10 | 1.95 s med, 2.90 s worst |
+| **`SILENT` + confirmation prompt** | **1 × 10** | **10/10** | **10/10** | **1.73 s med, 2.21 s worst** |
+| `gemini-3.1-flash-live-preview` | 1 × 10 | 10/10 | 10/10 | 1.48 s |
+
+Confirmed in the browser under deliberate background noise: five scans, one call each, every confirmation spoken.
+
+Everything else verified along the way, so nobody re-litigates it: the client sends one `{"type":"text"}` per command (the frame carries `heard`, which caught a real phantom — room noise heard as `'scan photos'`, since the wake word matches `scan` as a substring); ADK answers **every** call in ~8 ms with the matching id (26/26, zero unanswered); the wire shows one `LiveServerToolCall` message per call with unique ids, 1:1:1 with our logs; and during a run we transmit nothing between the answer and the next call, not even video.
+
+Detection is unaffected across models (scan → `report_digit` p50 0.65-0.71 s), which is why this presents as "the digits are right but it feels laggy": the digit reaches the UI in well under a second either way, and it is only the spoken confirmation that waits behind the repeat run. The one-call line in rule 5 is EAP-gated (`_SCAN_INDEPENDENCE` in `agent.py`) so the prompt stays byte-identical to `level_3_new` on every other model.
+
+Verified against the real endpoint on 2026-08-12: opening line, `report_digit` firing with a single `match` frame, and silence after the tool result. Details and the gaps in `GEMINI.md` → "What is verified, and how". Note `./testmodels.sh` lists models supporting `bidiGenerateContent` — the EAP models are not expected to appear there, so absence is not evidence of missing access.
+
+Everything model-dependent lives in `backend/app/biometric_agent/live_models.py`, and two ADK gaps are why it exists. ADK 2.6.3 recognises Live models **by name**:
+
+- `LLMRegistry` only resolves `gemini-*`, so `Agent(model="models/walkie-talkie")` raises `Model ... not found` at import. `build_live_model()` returns a `Gemini` **instance** for EAP ids (accepted by `Agent(model=...)`) and a plain string for everything else.
+- `_is_gemini_3_x_live()` means "starts with `gemini-3.` and contains `-live`", which these ids fail. It gates the split `send_realtime_input(audio=/video=)` fields, single-shot input transcription, and — the one that matters — **yielding tool calls as they arrive instead of buffering them until `turn_complete`**. With async function calling a `report_digit` can arrive *after* `turnComplete`, so buffering would strand it. `Gemini4LiveGemini` (formerly `EapLiveGemini`) sets the flag on the connection ADK just built; ADK 2.8.0 still needs it for `gemini-4-live`. It is a subclass, not a patch; delete it when ADK learns these ids.
+
+**Tools carry no `response_scheduling` at all, on any model** (`agent.py: _build_tools()`), so every model gets the same bare `BLOCKING` declarations `level_3_new` sends: call → result → one spoken `"[Number] digits."`, which is the flow instruction rule 6 describes.
+
+The claim this repo used to make — clever-chatter *requires* `NON_BLOCKING` and hard-errors on `BLOCKING` — **is false as of 2026-08-13**. clever-chatter refuses the field itself: `1007 Function response scheduling is not supported for this model.`, socket closed at setup, every session dead. So the EAP gate that existed to keep clever-chatter working was the only thing breaking it, and `MODEL_ID=models/clever-chatter` could never have run. Either the EAP moved or the invite was wrong. (`supports_blocking_function_calls()` was dropped from this copy.)
+
+It carried `SILENT` on both EAP models, read as the protocol form of the instruction's "after the tool result: STAY SILENT". That is not what `SILENT` does — it means the result never triggers generation, and since the model emits the call with no speech of its own, **nothing was left to say the confirmation**: the scanner detected digits in total silence. Measured with `scan_accuracy.py`, 5 digits held 8 s each:
+
+| scheduling | detected | spoken | calls | notes |
+|---|---|---|---|---|
+| `SILENT` | 3/3 | **0** | 3.7/trial | downlink 12.9 kbit/s — the greeting and nothing after |
+| `WHEN_IDLE` | 5/5 | 4/5 | 6.4/trial | talks, then loops: the result prompts a turn, it re-calls off its own result. "Four digits." spoken 4× for one hand — `main.py`'s 1.5 s dedup hides the calls from the client, not the speech |
+| unset (`BLOCKING`) | 5/5 | **5/5** | 1.4/trial | p50 0.65 s, each confirmation once |
+
+This was drift from `level_3_new`, which the EAP port was only supposed to change the model in — the instruction text is byte-identical between the two, and `level_3_new` passes bare callables. `test_agent.py` now pins the value per model, since nothing caught it shipping.
+
+Three EAP config rules, all of them "do not set the field": affective dialogue is **removed** from the API; proactive audio is permanently on and `proactiveAudio: false` is a **hard error**; `RESPONSE_MODALITY=TEXT` is unsupported (`main.py` logs an error and forces AUDIO — read the output transcript instead). Turn coverage defaults to `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO` (as it already did on 3.1), so every frame sent is billed and contextualised; the `VIDEO_FPS` clamp is the only bound on that.
+
+**`interaction_status` cannot be surfaced through ADK**, despite the EAP follow-up recommending it as the definitive idle signal. ADK rebuilds every server message into an `LlmResponse`, which is `extra="forbid"` and has no such field, so the value is dropped before `main.py` sees it — installing the private `google_genai-2.14.0` wheel changes nothing, and that wheel is both a downgrade from the pinned 2.17.0 and mTLS-only (so unavailable to the Docker build). Nothing here needs it: no client code ever treated `turn_complete` as an idle signal. See `GEMINI.md` → "Live audio EAP".
+
 ## Developer Workflow
 
 1.  **Instruction Tuning:** Modify the `instruction` string in `agent.py` to refine the scanner's behavior and personality.
