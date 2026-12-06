@@ -47,11 +47,11 @@ The walkie-talkie wire trace that found the repeat run (turn_complete arrives *b
 
 `./testmodels.sh` needs a root `.env` (`./init.sh` or `./set_env.sh`). `models/gemini-4-live` does appear in `models.list()` as of 2026-12-06.
 
-Everything model-dependent lives in `backend/app/biometric_agent/live_models.py`. ADK 2.6.3 recognises Live models **by name**, and `_is_gemini_3_x_live()` means "starts with `gemini-3.` and contains `-live`", which `gemini-4-live` fails. That flag gates the split `send_realtime_input(audio=/video=)` fields, single-shot input transcription, and — the one that matters — **yielding tool calls as they arrive instead of buffering them until `turn_complete`**; a `report_digit` can arrive *after* `turnComplete`, so buffering would strand it. `build_live_model()` returns a `Gemini4LiveGemini` instance for gemini-4-live (it sets the flag on the connection ADK just built) and a plain string for everything else. It is a subclass, not a patch; delete it when ADK learns these ids.
+Everything model-dependent lives in `backend/app/biometric_agent/live_models.py`. ADK (checked at 2.16.0) recognises Live models **by name**, and `_is_gemini_3_x_live()` means "starts with `gemini-3.` and contains `-live`", which `gemini-4-live` fails. That flag gates the split `send_realtime_input(audio=/video=)` fields, single-shot input transcription, and — the one that matters — **yielding tool calls as they arrive instead of buffering them until `turn_complete`**; a `report_digit` can arrive *after* `turnComplete`, so buffering would strand it. `build_live_model()` returns a `Gemini4LiveGemini` instance for gemini-4-live (it sets the flag on the connection ADK just built) and a plain string for everything else. It is a subclass, not a patch; delete it when ADK learns these ids.
 
 ## No monkey patching (removed)
 
-`backend/app/patch_adk.py` is gone. ADK 2.6.3 handles Gemini 3.x Live natively — it detects the model via `_is_gemini_3_x_live()` and routes audio to `send_realtime_input(audio=)`, images to `video=`, and single-part text Content to `text=`. Do not reintroduce the patches; fix the caller instead.
+`backend/app/patch_adk.py` is gone. ADK handles Gemini 3.x Live natively — it detects the model via `_is_gemini_3_x_live()` and routes audio to `send_realtime_input(audio=)`, images to `video=`, and single-part text Content to `text=`. Do not reintroduce the patches; fix the caller instead.
 
 The one thing this changed for callers: **`LiveRequestQueue.send_realtime()` accepts only `types.Blob`.** Text must go through `send_content()` — use the `send_text_stimulus()` helper in `main.py`. Passing a bare string raises a Pydantic `ValidationError` (the old patch hid this with `model_construct`).
 
@@ -59,7 +59,7 @@ The one deliberate exception, and the shape any future one should take: `live_mo
 
 ## ADK 2.x compatibility
 
-Pinned at `google-adk==2.6.3`. Nothing here is deprecated, and that is checkable: `python -W error::DeprecationWarning -m pytest -q` reports zero ADK warnings — re-run it after any ADK bump.
+Pinned at `google-adk==2.16.0` with `google-genai==3.7.0` (ADK 2.16 requires genai >=2.34). Nothing here is deprecated, and that is checkable: `python -W error::DeprecationWarning -m pytest -q` reports zero ADK warnings — re-run it after any ADK bump.
 
 Four rules keep it that way. 2.0 moved agents onto a graph engine, so:
 
@@ -76,11 +76,11 @@ Four rules keep it that way. 2.0 moved agents onto a graph engine, so:
 
 Installing deps: **always go through `./scripts/install_deps.sh`** (`--dev` also installs `requirements-dev.txt`). A bare `pip install -r requirements.txt` or `uv pip install -r requirements.txt` hard-fails with `ResolutionImpossible` / `No solution found`.
 
-`requirements.txt` pins `websockets==17.0.1`, above the caps `google-adk` (`>=15.0.1,<16`) and `google-genai` (`>=13.0.0,<17`) declare. Those bounds are "last version we tested", not a real incompatibility — every websockets API these libraries call exists in 17.0.1 — so `overrides.txt` overrides them. `uv` applies it with `--override`; pip has no equivalent (`--constraint` can only tighten a bound), so the script installs the tree without websockets and then forces the pin with `--no-deps`. Both routes resolve to the same 56-package set.
+`requirements.txt` pins `websockets==17.0.1`, above the cap `google-adk` declares (`>=15.0.1,<16`; `google-genai` 3.7.0 allows `<18`). That bound is "last version we tested", not a real incompatibility — every websockets API these libraries call exists in 17.0.1 — so `overrides.txt` overrides it. `uv` applies it with `--override`; pip has no equivalent (`--constraint` can only tighten a bound), so the script installs the tree without websockets and then forces the pin with `--no-deps`.
 
 Do **not** "fix" this with a bare `pip install -r requirements.txt --no-deps` — `--no-deps` applies to the whole command and skips every transitive dependency (pydantic, starlette, sqlalchemy…), leaving an app that can't import. `pip check` reporting the websockets conflict afterwards is expected.
 
-`Dockerfile` passes `--override overrides.txt`, and `init.sh` calls the script, so `make build`, `cloudbuild.yaml`, and a fresh `./init.sh` all work. `init.sh` no longer runs `pip install google-adk --upgrade`: that ignored the `google-adk==2.6.3` pin and silently re-resolved `websockets` back below 16. If the Live socket misbehaves, drop the override and pin `websockets==15.0.1` to test whether it's the cause.
+`Dockerfile` passes `--override overrides.txt`, and `init.sh` calls the script, so `make build`, `cloudbuild.yaml`, and a fresh `./init.sh` all work. `init.sh` no longer runs `pip install google-adk --upgrade`: that ignored the `google-adk` pin and silently re-resolved `websockets` back below 16. If the Live socket misbehaves, drop the override and pin `websockets==15.0.1` to test whether it's the cause.
 
 `main.py` hard-exits if `GOOGLE_API_KEY` is unset **only under `python main.py`** — the `sys.exit(1)` sits behind `if __name__ == "__main__"`. On import it logs two CRITICAL lines and continues (the comment promises it "raises error" otherwise; nothing does), which is what makes the offline test suite possible. `PORT` reads Cloud Run's `$PORT` (default 8080). `VIDEO_FPS` (default 1.0 — the Live API's documented max — honoured up to 5.0) is interpolated into the agent instruction, so backend and prompt stay in sync; `main.py` and `agent.py` declare it separately and the two ranges must stay identical. It was briefly **hard-clamped** at 1.0, so `VIDEO_FPS=2` silently did nothing; that is fixed, because a knob that ignores you is worse than no knob. Raising it does not buy accuracy — `scripts/scan_accuracy.py` scored 10/10 at both 1.0 and 2.0 under identical blur, with 1.0 the *faster* of the two (0.68s vs 1.80s median). `HEARTBEAT_INTERVAL` defaults to 10.0, clamped 5.0–30.0.
 

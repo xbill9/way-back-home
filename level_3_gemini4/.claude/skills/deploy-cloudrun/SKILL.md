@@ -30,7 +30,7 @@ The rest genuinely are `${VAR:-default}` and do respond to the shell: `SERVICE_N
 
 ## The image build depends on overrides.txt
 
-`Dockerfile` installs with `uv pip install --system --override overrides.txt -r requirements.txt`. The `--override` is load-bearing, not decoration: `requirements.txt` pins `websockets==17.0.1` while `google-adk==2.6.3` declares `websockets>=15.0.1,<16`, so without it uv fails with *"No solution found … your requirements are unsatisfiable"* and the image never builds.
+`Dockerfile` installs with `uv pip install --system --override overrides.txt -r requirements.txt`. The `--override` is load-bearing, not decoration: `requirements.txt` pins `websockets==17.0.1` while `google-adk==2.16.0` declares `websockets>=15.0.1,<16`, so without it uv fails with *"No solution found … your requirements are unsatisfiable"* and the image never builds.
 
 Two consequences when touching the build:
 

@@ -88,7 +88,7 @@ echo "Cloud Login"
 gcloud auth list
 
 # Deliberately NOT `pip install google-adk --upgrade`: requirements.txt pins
-# google-adk==2.6.3, and an unpinned upgrade re-resolves its websockets>=15,<16
+# google-adk, and an unpinned upgrade re-resolves its websockets>=15,<16
 # cap, silently reverting the override installed above.
 echo "ADK version"
 adk --version

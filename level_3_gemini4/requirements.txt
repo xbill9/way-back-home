@@ -1,9 +1,9 @@
-google-adk==2.6.3
-google-genai==2.17.0
+google-adk==2.16.0
+google-genai==3.7.0
 fastapi==0.141.1
 uvicorn==0.52.1
-# Deliberately ahead of the google-adk (<16) and google-genai (<17) caps, which
-# are "last version we tested" bounds rather than real incompatibilities.
+# Deliberately ahead of the google-adk (<16) cap, which is a
+# "last version we tested" bound rather than a real incompatibility.
 # Verified: every websockets API these libraries use still exists in 17.0.1.
 #
 # This makes the file unresolvable on its own -- overrides.txt lifts the caps.

@@ -1,8 +1,8 @@
 # Dependency overrides.
 #
-# google-adk 2.6.3 declares websockets>=15.0.1,<16 and google-genai 2.17.0
-# declares websockets>=13.0.0,<17. Both upper bounds are arbitrary -- they are
-# "last version we happened to test", not a known incompatibility. Every
+# google-adk 2.16.0 declares websockets>=15.0.1,<16 (google-genai 3.7.0 allows
+# <18, so it no longer conflicts). The ADK bound is arbitrary -- it is "last
+# version they happened to test", not a known incompatibility. Every
 # websockets API these libraries call still exists in 17.0.1.
 #
 # Without this file `pip install -r requirements.txt` and `uv pip install -r
