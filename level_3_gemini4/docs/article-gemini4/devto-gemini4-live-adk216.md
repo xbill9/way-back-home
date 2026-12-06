@@ -234,7 +234,7 @@ calls per scan: [1, 2, 2, 1, 3, 1, 3, 3, 3, 3] total 22
 custom               10/10 ##########   0.71s  0.88s   128.7kb   51.2kb  clean
 ```
 
-Every count is right, but 22 calls for 10 scans means the spoken confirmation waits behind the repeats, and one scan got no confirmation at all. The fix has two halves that only work together:
+Every count is right (median 0.70 s), but 22 calls for 10 scans means the spoken confirmation waits behind the repeats, and one scan got no confirmation at all. The fix has two halves that only work together:
 
 - **The tool result is `SILENT`.** It goes into context without starting a new turn, so the model has nothing to re-call from.
 - **The backend asks for the spoken confirmation on the first call.** A `SILENT` result on its own produces a scanner that detects digits and says nothing.
@@ -321,8 +321,8 @@ Same backend, same ADK 2.16.0, same ten scans per row:
 |---|---|---|---|
 | Correct counts | 🥇 10/10 | 🥇 10/10 | 1/10 |
 | Tool calls for 10 scans | 🥇 10 | 🥇 10 | 10 |
-| Median scan to `report_digit` | 0.63 s | 0.61 s | 0.35 s |
-| 90th percentile | 0.66 s | 0.68 s | 0.51 s |
+| Median scan to `report_digit` | 0.62 s | 0.61 s | 0.35 s |
+| Slowest scan | 0.66 s | 0.68 s | 0.51 s |
 | Needs `SILENT` + confirmation prompt | no | yes | yes |
 | Needs the ADK patch | no | yes | — |
 
@@ -332,7 +332,7 @@ The stock-ADK row answers fastest because it has the least to look at.
 
 #### So, Which One?
 
-For this demo, Gemini 4 Live with the patch. It matches Gemini 3.1 Flash Live on accuracy, calls and speed, it is the model the documentation now points to, and the two pieces it needs (one module and one scheduling rule) are small and isolated.
+For this demo, Gemini 4 Live with the patch. It matches Gemini 3.1 Flash Live on accuracy, calls and speed (an exact McNemar test gives p = 1.0 on accuracy, and a signed-rank test p = 1.0 on per-scan latency), it is the model the documentation now points to, and the two pieces it needs (one module and one scheduling rule) are small and isolated.
 
 Gemini 3.1 Flash Live is the choice for a project that cannot carry a patch: stock ADK drives it correctly, and it needs no scheduling help to stay at one call per scan.
 
@@ -367,7 +367,7 @@ The goal of this article was to move a working Gemini Live agent from Gemini 3.1
 - ⚠️ **google-genai 3.x lists no Live models** unless the client asks for `v1beta`.
 - 🟢 **The dependency upgrade itself was clean**: 74 tests and zero deprecation warnings on ADK 2.16.0.
 
-Scope: one backend on one Linux machine against the Gemini API with an API key, scoring five hand images through `scripts/scan_accuracy.py`. Each condition is one session of ten scans (five for `HIGH` thinking), run once on 2026-12-06, so latency differences of a few hundredths of a second sit within run-to-run noise. The scoring images are static, so the runs measure counting a held pose.
+Scope: one backend on one Linux machine against the Gemini API with an API key, scoring five hand images through `scripts/scan_accuracy.py`. Each condition is one session of ten scans (five for `HIGH` thinking), run once on 2026-12-06. Ten scans bound accuracy loosely: 10/10 has a 95% Wilson interval of 72.2% to 100%, and 1/10 one of 1.8% to 40.4%, so the patch result is clear (exact McNemar p = 0.0039) while 10/10 against 9/10 would be indistinguishable. Medians in the text are true medians; the scoring script's summary line prints the upper of the two middle values, so its pasted output can read a hundredth of a second higher. The scoring images are static, so the runs measure counting a held pose.
 
 The strategy for moving a Gemini Live agent to a new model and ADK release was validated with an incremental step by step approach.
 
