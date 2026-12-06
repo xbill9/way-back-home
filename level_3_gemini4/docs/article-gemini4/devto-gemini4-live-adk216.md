@@ -340,7 +340,7 @@ Gemini 3.1 Flash Live is the choice for a project that cannot carry a patch: sto
 
 #### What Did Not Change
 
-The wire protocol between browser and backend, the three server-side tools, the agent instruction, the 1 FPS video rate, context window compression, Secret Manager for the key and the Cloud Run deployment all came through unchanged. The ADK 2.x rules from the previous article still hold: a plain `Agent`, no hand-appended session events, `auto_create_session=True`, and `user_id`/`session_id` passed to `run_live()`.
+The three server-side tools, context window compression, Secret Manager for the key and the Cloud Run deployment all came through unchanged. The ADK 2.x rules from the previous article still hold: a plain `Agent`, no hand-appended session events, `auto_create_session=True`, and `user_id`/`session_id` passed to `run_live()`.
 
 ---
 
