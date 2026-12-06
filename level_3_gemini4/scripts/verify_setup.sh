@@ -159,7 +159,7 @@ if [ ${#MISSING_DEPS[@]} -eq 0 ]; then
     echo -e "✅ Python Environment: ${GREEN}Ready${NC}"
 else
     echo -e "❌ Python Dependencies: ${RED}Missing ${MISSING_DEPS[*]}${NC}"
-    # A plain `pip install -r requirements.txt` cannot resolve: websockets==17.0.1
+    # A plain `pip install -r requirements.txt` cannot resolve: websockets==17.4
     # is pinned above the cap google-adk (<16) declares.
     # install_deps.sh applies overrides.txt via uv --override or a pip two-step.
     echo "   Run: ./scripts/install_deps.sh"

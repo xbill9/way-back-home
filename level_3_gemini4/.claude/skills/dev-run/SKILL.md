@@ -19,7 +19,7 @@ Pick the entrypoint by what the user is actually working on. **Default to mock**
 
 1. **Use the `make` targets.** Every `.sh` entrypoint starts with `cd "$(dirname "${BASH_SOURCE[0]}")"`, so it operates on *this* directory regardless of where it was invoked from. (They used to hardcode `cd $HOME/way-back-home/level_3_gemini` and run the sibling copy — that is fixed; don't work around it.)
 2. **Build the frontend** if `frontend/dist` is missing: `make frontend`. Without it the backend starts fine, prints a warning, and serves no UI — an easy misdiagnosis.
-3. **Install deps with `./scripts/install_deps.sh`** (add `--dev` for pytest) if they're missing. A bare `pip install -r requirements.txt` fails to resolve: `websockets==17.0.1` is deliberately above the caps `google-adk` (`<16`) and `google-genai` (`<17`) declare, and `overrides.txt` overrides them. The script picks `uv --override` or the pip two-step depending on what's installed. A bare `--no-deps` is *not* the fix — it skips every transitive dependency too.
+3. **Install deps with `./scripts/install_deps.sh`** (add `--dev` for pytest) if they're missing. A bare `pip install -r requirements.txt` fails to resolve: `websockets==17.4` is deliberately above the cap `google-adk` (`<16`) declare, and `overrides.txt` overrides them. The script picks `uv --override` or the pip two-step depending on what's installed. A bare `--no-deps` is *not* the fix — it skips every transitive dependency too.
 4. **For the real backend only:** `GOOGLE_API_KEY` must be exported or `main.py` hard-exits. `GEMINI_API_KEY` and `GEMINI_KEY` must be set to the same value. `make adk` also needs `backend/app/biometric_agent/.env`, which `runadk.sh` generates from `~/project_id.txt` and `$GOOGLE_API_KEY`.
 
 ## Running it
@@ -30,7 +30,7 @@ If the user wants to see the UI, use the browser tooling to load it and screensh
 
 ## Reading failures
 
-- Connection opens then immediately closes → check the ADK/genai versions. `requirements.txt` pins `websockets==17.0.1`, deliberately above the caps `google-adk` (`<16`) and `google-genai` (`<17`) declare. If the Live socket misbehaves, drop to `websockets==15.0.1` to test whether the override is the cause.
+- Connection opens then immediately closes → check the ADK/genai versions. `requirements.txt` pins `websockets==17.4`, deliberately above the cap `google-adk` (`<16`) declare. If the Live socket misbehaves, monkey patch around it; never downgrade websockets.
 - `ValidationError` on a text send → `LiveRequestQueue.send_realtime()` takes only `types.Blob`. Use `send_text_stimulus()` in `main.py`.
 - 404 on the model → the Live preview model is allowlisted per-account. Run `./testmodels.sh` to list models with `bidiGenerateContent` support.
 - `make testadk` behaving differently from `make run` → expected. `get_model_id()` falls back to `gemini-2.5-flash` under `adk run`.
