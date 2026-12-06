@@ -1,13 +1,15 @@
 ---
-title: "Moving a Live Agent to Gemini 4 Live and ADK 2.16: One Name Check Away From Blind"
+title: "Do I Need a Monkey Patch for Gemini 4 Live?"
 published: false
 series: ADK
-description: "What changed when the ADK biometric scanner moved from Gemini 3.1 Flash Live on ADK 2.6.3 to Gemini 4 Live on ADK 2.16.0: the gotchas, the features, and the ten-line patch that decides whether the model can see."
+description: "Yes. Stock ADK 2.16.0 drives Gemini 4 Live as a legacy model: the scanner connects, talks, and gets 1 of 10 right with no error anywhere. A ten-line patch brings it to 10/10."
 tags: python, googleadk, gemini, geminilive
 cover_image: https://raw.githubusercontent.com/xbill9/way-back-home/main/level_3_gemini4/docs/article-gemini4/devto-cover.d81e006d.jpg
 ---
 
-This article covers what changed in the ADK biometric scanner demo when it moved from Gemini 3.1 Flash Live on ADK 2.6.3 to Gemini 4 Live on ADK 2.16.0. Each change is measured against the real Live API with the same backend, the same five hand images and the same scoring script.
+Yes. Gemini 4 Live counts fingers as well as Gemini 3.1 Flash Live does, and stock ADK 2.16.0 hands it video it never sees. The scanner connects, greets the user, answers every scan out loud and gets 1 of 10 right, with no error anywhere. ADK decides how to speak to a Live model by reading its name, its check knows only `gemini-3.`, and a ten-line monkey patch brings the demo back to 10/10.
+
+This article covers everything that changed in the ADK biometric scanner demo between Gemini 3.1 Flash Live on ADK 2.6.3 and Gemini 4 Live on ADK 2.16.0: the gotchas, the features and the patch. Each change is measured against the real Live API with the same backend, the same five hand images and the same scoring script.
 
 ```console
 git clone https://github.com/xbill9/way-back-home
