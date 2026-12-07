@@ -1,0 +1,17 @@
+  custom              digit 1: OK       reported=1 latency=0.84s  speech="one digit."
+  custom              digit 2: OK       reported=2 latency=0.47s  speech="two digits."
+  custom              digit 3: OK       reported=3 latency=0.58s  speech="three digits."
+  custom              digit 4: OK       reported=4 latency=0.71s  speech="four digits."
+  custom              digit 5: OK       reported=5 latency=0.75s  speech="five digits."
+  custom              digit 1: OK       reported=1 latency=0.67s  speech="one digit."
+  custom              digit 2: OK       reported=2 latency=0.74s  speech="two digits."
+  custom              digit 3: OK       reported=3 latency=0.77s  speech="three digits."
+  custom              digit 4: OK       reported=4 latency=0.67s  speech="four digits."
+  custom              digit 5: OK       reported=5 latency=0.85s  speech="five digits."
+
+condition               hits     p50    p90         up      down  outcome
+--------------------------------------------------------------------------------------
+custom               10/10 ##########   0.74s  0.85s   128.7kb   32.6kb  clean
+
+mean uplink 128.7 kbit/s, downlink 32.6 kbit/s; video frame 16183 bytes at 1.0 FPS
+wrote docs/article-gemini4/evidence/scan-cloud-run.json

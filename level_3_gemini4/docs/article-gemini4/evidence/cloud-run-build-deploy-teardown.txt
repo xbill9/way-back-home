@@ -1,0 +1,23 @@
+# PROJECT_ID=aisprint-491218 ./build.sh, 2026-12-06 (Cloud Build); install lines and result
+ + google-adk==2.16.0
+ + google-genai==3.7.0
+ + websockets==17.4
+ID                                    CREATE_TIME                DURATION  SOURCE                                                                                         IMAGES                                                    STATUS
+ba38bfe9-379c-4c5c-b1d7-ef650b6b4aa6  2026-12-07T00:23:07+00:00  54S       <source tarball>  gcr.io/aisprint-491218/biometric-scout-gemini4 (+1 more)  SUCCESS
+
+# PROJECT_ID=aisprint-491218 ./deploy.sh
+Deploying container to Cloud Run service [biometric-scout-gemini4] in project [aisprint-491218] region [us-central1]
+Deploying new service...
+Service [biometric-scout-gemini4] revision [biometric-scout-gemini4-00001-ckv] has been deployed and is serving 100 percent of traffic.
+Service URL: https://biometric-scout-gemini4-289270257791.us-central1.run.app
+WARNING: deployed with an open WebSocket origin policy.
+Re-run with ALLOWED_ORIGINS=<service url> to lock it down.
+
+# teardown
+gcloud run services delete biometric-scout-gemini4 --project aisprint-491218 --region us-central1 --quiet
+Deleted service [biometric-scout-gemini4].
+gcloud container images delete gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:... --force-delete-tags --quiet
+Deleted [gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:45f52341f473a5d283693a64cfa7662dadbf155ddd4918cca550fbef2dcdad3b].
+describe afterwards: ERROR: (gcloud.run.services.describe) Cannot find service [biometric-scout-gemini4]
+images left: 0
+service URL now answers HTTP 404

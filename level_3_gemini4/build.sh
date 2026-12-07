@@ -9,7 +9,9 @@ if [ ! -s "$PROJECT_ID_FILE" ]; then
     exit 1
 fi
 
-PROJECT_ID=$(<"$PROJECT_ID_FILE")
+# PROJECT_ID in the environment wins over ~/project_id.txt (the file can point
+# at a different project than the one this service lives in).
+PROJECT_ID="${PROJECT_ID:-$(<"$PROJECT_ID_FILE")}"
 SERVICE_NAME="${SERVICE_NAME:-biometric-scout-gemini4}"
 IMAGE_PATH="${IMAGE_PATH:-gcr.io/${PROJECT_ID}/${SERVICE_NAME}}"
 

@@ -1,0 +1,48 @@
+# Cloud Run (aisprint-491218, us-central1, revision biometric-scout-gemini4-00001-ckv), 2026-12-06
+# Real browser session: Chrome, webcam, wake word by voice. Extract of the service's Cloud Run log, verbatim lines.
+# Counts were judged correct by the person holding up the fingers; the log shows what was detected and spoken.
+log lines in window: 332; lines matching error|traceback|1007|1008: 0
+
+2026-12-07 00:35:38,037 - INFO - GEMINI TRANSCRIPT: Ready.
+2026-12-07 00:35:38,039 - INFO - [USAGE] context=867 output=None
+2026-12-07 00:35:40,733 - INFO - USER TEXT: scan (heard: 'scan')
+[SERVER-SIDE TOOL EXECUTION] DIGIT DETECTED: 5
+2026-12-07 00:35:41,102 - INFO - [USAGE] context=1272 output=None
+2026-12-07 00:35:42,689 - INFO - GEMINI TRANSCRIPT: Five digits.
+2026-12-07 00:35:42,690 - INFO - [USAGE] context=1327 output=None
+2026-12-07 00:35:45,183 - INFO - USER TEXT: scan (heard: 'scan')
+2026-12-07 00:35:45,224 - INFO - Received binary image frame #10
+[SERVER-SIDE TOOL EXECUTION] DIGIT DETECTED: 4
+2026-12-07 00:35:45,710 - INFO - [USAGE] context=2115 output=None
+2026-12-07 00:35:47,431 - INFO - GEMINI TRANSCRIPT: Four digits.
+2026-12-07 00:35:47,432 - INFO - [USAGE] context=2472 output=None
+2026-12-07 00:35:48,831 - INFO - USER TEXT: scan (heard: 'scan')
+[SERVER-SIDE TOOL EXECUTION] DIGIT DETECTED: 1
+2026-12-07 00:35:49,468 - INFO - [USAGE] context=2891 output=None
+2026-12-07 00:35:51,083 - INFO - GEMINI TRANSCRIPT: One digit.
+2026-12-07 00:35:51,085 - INFO - [USAGE] context=3044 output=None
+2026-12-07 00:35:52,601 - INFO - USER TEXT: scan (heard: 'scan')
+2026-12-07 00:35:52,757 - INFO - Received binary image frame #20
+[SERVER-SIDE TOOL EXECUTION] DIGIT DETECTED: 5
+2026-12-07 00:35:53,204 - INFO - [USAGE] context=3460 output=None
+2026-12-07 00:35:55,248 - INFO - GEMINI TRANSCRIPT: Five digits.
+2026-12-07 00:35:55,250 - INFO - [USAGE] context=3505 output=None
+2026-12-07 00:35:56,933 - INFO - USER TEXT: scan (heard: 'scan')
+[SERVER-SIDE TOOL EXECUTION] DIGIT DETECTED: 2
+2026-12-07 00:35:57,606 - INFO - [USAGE] context=3945 output=None
+2026-12-07 00:35:59,509 - INFO - GEMINI TRANSCRIPT: Two digits.
+2026-12-07 00:35:59,510 - INFO - [USAGE] context=4303 output=None
+2026-12-07 00:36:01,767 - INFO - USER TEXT: scan (heard: 'scan')
+2026-12-07 00:36:01,910 - INFO - Received binary image frame #30
+[SERVER-SIDE TOOL EXECUTION] DIGIT DETECTED: 3
+2026-12-07 00:36:02,294 - INFO - [USAGE] context=4807 output=None
+
+# Browser telemetry panel at the end of the session (page text read from the Chrome tab, verbatim)
+NET 54ms · DETECT 447ms · THINK 393ms · SPEAK 685ms
+CONTEXT 4.8ktok
+image 3.0k · text 967 · audio 179
+OUTPUT 239tok
+36:01 YOU "scan" → 2 frames + scan
+36:02 MATCH digit 3
+36:02 TOOL report_digit({"count":3})
+NEURAL SYNC COMPLETE

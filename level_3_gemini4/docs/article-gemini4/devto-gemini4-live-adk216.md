@@ -313,6 +313,95 @@ Every count is right, the median detection time rises from 0.61 s to 2.53 s, and
 
 ---
 
+#### Step 5 — Validate Locally
+
+The final commit, at default settings, against the real endpoint:
+
+```console
+$ make run   # in one terminal
+$ python3 scripts/scan_accuracy.py --rounds 2
+  custom              digit 1: OK       reported=1 latency=0.61s  speech="one digit."
+  ...
+  custom              digit 1: OK       reported=1 latency=0.66s  speech=""
+  ...
+custom               10/10 ##########   0.62s  0.67s   128.7kb   42.0kb  clean
+```
+
+Ten correct counts, one tool call per scan, no errors in the server log, and one of the ten confirmations came back empty. The count still reached the UI for that scan; only the spoken line was missing.
+
+---
+
+#### Step 6 — Deploy to Cloud Run
+
+`build.sh` and `deploy.sh` read the project from `~/project_id.txt`, and a `PROJECT_ID` in the environment now overrides it. The image builds with Cloud Build, and its install step resolves the new pins:
+
+```console
+$ PROJECT_ID=aisprint-491218 make build
+ + google-adk==2.16.0
+ + google-genai==3.7.0
+ + websockets==17.4
+ID                                    CREATE_TIME                DURATION  ...  STATUS
+ba38bfe9-379c-4c5c-b1d7-ef650b6b4aa6  2026-12-07T00:23:07+00:00  54S       ...  SUCCESS
+```
+
+The deploy stores the API key in Secret Manager and passes it to the service with `--set-secrets`:
+
+```console
+$ PROJECT_ID=aisprint-491218 make deploy
+Service [biometric-scout-gemini4] revision [biometric-scout-gemini4-00001-ckv] has been deployed and is serving 100 percent of traffic.
+Service URL: https://biometric-scout-gemini4-289270257791.us-central1.run.app
+WARNING: deployed with an open WebSocket origin policy.
+```
+
+The open origin policy is deliberate for a short-lived demo. Set `ALLOWED_ORIGINS` to the service URL for anything that stays up.
+
+---
+
+#### Step 7 — Validate on Cloud Run
+
+The same ten scans, pointed at the deployed service:
+
+```console
+$ python3 scripts/scan_accuracy.py --url wss://biometric-scout-gemini4-289270257791.us-central1.run.app --rounds 2
+custom               10/10 ##########   0.74s  0.85s   128.7kb   32.6kb  clean
+```
+
+Ten correct counts, one call per scan, every confirmation spoken, and a median of 0.72 s, a tenth of a second slower than the local run with the network hop added. The service's Cloud Run log has no errors in 233 lines.
+
+Then the real UI, in Chrome, with a webcam and the wake word by voice. The service log for that session:
+
+```plaintext
+GEMINI TRANSCRIPT: Ready.
+USER TEXT: scan (heard: 'scan')
+[SERVER-SIDE TOOL EXECUTION] DIGIT DETECTED: 5
+GEMINI TRANSCRIPT: Five digits.
+USER TEXT: scan (heard: 'scan')
+[SERVER-SIDE TOOL EXECUTION] DIGIT DETECTED: 4
+GEMINI TRANSCRIPT: Four digits.
+...
+USER TEXT: scan (heard: 'scan')
+[SERVER-SIDE TOOL EXECUTION] DIGIT DETECTED: 3
+```
+
+Six spoken scans, six detections and one tool call each, and the round completed on the sixth match. The browser's telemetry panel showed the context as image 3.0k, text 967, audio 179, so the frames are reaching the model.
+
+---
+
+#### Step 8 — Tear It Down
+
+The service runs with `--min-instances=1`, so it bills while idle. Delete it and its image when the demo is over:
+
+```console
+$ gcloud run services delete biometric-scout-gemini4 --project aisprint-491218 --region us-central1 --quiet
+Deleted service [biometric-scout-gemini4].
+$ gcloud container images delete gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:45f5... --force-delete-tags --quiet
+Deleted [gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:45f52341f473a5d283693a64cfa7662dadbf155ddd4918cca550fbef2dcdad3b].
+```
+
+The Secret Manager secret stays, since other services in the project share it.
+
+---
+
 #### Compare and Contrast
 
 Same backend, same ADK 2.16.0, same ten scans per row:
@@ -366,8 +455,10 @@ The goal of this article was to move a working Gemini Live agent from Gemini 3.1
 - ⚠️ **`HIGH` thinking works but costs 2.53 s median per detection** and mostly speaks filler in place of the count.
 - ⚠️ **google-genai 3.x lists no Live models** unless the client asks for `v1beta`.
 - 🟢 **The dependency upgrade itself was clean**: 74 tests and zero deprecation warnings on ADK 2.16.0.
+- 🟢 **It holds on Cloud Run**: 10/10 with one call per scan through the deployed service, and six of six voice scans in a real browser session.
+- ⚠️ **One local confirmation in ten came back empty** while its count still reached the UI.
 
-Scope: one backend on one Linux machine against the Gemini API with an API key, scoring five hand images through `scripts/scan_accuracy.py`. Each condition is one session of ten scans (five for `HIGH` thinking), run once on 2026-12-06. Ten scans bound accuracy loosely: 10/10 has a 95% Wilson interval of 72.2% to 100%, and 1/10 one of 1.8% to 40.4%, so the patch result is clear (exact McNemar p = 0.0039) while 10/10 against 9/10 would be indistinguishable. Medians in the text are true medians; the scoring script's summary line prints the upper of the two middle values, so its pasted output can read a hundredth of a second higher. The scoring images are static, so the runs measure counting a held pose.
+Scope: one backend on one Linux machine and one Cloud Run service in us-central1, against the Gemini API with an API key, scoring five hand images through `scripts/scan_accuracy.py`, plus one browser session on the deployed service whose counts were judged by the person holding up the fingers. Each condition is one session of ten scans (five for `HIGH` thinking), run once on 2026-12-06. Ten scans bound accuracy loosely: 10/10 has a 95% Wilson interval of 72.2% to 100%, and 1/10 one of 1.8% to 40.4%, so the patch result is clear (exact McNemar p = 0.0039) while 10/10 against 9/10 would be indistinguishable. Medians in the text are true medians; the scoring script's summary line prints the upper of the two middle values, so its pasted output can read a hundredth of a second higher. The scoring images are static, so the runs measure counting a held pose.
 
 The strategy for moving a Gemini Live agent to a new model and ADK release was validated with an incremental step by step approach.
 

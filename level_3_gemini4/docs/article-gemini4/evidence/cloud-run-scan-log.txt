@@ -1,0 +1,4 @@
+# Cloud Run scan_accuracy session log summary, 2026-12-06
+log lines: 233; error lines: 0
+2026-12-07 00:24:59,061 - INFO - [USAGE] context=867 output=None
+2026-12-07 00:27:51,477 - INFO - Received binary image frame #90
