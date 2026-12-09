@@ -1,14 +1,14 @@
-google-adk==2.16.0
-google-genai==3.7.0
-fastapi==0.165.2
-uvicorn==0.55.0
-# Deliberately ahead of the google-adk (<16) cap, which is a
-# "last version we tested" bound rather than a real incompatibility.
-# Verified: every websockets API these libraries use still exists in 17.4.
-#
-# This makes the file unresolvable on its own -- overrides.txt lifts the caps.
-# Install with ./scripts/install_deps.sh, never a bare `pip install -r`.
-websockets==17.4
-python-dotenv==1.2.4
+# Unpinned on purpose: this project runs the latest release of everything.
+# scripts/install_deps.sh installs with --upgrade, so a run never downgrades.
+# If a new release breaks something, monkey patch it (adk_patches.py); never pin back.
+google-adk
+google-genai
+fastapi
+uvicorn
+# google-adk declares websockets<16, a "last version tested" bound rather than
+# a real incompatibility. overrides.txt lifts it so the latest websockets
+# installs. Use ./scripts/install_deps.sh, never a bare `pip install -r`.
+websockets
+python-dotenv
 # Required by the @pytest.mark.anyio tests; previously only present transitively via fastapi.
-anyio==4.16.0
+anyio

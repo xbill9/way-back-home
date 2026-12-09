@@ -1,0 +1,24 @@
+# 2026-12-09 local, scripts/scan_accuracy.py --rounds 2, MODEL default (models/gemini-4-live), adk_patches on
+# fastapi==0.166.0
+# google-adk==2.16.0
+# google-genai==3.8.0
+# uvicorn==0.56.0
+# websockets==17.4
+# tool calls per scan (from the .json): 1 1 1 1 1 1 1 1 1 1; server log: 0 lines matching error|1007|traceback
+  custom              digit 1: OK       reported=1 latency=0.5s   speech="one digit."
+  custom              digit 2: OK       reported=2 latency=0.65s  speech="two digits."
+  custom              digit 3: OK       reported=3 latency=0.66s  speech="three digits."
+  custom              digit 4: OK       reported=4 latency=0.39s  speech="four digits."
+  custom              digit 5: OK       reported=5 latency=0.66s  speech="five digits."
+  custom              digit 1: OK       reported=1 latency=0.67s  speech="one digit."
+  custom              digit 2: OK       reported=2 latency=0.62s  speech=""
+  custom              digit 3: OK       reported=3 latency=0.72s  speech="two digits."
+  custom              digit 4: OK       reported=4 latency=0.68s  speech="three digits. four digits."
+  custom              digit 5: OK       reported=5 latency=0.74s  speech="five digits."
+
+condition               hits     p50    p90         up      down  outcome
+--------------------------------------------------------------------------------------
+custom               10/10 ##########   0.66s  0.74s   129.1kb   66.8kb  clean
+
+mean uplink 129.1 kbit/s, downlink 66.8 kbit/s; video frame 16183 bytes at 1.0 FPS
+wrote docs/article-gemini4/evidence/scan-latest-deps-local.json

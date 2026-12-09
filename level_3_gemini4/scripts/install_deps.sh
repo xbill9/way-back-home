@@ -4,13 +4,13 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 # Single definition of how this project's dependencies get installed.
 #
-# requirements.txt pins websockets above the caps google-adk and google-genai
-# declare (see overrides.txt for why), so neither `pip install -r
-# requirements.txt` nor `uv pip install -r requirements.txt` can resolve it.
+# Nothing is pinned: every package goes to its latest release, with --upgrade,
+# so a run can raise a version and never lower one. google-adk caps websockets
+# below the latest (see overrides.txt for why that cap is lifted).
 #
-# uv has a first-class flag for this. pip does not -- --constraint can only
-# tighten an upper bound, never loosen one -- so the pip path installs
-# everything else first and then forces the pin, which leaves the same result.
+# uv has a first-class flag for the override. pip does not -- --constraint can
+# only tighten an upper bound, never loosen one -- so the pip path installs
+# everything else first and then upgrades websockets alone with --no-deps.
 #
 # Usage: ./scripts/install_deps.sh [--dev] [extra pip/uv args...]
 
@@ -37,18 +37,18 @@ if command -v uv >/dev/null 2>&1; then
     fi
 
     echo "Installing with uv (--override ${OVERRIDES})..."
-    uv pip install "${UV_TARGET[@]}" --override "$OVERRIDES" -r "$REQ_FILE" "$@"
+    uv pip install "${UV_TARGET[@]}" --upgrade --override "$OVERRIDES" -r "$REQ_FILE" "$@"
     if [ "$WANT_DEV" = true ]; then
-        uv pip install "${UV_TARGET[@]}" --override "$OVERRIDES" -r requirements-dev.txt "$@"
+        uv pip install "${UV_TARGET[@]}" --upgrade --override "$OVERRIDES" -r requirements-dev.txt "$@"
     fi
 else
     echo "Installing with pip (two-step; pip has no --override)..."
     # Everything except the overridden package, so its transitive deps all land.
-    grep -v '^websockets' "$REQ_FILE" | pip install -r /dev/stdin "$@"
-    # Then force the pin, skipping deps so pip does not re-resolve the cap.
-    pip install --no-deps "$OVERRIDE_PIN" "$@"
+    grep -v '^websockets' "$REQ_FILE" | pip install --upgrade -r /dev/stdin "$@"
+    # Then the latest websockets, skipping deps so pip does not re-apply the cap.
+    pip install --upgrade --no-deps "$OVERRIDE_PIN" "$@"
     if [ "$WANT_DEV" = true ]; then
-        grep -v '^websockets' requirements-dev.txt | pip install -r /dev/stdin "$@"
+        grep -v '^websockets' requirements-dev.txt | pip install --upgrade -r /dev/stdin "$@"
     fi
 fi
 

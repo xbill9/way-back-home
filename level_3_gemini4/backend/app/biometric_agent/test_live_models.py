@@ -100,15 +100,36 @@ class TestModelConstruction(unittest.TestCase):
         self.assertEqual(build_live_model(PRE_4), PRE_4)
 
 
+def _live_check_name() -> str:
+    """ADK 2.16.0 calls it `_is_gemini_3_x_live`; main renamed it (7edd10e514)."""
+    from google.adk.utils import model_name_utils as u
+
+    for name in ("_is_gemini_3_x_live", "_is_gemini_3_or_newer_live"):
+        if hasattr(u, name):
+            return name
+    raise AssertionError("ADK has neither Live-generation check; re-read ADK")
+
+
+def _patch_targets_this_adk() -> bool:
+    from . import adk_patches
+
+    return adk_patches._ORIGINAL_IS_GEMINI_3_X_LIVE is not None
+
+
 class TestAdkPatch(unittest.TestCase):
-    """adk_patches: ADK 2.16.0 picks the 3.x Live protocol by a `gemini-3.` name check."""
+    """adk_patches: ADK 2.16.0 picks the 3.x Live protocol by a `gemini-3.` name check.
+
+    The first two tests hold on any ADK, patched or fixed upstream; the rest only
+    mean something while the patch is the thing doing the work.
+    """
 
     def test_check_accepts_gemini_4_live_and_keeps_the_rest(self):
         from google.adk.utils import model_name_utils as u
 
+        check = getattr(u, _live_check_name())
         for name in (GEMINI_4_LIVE, "gemini-4-live", PRE_4, "gemini-3.8-live"):
             with self.subTest(name=name):
-                self.assertTrue(u._is_gemini_3_x_live(name))
+                self.assertTrue(check(name))
         for name in (
             TRANSLATE,
             "gemini-3.5-live-translate-preview",
@@ -117,10 +138,19 @@ class TestAdkPatch(unittest.TestCase):
             None,
         ):
             with self.subTest(name=name):
-                self.assertFalse(u._is_gemini_3_x_live(name))
+                self.assertFalse(check(name))
+
+    def test_real_connection_takes_the_3_x_path(self):
+        """Without this, tool calls are buffered until turn_complete."""
+        from google.adk.models.gemini_llm_connection import GeminiLlmConnection
+
+        conn = GeminiLlmConnection(gemini_session=object(), model_version=GEMINI_4_LIVE)
+        self.assertTrue(getattr(conn, _live_check_name()))
 
     def test_both_adk_call_sites_see_the_patch(self):
         """Both read the check through the module attribute, not a local copy."""
+        if not _patch_targets_this_adk():
+            self.skipTest("this ADK carries the upstream fix; the patch is inert")
         from google.adk.flows.llm_flows import basic
         from google.adk.models import gemini_llm_connection
 
@@ -132,14 +162,9 @@ class TestAdkPatch(unittest.TestCase):
             gemini_llm_connection.model_name_utils._is_gemini_3_x_live, patched
         )
 
-    def test_real_connection_takes_the_3_x_path(self):
-        """Without this, tool calls are buffered until turn_complete."""
-        from google.adk.models.gemini_llm_connection import GeminiLlmConnection
-
-        conn = GeminiLlmConnection(gemini_session=object(), model_version=GEMINI_4_LIVE)
-        self.assertTrue(conn._is_gemini_3_x_live)
-
     def test_apply_is_idempotent(self):
+        if not _patch_targets_this_adk():
+            self.skipTest("this ADK carries the upstream fix; the patch is inert")
         from google.adk.utils import model_name_utils as u
 
         from . import adk_patches
@@ -147,6 +172,37 @@ class TestAdkPatch(unittest.TestCase):
         adk_patches.apply()
         adk_patches.apply()
         self.assertIs(u._is_gemini_3_x_live, adk_patches._is_gemini_3_x_or_later_live)
+
+    def test_import_survives_the_upstream_rename(self):
+        """The fixed ADK has no `_is_gemini_3_x_live`; importing must not raise."""
+        import importlib
+
+        from google.adk.utils import model_name_utils as u
+
+        from . import adk_patches
+
+        had = hasattr(u, "_is_gemini_3_x_live")
+        saved = adk_patches._ORIGINAL_IS_GEMINI_3_X_LIVE
+        current = getattr(u, "_is_gemini_3_x_live", None)
+        try:
+            if had:
+                delattr(u, "_is_gemini_3_x_live")
+            importlib.reload(adk_patches)
+            self.assertFalse(adk_patches.needed())
+            self.assertFalse(hasattr(u, "_is_gemini_3_x_live"))
+        finally:
+            if had:
+                u._is_gemini_3_x_live = saved
+                importlib.reload(adk_patches)
+                self.assertIs(type(current), type(u._is_gemini_3_x_live))
+
+    def test_steps_aside_when_adk_already_accepts_gemini_4(self):
+        from . import adk_patches
+
+        with mock.patch.object(
+            adk_patches, "_ORIGINAL_IS_GEMINI_3_X_LIVE", lambda name: True
+        ):
+            self.assertFalse(adk_patches.needed())
 
 
 class TestThinkingConfig(unittest.TestCase):

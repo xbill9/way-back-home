@@ -34,10 +34,9 @@ RUN pip install uv
 COPY requirements.txt overrides.txt ./
 # Install the Python dependencies.
 #
-# --override is required, not optional: requirements.txt pins websockets above
-# the cap google-adk (<16) declares, so a plain
-# `uv pip install -r requirements.txt` fails with "No solution found ... your
-# requirements are unsatisfiable" and the image never builds. See overrides.txt.
+# --override is required, not optional: google-adk caps websockets below the
+# latest release, and overrides.txt lifts that cap. Nothing is pinned, so every
+# build takes the latest release of everything. See overrides.txt.
 RUN uv pip install --no-cache-dir --system --override overrides.txt -r requirements.txt
 
 # Copy the contents of your backend application directory directly into the working directory.

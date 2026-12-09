@@ -107,6 +107,27 @@
    "conclusion": "HOLDS"
   },
   {
+   "id": "acc-latest-deps-local",
+   "statement": "Gemini 4 Live patched, google-genai 3.8.0 (2026-12-09) correct counts 10/10",
+   "paper_value": {
+    "k": 10,
+    "n": 10
+   },
+   "paper_source": "devto-gemini4-live-adk216.md Compare and Contrast / Summary; evidence scan-latest-deps-local.json",
+   "computed": {
+    "k": 10,
+    "n": 10,
+    "rate_pct": 100.0,
+    "wilson95_pct": [
+     72.2,
+     100.0
+    ]
+   },
+   "verdict": "VERIFIED",
+   "reason": "k/n recomputed from per-trial outcomes",
+   "conclusion": "HOLDS"
+  },
+  {
    "id": "mcnemar-gemini-4-live-default-vs-gemini-4-live-no-patch",
    "statement": "patch on (10/10) vs stock ADK (1/10)",
    "paper_value": null,
@@ -342,6 +363,49 @@
    "paper_source": "devto-gemini4-live-adk216.md",
    "computed": {
     "p90_s": 3.55,
+    "method": "sorted[min(n-1, int(0.9 n))], i.e. the maximum for n=10 and n=5"
+   },
+   "verdict": "VERIFIED",
+   "reason": "reproduces with scan_accuracy's index method; with n=10 that index is the slowest scan",
+   "conclusion": "HOLDS"
+  },
+  {
+   "id": "median-latest-deps-local",
+   "statement": "median scan to report_digit 0.66 s",
+   "paper_value": {
+    "median_s": 0.66
+   },
+   "paper_source": "devto-gemini4-live-adk216.md",
+   "computed": {
+    "median_s": 0.66,
+    "median_s_printed": "0.66",
+    "upper_middle_value_s": 0.66,
+    "sorted_latencies_s": [
+     0.39,
+     0.5,
+     0.62,
+     0.65,
+     0.66,
+     0.66,
+     0.67,
+     0.68,
+     0.72,
+     0.74
+    ]
+   },
+   "verdict": "VERIFIED",
+   "reason": "true median matches",
+   "conclusion": "HOLDS"
+  },
+  {
+   "id": "p90-latest-deps-local",
+   "statement": "90th percentile 0.74 s",
+   "paper_value": {
+    "p90_s": 0.74
+   },
+   "paper_source": "devto-gemini4-live-adk216.md",
+   "computed": {
+    "p90_s": 0.74,
     "method": "sorted[min(n-1, int(0.9 n))], i.e. the maximum for n=10 and n=5"
    },
    "verdict": "VERIFIED",

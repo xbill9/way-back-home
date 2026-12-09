@@ -24,6 +24,7 @@ runs = {
         "gemini-3.1-flash-live",
         "gemini-4-live-blocking",
         "gemini-4-live-thinking-high",
+        "latest-deps-local",
     ]
 }
 
@@ -77,6 +78,11 @@ for key, label, pv in [
     ("gemini-3.1-flash-live", "Gemini 3.1 Flash Live", "10/10"),
     ("gemini-4-live-blocking", "Gemini 4 Live BLOCKING", "10/10"),
     ("gemini-4-live-thinking-high", "Gemini 4 Live HIGH thinking", "5/5"),
+    (
+        "latest-deps-local",
+        "Gemini 4 Live patched, google-genai 3.8.0 (2026-12-09)",
+        "10/10",
+    ),
 ]:
     r = runs[key]
     k, n = r["hits"], r["trials"]
@@ -145,6 +151,7 @@ for key, med, p90 in [
     ("gemini-3.1-flash-live", 0.62, 0.66),
     ("gemini-4-live-blocking", 0.70, 0.88),
     ("gemini-4-live-thinking-high", 2.53, 3.55),
+    ("latest-deps-local", 0.66, 0.74),
 ]:
     L = sorted(lat(runs[key]))
     idx_med = L[len(L) // 2]
