@@ -88,6 +88,11 @@ def parse_args() -> argparse.Namespace:
         ),
     )
     p.add_argument(
+        "--lang",
+        default=None,
+        help="session language, sent as ?lang= the way the UI's menu does (e.g. es-ES)",
+    )
+    p.add_argument(
         "--sessions",
         type=int,
         default=1,
@@ -319,6 +324,8 @@ async def run_condition(args: argparse.Namespace, cond: dict) -> dict:
     }
 
     url = f"{args.url.rstrip('/')}/ws/scan-accuracy/{uuid.uuid4()}"
+    if args.lang:
+        url += f"?lang={args.lang}"
     received: list[dict] = []
     counters = {"video_bytes": 0, "video_frames": 0, "audio_bytes": 0, "down_bytes": 0}
 

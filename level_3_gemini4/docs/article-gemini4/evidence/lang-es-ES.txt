@@ -1,0 +1,23 @@
+# 2026-12-09T16:36:42-05:00 label=lang-es-ES rounds=2 scan: --lang es-ES env: 
+# google-adk==2.16.0 imported from /home/xbill/.pyenv/versions/3.14.7/lib/python3.14/site-packages/google/adk
+# google-genai==3.8.0
+# fastapi==0.166.0
+# uvicorn==0.56.0
+# websockets==17.4
+  custom              digit 1: OK       reported=1 latency=0.46s  speech="un dígito."
+  custom              digit 2: OK       reported=2 latency=0.55s  speech="dos dígitos."
+  custom              digit 3: OK       reported=3 latency=0.43s  speech="tres dígitos."
+  custom              digit 4: OK       reported=4 latency=0.57s  speech="cuatro dígitos."
+  custom              digit 5: OK       reported=5 latency=0.49s  speech="cinco dígitos."
+  custom              digit 1: OK       reported=1 latency=0.56s  speech="un dígito."
+  custom              digit 2: OK       reported=2 latency=0.67s  speech="dos dígitos."
+  custom              digit 3: OK       reported=3 latency=0.43s  speech="tres dígitos."
+  custom              digit 4: OK       reported=4 latency=0.75s  speech="cuatro dígitos."
+  custom              digit 5: OK       reported=5 latency=0.69s  speech="cinco dígitos."
+
+condition               hits     p50    p90         up      down  outcome
+--------------------------------------------------------------------------------------
+custom               10/10 ##########   0.56s  0.75s   129.4kb   38.5kb  clean
+
+mean uplink 129.4 kbit/s, downlink 38.5 kbit/s; video frame 16183 bytes at 1.0 FPS
+wrote docs/article-gemini4/evidence/rerun/lang-es-ES.json

@@ -224,22 +224,72 @@ rec(
     "independent sessions, misses vs hits",
 )
 
-# 8. Cloud Run
-h = hits(results("cloud-run-scan"))
+# 8. Cloud Run, revision 00002 (client SCAN_SETTLE_MS=500)
+h = hits(results("cloud-run-3-scan"))
 rec(
     "cloud_run_scan",
     "Cloud Run 10/10",
     {"k": 10, "n": 10},
     {"k": sum(h), "n": len(h)},
-    "cloud-run-scan.json",
+    "cloud-run-3-scan.json",
 )
-cf, cl = first_and_later(["cloud-run-first-scan"])
+cf, cl = first_and_later(["cloud-run-3-es-primed"])
 rec(
-    "cloud_run_first",
-    "Cloud Run primed: 12/12 first, 12/12 later",
-    [12, 12],
+    "cloud_run_es_primed",
+    "Cloud Run, Spanish, primed: 6/6 first, 18/18 later (24/24)",
+    [6, 18],
     [sum(hits(cf)), sum(hits(cl))],
-    "cloud-run-first-scan.json",
+    "cloud-run-3-es-primed.json",
+)
+
+# 9. Wait after the burst, on Cloud Run
+gaps = {}
+for g in ("0.2", "0.5"):
+    f, later = first_and_later([f"cloud-run-2-gap-{g}"])
+    gaps[g] = (sum(hits(f)), len(f), sum(hits(later)), len(later))
+    gaps[g + "_prev"] = sum(
+        r["outcome"] == "wrong" and r["reported"] == p
+        for s in json.loads((E / f"cloud-run-2-gap-{g}.json").read_text())
+        for p, r in zip(
+            [1] + [x["expected"] for x in s["results"]], s["results"], strict=False
+        )
+    )
+rec(
+    "cloud_run_gap",
+    "Cloud Run later scans: 33/36 at 0.2 s, 36/36 at 0.5 s; first scans 12/12 each",
+    [12, 33, 12, 36],
+    [gaps["0.2"][0], gaps["0.2"][2], gaps["0.5"][0], gaps["0.5"][2]],
+    "cloud-run-2-gap-{0.2,0.5}.json",
+)
+rec(
+    "cloud_run_gap_misses",
+    "on Cloud Run 0.2 s missed 3 of 36 later scans, 0.5 s none",
+    [3, 0],
+    [gaps["0.2"][3] - gaps["0.2"][2], gaps["0.5"][3] - gaps["0.5"][2]],
+    "cloud-run-2-gap-{0.2,0.5}.json",
+)
+rec(
+    "cloud_run_gap_previous",
+    "all three misses at 0.2 s named the hand before",
+    3,
+    gaps["0.2_prev"],
+    "previous hand = primed 1, then the session's prior expected digit",
+)
+
+# 10. Other languages
+h = hits(results("lang-es-ES"))
+rec("lang_es", "Spanish 10/10", 10, sum(h), "lang-es-ES.json")
+f, later = first_and_later(["first-scan-es-ES"])
+rec(
+    "lang_es_primed",
+    "Spanish primed 12/12 and 12/12",
+    [12, 12],
+    [sum(hits(f)), sum(hits(later))],
+    "first-scan-es-ES.json",
+)
+ja = [sum(hits(results(n))) for n in ("lang-ja-JP", "lang-ja-JP-2", "lang-ja-JP-3")]
+rec(
+    "lang_ja", "Japanese 9/10, 10/10, 10/10", [9, 10, 10], ja, "lang-ja-JP{,-2,-3}.json"
 )
 
 out = {"env": ENV, "claims": claims}

@@ -1,0 +1,38 @@
+# 2026-12-09T17:24:05-05:00 revision biometric-scout-gemini4-00002-knc (google-adk 2.16.0, google-genai 3.8.0; client SCAN_SETTLE_MS=500): --lang es-ES --prime 1:12 --digits 4,2,5,3 --hold 7 --stimulus-delay 0.5 --sessions 6
+  custom#1            digit 4: OK       reported=4 latency=0.63s  speech="cuatro dígitos."
+  custom#1            digit 2: OK       reported=2 latency=0.68s  speech="dos dígitos."
+  custom#1            digit 5: OK       reported=5 latency=0.67s  speech="cinco dígitos."
+  custom#1            digit 3: OK       reported=3 latency=0.47s  speech="tres dígitos."
+  custom#2            digit 4: OK       reported=4 latency=0.41s  speech="cuatro dígitos."
+  custom#2            digit 2: OK       reported=2 latency=0.54s  speech="dos dígitos."
+  custom#2            digit 5: OK       reported=5 latency=0.66s  speech="cinco dígitos."
+  custom#2            digit 3: OK       reported=3 latency=0.63s  speech="tres dígitos."
+  custom#3            digit 4: OK       reported=4 latency=0.87s  speech="cuatro dígitos."
+  custom#3            digit 2: OK       reported=2 latency=0.52s  speech="dos dígitos."
+  custom#3            digit 5: OK       reported=5 latency=0.59s  speech="cinco dígitos."
+  custom#3            digit 3: OK       reported=3 latency=0.43s  speech="tres dígitos."
+  custom#4            digit 4: OK       reported=4 latency=0.65s  speech="cuatro dígitos."
+  custom#4            digit 2: OK       reported=2 latency=0.59s  speech="dos dígitos."
+  custom#4            digit 5: OK       reported=5 latency=0.62s  speech="cinco dígitos."
+  custom#4            digit 3: OK       reported=3 latency=0.9s   speech="tres dígitos."
+  custom#5            digit 4: OK       reported=4 latency=0.46s  speech="cuatro dígitos."
+  custom#5            digit 2: OK       reported=2 latency=0.67s  speech="dos dígitos."
+  custom#5            digit 5: OK       reported=5 latency=0.65s  speech="cinco dígitos."
+  custom#5            digit 3: OK       reported=3 latency=0.53s  speech="tres dígitos."
+  custom#6            digit 4: OK       reported=4 latency=0.47s  speech="cuatro dígitos."
+  custom#6            digit 2: OK       reported=2 latency=0.39s  speech="dos dígitos."
+  custom#6            digit 5: OK       reported=5 latency=0.6s   speech="cinco dígitos."
+  custom#6            digit 3: OK       reported=3 latency=0.58s  speech="tres dígitos."
+
+condition               hits     p50    p90         up      down  outcome
+--------------------------------------------------------------------------------------
+custom#1             4/4 ##########   0.67s  0.68s   183.2kb   52.6kb  clean
+custom#2             4/4 ##########   0.63s  0.66s   183.2kb   52.0kb  clean
+custom#3             4/4 ##########   0.59s  0.87s   183.2kb   50.4kb  clean
+custom#4             4/4 ##########   0.65s  0.90s   183.2kb   47.2kb  clean
+custom#5             4/4 ##########   0.65s  0.67s   183.2kb   50.3kb  clean
+custom#6             4/4 ##########   0.58s  0.60s   183.2kb   50.0kb  clean
+
+mean uplink 183.2 kbit/s, downlink 50.4 kbit/s; video frame 16034 bytes at 1.0 FPS
+first scan of a session: 6/6 correct (0 reported the primed pose); later scans: 18/18
+wrote docs/article-gemini4/evidence/cloud-run-3-es-primed.json

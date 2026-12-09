@@ -1,0 +1,49 @@
+# 2026-12-09T16:45:57-05:00 label=first-scan-gap-0.2-now rounds=1 scan: --prime 1:12 --digits 4,2 --hold 7 --stimulus-delay 0.2 --sessions 12 env: 
+# google-adk==2.16.0 imported from /home/xbill/.pyenv/versions/3.14.7/lib/python3.14/site-packages/google/adk
+# google-genai==3.8.0
+# fastapi==0.166.0
+# uvicorn==0.56.0
+# websockets==17.4
+  custom#1            digit 4: OK       reported=4 latency=0.54s  speech="four digits."
+  custom#1            digit 2: OK       reported=2 latency=0.64s  speech="two digits."
+  custom#2            digit 4: OK       reported=4 latency=0.64s  speech="four digits."
+  custom#2            digit 2: OK       reported=2 latency=0.54s  speech="two digits."
+  custom#3            digit 4: OK       reported=4 latency=0.52s  speech="four digits."
+  custom#3            digit 2: OK       reported=2 latency=0.57s  speech="two digits."
+  custom#4            digit 4: OK       reported=4 latency=0.44s  speech="four digits."
+  custom#4            digit 2: OK       reported=2 latency=0.43s  speech="two digits."
+  custom#5            digit 4: OK       reported=4 latency=0.52s  speech="four digits."
+  custom#5            digit 2: OK       reported=2 latency=0.39s  speech="two digits."
+  custom#6            digit 4: OK       reported=4 latency=0.61s  speech="four digits."
+  custom#6            digit 2: OK       reported=2 latency=0.54s  speech="two digits."
+  custom#7            digit 4: OK       reported=4 latency=0.33s  speech="four digits."
+  custom#7            digit 2: OK       reported=2 latency=0.49s  speech="two digits."
+  custom#8            digit 4: OK       reported=4 latency=0.53s  speech="four digits."
+  custom#8            digit 2: OK       reported=2 latency=0.64s  speech="two digits."
+  custom#9            digit 4: OK       reported=4 latency=0.48s  speech="four digits."
+  custom#9            digit 2: OK       reported=2 latency=0.6s   speech="two digits."
+  custom#10           digit 4: OK       reported=4 latency=0.36s  speech="four digits."
+  custom#10           digit 2: OK       reported=2 latency=0.6s   speech="two digits."
+  custom#11           digit 4: OK       reported=4 latency=0.55s  speech="four digits."
+  custom#11           digit 2: OK       reported=2 latency=0.39s  speech="two digits."
+  custom#12           digit 4: OK       reported=4 latency=0.64s  speech="four digits."
+  custom#12           digit 2: OK       reported=2 latency=0.64s  speech="two digits."
+
+condition               hits     p50    p90         up      down  outcome
+--------------------------------------------------------------------------------------
+custom#1             2/2 ##########   0.64s  0.64s   229.8kb   52.0kb  clean
+custom#2             2/2 ##########   0.64s  0.64s   229.8kb   51.5kb  clean
+custom#3             2/2 ##########   0.57s  0.57s   229.8kb   54.1kb  clean
+custom#4             2/2 ##########   0.44s  0.44s   229.8kb   53.4kb  clean
+custom#5             2/2 ##########   0.52s  0.52s   229.8kb   49.3kb  clean
+custom#6             2/2 ##########   0.61s  0.61s   229.8kb   48.6kb  clean
+custom#7             2/2 ##########   0.49s  0.49s   229.8kb   47.6kb  clean
+custom#8             2/2 ##########   0.64s  0.64s   229.8kb   49.1kb  clean
+custom#9             2/2 ##########   0.60s  0.60s   229.8kb   49.1kb  clean
+custom#10            2/2 ##########   0.60s  0.60s   229.8kb   56.3kb  clean
+custom#11            2/2 ##########   0.55s  0.55s   229.8kb   45.1kb  clean
+custom#12            2/2 ##########   0.64s  0.64s   229.8kb   51.3kb  clean
+
+mean uplink 229.8 kbit/s, downlink 50.6 kbit/s; video frame 15472 bytes at 1.0 FPS
+first scan of a session: 12/12 correct (0 reported the primed pose); later scans: 12/12
+wrote docs/article-gemini4/evidence/rerun/first-scan-gap-0.2-now.json

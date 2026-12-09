@@ -1,0 +1,6 @@
+# 2026-12-09T17:30:10-05:00 revision biometric-scout-gemini4-00002-knc log: 1054 entries; severities:
+   1031 
+     13 INFO
+      9 WARNING
+# all 9 WARNING entries: 404 GET /config.json (BiometricLock's optional progress hook, one per completed round; no config.json is deployed)
+# lines matching error|traceback|1007|1011: 0

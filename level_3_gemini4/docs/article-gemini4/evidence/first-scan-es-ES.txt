@@ -1,0 +1,49 @@
+# 2026-12-09T16:39:54-05:00 label=first-scan-es-ES rounds=1 scan: --lang es-ES --prime 1:12 --digits 4,2 --hold 7 --stimulus-delay 0.5 --sessions 12 env: 
+# google-adk==2.16.0 imported from /home/xbill/.pyenv/versions/3.14.7/lib/python3.14/site-packages/google/adk
+# google-genai==3.8.0
+# fastapi==0.166.0
+# uvicorn==0.56.0
+# websockets==17.4
+  custom#1            digit 4: OK       reported=4 latency=0.38s  speech="cuatro dígitos."
+  custom#1            digit 2: OK       reported=2 latency=0.45s  speech="dos dígitos."
+  custom#2            digit 4: OK       reported=4 latency=0.35s  speech="cuatro dígitos."
+  custom#2            digit 2: OK       reported=2 latency=0.62s  speech="dos dígitos."
+  custom#3            digit 4: OK       reported=4 latency=0.64s  speech="cuatro dígitos."
+  custom#3            digit 2: OK       reported=2 latency=0.36s  speech="dos dígitos."
+  custom#4            digit 4: OK       reported=4 latency=0.42s  speech="cuatro dígitos."
+  custom#4            digit 2: OK       reported=2 latency=0.45s  speech="dos dígitos."
+  custom#5            digit 4: OK       reported=4 latency=0.49s  speech="cuatro dígitos."
+  custom#5            digit 2: OK       reported=2 latency=0.45s  speech="dos dígitos."
+  custom#6            digit 4: OK       reported=4 latency=0.31s  speech="cuatro dígitos."
+  custom#6            digit 2: OK       reported=2 latency=0.65s  speech="dos dígitos."
+  custom#7            digit 4: OK       reported=4 latency=0.36s  speech="cuatro dígitos."
+  custom#7            digit 2: OK       reported=2 latency=0.57s  speech="dos dígitos."
+  custom#8            digit 4: OK       reported=4 latency=0.56s  speech="cuatro dígitos."
+  custom#8            digit 2: OK       reported=2 latency=0.51s  speech="dos dígitos."
+  custom#9            digit 4: OK       reported=4 latency=0.48s  speech="cuatro dígitos."
+  custom#9            digit 2: OK       reported=2 latency=0.45s  speech="dos dígitos."
+  custom#10           digit 4: OK       reported=4 latency=0.39s  speech="cuatro dígitos."
+  custom#10           digit 2: OK       reported=2 latency=0.63s  speech="dos dígitos."
+  custom#11           digit 4: OK       reported=4 latency=0.43s  speech="cuatro dígitos."
+  custom#11           digit 2: OK       reported=2 latency=0.61s  speech="dos dígitos."
+  custom#12           digit 4: OK       reported=4 latency=0.5s   speech="cuatro dígitos."
+  custom#12           digit 2: OK       reported=2 latency=0.58s  speech="dos dígitos."
+
+condition               hits     p50    p90         up      down  outcome
+--------------------------------------------------------------------------------------
+custom#1             2/2 ##########   0.45s  0.45s   229.8kb   64.8kb  clean
+custom#2             2/2 ##########   0.62s  0.62s   229.8kb   55.9kb  clean
+custom#3             2/2 ##########   0.64s  0.64s   229.8kb   55.1kb  clean
+custom#4             2/2 ##########   0.45s  0.45s   229.8kb   58.8kb  clean
+custom#5             2/2 ##########   0.49s  0.49s   229.8kb   59.4kb  clean
+custom#6             2/2 ##########   0.65s  0.65s   229.8kb   61.5kb  clean
+custom#7             2/2 ##########   0.57s  0.57s   229.8kb   64.7kb  clean
+custom#8             2/2 ##########   0.56s  0.56s   229.8kb   56.4kb  clean
+custom#9             2/2 ##########   0.48s  0.48s   229.8kb   53.7kb  clean
+custom#10            2/2 ##########   0.63s  0.63s   229.8kb   54.5kb  clean
+custom#11            2/2 ##########   0.61s  0.61s   229.8kb   59.0kb  clean
+custom#12            2/2 ##########   0.58s  0.58s   229.8kb   60.6kb  clean
+
+mean uplink 229.8 kbit/s, downlink 58.7 kbit/s; video frame 15472 bytes at 1.0 FPS
+first scan of a session: 12/12 correct (0 reported the primed pose); later scans: 12/12
+wrote docs/article-gemini4/evidence/rerun/first-scan-es-ES.json

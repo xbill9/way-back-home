@@ -11,7 +11,7 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 #   scripts/article_condition.sh delay-1.0 --scan "--stimulus-delay 1.0" --
 #
 # Output: $OUT_DIR/<label>.{txt,json,server.log,wire.jsonl}
-# (OUT_DIR defaults to docs/article-gemini4/evidence/rerun).
+# (OUT_DIR defaults to docs/article-gemini4/evidence).
 
 LABEL="$1"
 shift
@@ -27,7 +27,7 @@ if [ "${1:-}" = "--scan" ]; then
 fi
 [ "${1:-}" = "--" ] && shift
 
-OUT_DIR="${OUT_DIR:-docs/article-gemini4/evidence/rerun}"
+OUT_DIR="${OUT_DIR:-docs/article-gemini4/evidence}"
 mkdir -p "$OUT_DIR"
 OUT="$OUT_DIR/$LABEL"
 rm -f "$OUT".wire.jsonl "$OUT".server.log

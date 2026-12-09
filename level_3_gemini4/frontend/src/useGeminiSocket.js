@@ -60,8 +60,10 @@ export function useGeminiSocket(
   // "scan" 50 ms after the new pose's first frame it scored 1/10, seven of
   // the misses naming the PREVIOUS pose; at 200, 400, 700 and 1000 ms, 10/10
   // each (scan_accuracy.py --stimulus-delay, 2026-12-09, google-genai 3.8.0).
-  // The browser's first-scan misses had 30-380 ms. 500 leaves margin over
-  // the 200 that measured clean, at half a second per scan.
+  // Measured on Cloud Run with --prime 1:12 --digits 4,2,5,3 --sessions 12:
+  // a 0.2 s gap missed 3 of 36 later scans (each named the previous hand),
+  // 0.5 s scored 48/48. Locally 0.2 s was clean, so the network decides it.
+  // The browser's first-scan misses had the text sent BEFORE the frames.
   const SCAN_SETTLE_MS = 500;
   const getStreamer = useCallback(() => {
     audioStreamer.current ??= new AudioStreamer(24000); // 24kHz out

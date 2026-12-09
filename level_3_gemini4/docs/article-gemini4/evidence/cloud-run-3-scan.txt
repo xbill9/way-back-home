@@ -1,0 +1,18 @@
+# 2026-12-09T17:22:31-05:00 revision biometric-scout-gemini4-00002-knc (google-adk 2.16.0, google-genai 3.8.0; client SCAN_SETTLE_MS=500): --rounds 2
+  custom              digit 1: OK       reported=1 latency=0.47s  speech="one digit."
+  custom              digit 2: OK       reported=2 latency=0.59s  speech="two digits."
+  custom              digit 3: OK       reported=3 latency=0.43s  speech="three digits."
+  custom              digit 4: OK       reported=4 latency=0.67s  speech="four digits."
+  custom              digit 5: OK       reported=5 latency=0.88s  speech="five digits."
+  custom              digit 1: OK       reported=1 latency=0.7s   speech="one digit."
+  custom              digit 2: OK       reported=2 latency=0.95s  speech="two digits."
+  custom              digit 3: OK       reported=3 latency=0.68s  speech="three digits."
+  custom              digit 4: OK       reported=4 latency=0.69s  speech="four digits."
+  custom              digit 5: OK       reported=5 latency=0.68s  speech="five digits."
+
+condition               hits     p50    p90         up      down  outcome
+--------------------------------------------------------------------------------------
+custom               10/10 ##########   0.68s  0.95s   129.4kb   37.4kb  clean
+
+mean uplink 129.4 kbit/s, downlink 37.4 kbit/s; video frame 16183 bytes at 1.0 FPS
+wrote docs/article-gemini4/evidence/cloud-run-3-scan.json

@@ -385,6 +385,17 @@ await captureBurstRef.current?.();
 await new Promise((r) => setTimeout(r, SCAN_SETTLE_MS));
 ```
 
+Over a real network, 0.2 s is too short. On Cloud Run, with one finger held 12 s and then four new hands per session, twelve sessions per gap:
+
+```console
+$ python3 scripts/scan_accuracy.py --url wss://... --prime 1:12 --digits 4,2,5,3 --hold 7 --stimulus-delay 0.2 --sessions 12
+first scan of a session: 12/12 correct (0 reported the primed pose); later scans: 33/36
+$ python3 scripts/scan_accuracy.py --url wss://... --prime 1:12 --digits 4,2,5,3 --hold 7 --stimulus-delay 0.5 --sessions 12
+first scan of a session: 12/12 correct (0 reported the primed pose); later scans: 36/36
+```
+
+All three misses at 0.2 s named the hand before. At 0.5 s every scan was correct, so the wait stays at 500 ms.
+
 **The first scan leans towards a hand held for a long time.** The scoring script's `--prime 1:12` shows one finger for 12 s with no scan, then a new hand and the session's first scan. With the plain word "scan", twelve sessions per gap:
 
 ```console
@@ -409,6 +420,18 @@ first scan of a session: 36/36 correct (0 reported the primed pose); later scans
 ```
 
 Thirty-six of thirty-six first scans against twenty of twenty-four, a two-sided Fisher p of 0.022. `SCAN_STIMULUS=` with an empty value restores the bare word.
+
+The wording is English whatever language the session speaks, and the model still answers in the session's language. Picked with `--lang`, the same value the UI's language menu sends:
+
+```console
+$ python3 scripts/scan_accuracy.py --lang es-ES --rounds 2
+  custom              digit 3: OK       reported=3 latency=0.43s  speech="tres dígitos."
+custom               10/10 ##########   0.56s  0.75s   129.4kb   38.5kb  clean
+$ python3 scripts/scan_accuracy.py --lang es-ES --prime 1:12 --digits 4,2 --hold 7 --stimulus-delay 0.5 --sessions 12
+first scan of a session: 12/12 correct (0 reported the primed pose); later scans: 12/12
+```
+
+Japanese scored 9/10, 10/10 and 10/10 over three sessions. Its one miss was the first scan of the first session, which reported five fingers for one.
 
 ---
 
@@ -437,15 +460,15 @@ $ PROJECT_ID=aisprint-491218 make build
  + google-genai==3.8.0
  + uvicorn==0.56.0
  + websockets==17.4
-ID                                    CREATE_TIME                DURATION  ...  STATUS
-0058c53b-7821-4854-a36f-ce5ae8a4b0ae  2026-12-09T21:04:44+00:00  53S       ...  SUCCESS
+ID                                    CREATE_TIME                DURATION  SOURCE ...
+f19c5d24-b6cf-4876-bec5-8712093752a0  2026-12-09T22:20:41+00:00  1M        gs://aisprint-491218_cloudbuild/source/...
 ```
 
 The deploy stores the API key in Secret Manager and passes it to the service with `--set-secrets`:
 
 ```console
 $ PROJECT_ID=aisprint-491218 make deploy
-Service [biometric-scout-gemini4] revision [biometric-scout-gemini4-00001-wxg] has been deployed and is serving 100 percent of traffic.
+Service [biometric-scout-gemini4] revision [biometric-scout-gemini4-00002-knc] has been deployed and is serving 100 percent of traffic.
 Service URL: https://biometric-scout-gemini4-289270257791.us-central1.run.app
 WARNING: deployed with an open WebSocket origin policy.
 ```
@@ -456,24 +479,24 @@ The open origin policy is deliberate for a short-lived demo. Set `ALLOWED_ORIGIN
 
 #### Step 9 — Validate on Cloud Run
 
-The ten scans, pointed at the deployed service, then twelve primed first-scan sessions:
+The ten scans, pointed at the deployed service, then six primed sessions in Spanish:
 
 ```console
 $ python3 scripts/scan_accuracy.py --url wss://biometric-scout-gemini4-289270257791.us-central1.run.app --rounds 2
-custom               10/10 ##########   0.72s  0.78s   129.4kb   32.5kb  clean
-$ python3 scripts/scan_accuracy.py --url wss://... --prime 1:12 --digits 4,2 --hold 7 --stimulus-delay 0.5 --sessions 12
-first scan of a session: 12/12 correct (0 reported the primed pose); later scans: 12/12
+custom               10/10 ##########   0.68s  0.95s   129.4kb   37.4kb  clean
+$ python3 scripts/scan_accuracy.py --url wss://... --lang es-ES --prime 1:12 --digits 4,2,5,3 --hold 7 --stimulus-delay 0.5 --sessions 6
+first scan of a session: 6/6 correct (0 reported the primed pose); later scans: 18/18
 ```
 
 Then the real UI in Chrome, six rounds of four scans. The page's camera was a canvas drawing the same five hand images, and its speech recognizer was a stand-in that hears "scan", so the app's own wake-word, scan-queue and socket code ran unchanged (`scripts/browser_standin.js`). Each round held one finger for 12 s before its first scan, and each target went up 0.7 s before its "scan":
 
 ```plaintext
 round:shown->reported
-1:2->2 1:5->5 1:4->4 1:1->1 2:5->5 2:1->1 2:2->2 2:4->4 3:4->4 3:3->3 3:1->1 3:2->2
-4:5->5 4:4->4 4:1->1 4:3->3 5:3->3 5:2->2 5:5->5 5:1->1 6:4->4 6:3->3 6:2->2 6:1->1
+1:3->3 1:1->1 1:5->5 1:2->2 2:3->3 2:2->2 2:1->1 2:5->5 3:4->4 3:5->5 3:1->1 3:2->2
+4:4->4 4:2->2 4:3->3 4:5->5 5:3->3 5:1->1 5:4->4 5:5->5 6:5->5 6:3->3 6:1->1 6:4->4
 ```
 
-Twenty-four of twenty-four, one detection per scan, and every first scan correct after the held finger. The service log has 949 lines and no errors over all three runs, with one repeat `report_digit` that the backend answered and suppressed.
+Twenty-four of twenty-four, one detection per scan, and every first scan correct after the held finger. Three more rounds with Spanish picked in the language menu scored 12 of 12, with the transcript reading "Cinco dígitos." The service log has 1,054 entries and no errors over all of it. Its nine warnings are 404s for `/config.json`, which the UI's optional progress hook requests once per completed round and this deploy does not ship.
 
 ---
 
@@ -484,8 +507,8 @@ The service runs with `--min-instances=1`, so it bills while idle. Delete it and
 ```console
 $ gcloud run services delete biometric-scout-gemini4 --project aisprint-491218 --region us-central1 --quiet
 Deleted service [biometric-scout-gemini4].
-$ gcloud container images delete gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:f22255d0... --force-delete-tags --quiet
-Deleted [gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:f22255d008e2581bd74eca7c4bc1a3c12dc8f3cf8fe4ebfe1bfe07205b8f5bb6].
+$ gcloud container images delete gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:030cde30... --force-delete-tags --quiet
+Deleted [gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:030cde304fc8f69aa7b35f645bd6a433f5e1b1f335a3b3d26823f687d788b049].
 ```
 
 The Secret Manager secret stays, since other services in the project share it.
@@ -546,9 +569,9 @@ The goal of this article was to move a working Gemini Live agent from Gemini 3.1
 - 🟢 **ADK 2.16.1 carries the fix**: 20/20 with the patch off, and the patch steps aside on its own.
 - ❌ **`HIGH` thinking with `SILENT` scheduling is refused at setup** with a 1007, until the tools switch to `NON_BLOCKING` with no scheduling.
 - ⚠️ **`HIGH` thinking works but costs 2.10 s median per detection** and opens every reply with filler.
-- ❌ **A frame sent 50 ms before "scan" is missed** (1/10); 200 ms and more scored 10/10 at every gap.
+- ❌ **A frame sent 50 ms before "scan" is missed** (1/10); locally 200 ms and more scored 10/10, but on Cloud Run 0.2 s missed 3 of 36 later scans and 0.5 s none.
 - 🟢 **Asking for the newest frame fixed the first scan**: 36/36 against 20/24 for the bare word after a held hand.
-- 🟢 **It holds on Cloud Run**: 10/10, 12/12 primed first scans, and 24/24 in the real UI.
+- 🟢 **It holds on Cloud Run**: 10/10, 24/24 primed scans in Spanish, and 36/36 in the real UI in English and Spanish.
 - ⚠️ **google-genai 3.x lists no Live models** unless the client asks for `v1beta`.
 - ⚠️ **One local confirmation in ten came back empty** while its count still reached the UI.
 

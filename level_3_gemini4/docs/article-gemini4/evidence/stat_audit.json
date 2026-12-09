@@ -336,12 +336,84 @@
         "n": 10
       },
       "verdict": "VERIFIED",
-      "reason": "cloud-run-scan.json",
+      "reason": "cloud-run-3-scan.json",
       "conclusion": "HOLDS"
     },
     {
-      "id": "cloud_run_first",
-      "statement": "Cloud Run primed: 12/12 first, 12/12 later",
+      "id": "cloud_run_es_primed",
+      "statement": "Cloud Run, Spanish, primed: 6/6 first, 18/18 later (24/24)",
+      "paper_value": [
+        6,
+        18
+      ],
+      "paper_source": "devto-gemini4-live-adk216.md",
+      "computed": [
+        6,
+        18
+      ],
+      "verdict": "VERIFIED",
+      "reason": "cloud-run-3-es-primed.json",
+      "conclusion": "HOLDS"
+    },
+    {
+      "id": "cloud_run_gap",
+      "statement": "Cloud Run later scans: 33/36 at 0.2 s, 36/36 at 0.5 s; first scans 12/12 each",
+      "paper_value": [
+        12,
+        33,
+        12,
+        36
+      ],
+      "paper_source": "devto-gemini4-live-adk216.md",
+      "computed": [
+        12,
+        33,
+        12,
+        36
+      ],
+      "verdict": "VERIFIED",
+      "reason": "cloud-run-2-gap-{0.2,0.5}.json",
+      "conclusion": "HOLDS"
+    },
+    {
+      "id": "cloud_run_gap_misses",
+      "statement": "on Cloud Run 0.2 s missed 3 of 36 later scans, 0.5 s none",
+      "paper_value": [
+        3,
+        0
+      ],
+      "paper_source": "devto-gemini4-live-adk216.md",
+      "computed": [
+        3,
+        0
+      ],
+      "verdict": "VERIFIED",
+      "reason": "cloud-run-2-gap-{0.2,0.5}.json",
+      "conclusion": "HOLDS"
+    },
+    {
+      "id": "cloud_run_gap_previous",
+      "statement": "all three misses at 0.2 s named the hand before",
+      "paper_value": 3,
+      "paper_source": "devto-gemini4-live-adk216.md",
+      "computed": 3,
+      "verdict": "VERIFIED",
+      "reason": "previous hand = primed 1, then the session's prior expected digit",
+      "conclusion": "HOLDS"
+    },
+    {
+      "id": "lang_es",
+      "statement": "Spanish 10/10",
+      "paper_value": 10,
+      "paper_source": "devto-gemini4-live-adk216.md",
+      "computed": 10,
+      "verdict": "VERIFIED",
+      "reason": "lang-es-ES.json",
+      "conclusion": "HOLDS"
+    },
+    {
+      "id": "lang_es_primed",
+      "statement": "Spanish primed 12/12 and 12/12",
       "paper_value": [
         12,
         12
@@ -352,7 +424,25 @@
         12
       ],
       "verdict": "VERIFIED",
-      "reason": "cloud-run-first-scan.json",
+      "reason": "first-scan-es-ES.json",
+      "conclusion": "HOLDS"
+    },
+    {
+      "id": "lang_ja",
+      "statement": "Japanese 9/10, 10/10, 10/10",
+      "paper_value": [
+        9,
+        10,
+        10
+      ],
+      "paper_source": "devto-gemini4-live-adk216.md",
+      "computed": [
+        9,
+        10,
+        10
+      ],
+      "verdict": "VERIFIED",
+      "reason": "lang-ja-JP{,-2,-3}.json",
       "conclusion": "HOLDS"
     }
   ]

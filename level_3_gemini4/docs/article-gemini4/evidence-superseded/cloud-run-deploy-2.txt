@@ -1,0 +1,11 @@
+# 2026-12-09T17:01:51-05:00 second deploy, client SCAN_SETTLE_MS=200
+build:  + fastapi==0.166.0
+build:  + google-adk==2.16.0
+build:  + google-genai==3.8.0
+build:  + uvicorn==0.56.0
+build:  + websockets==17.4
+build: ID                                    CREATE_TIME                DURATION  SOURCE                                                                                         IMAGES                                                    STATUS
+build: 88231734-a5c0-49e2-b23f-2ce4d3739201  2026-12-09T21:56:58+00:00  55S       gs://aisprint-491218_cloudbuild/source/1796853417.099878-5a52cd42fade46a8bc03e8ac8b136b11.tgz  gcr.io/aisprint-491218/biometric-scout-gemini4 (+1 more)  SUCCESS
+deploy: Service [biometric-scout-gemini4] revision [biometric-scout-gemini4-00001-9tv] has been deployed and is serving 100 percent of traffic.
+deploy: Service URL: https://biometric-scout-gemini4-289270257791.us-central1.run.app
+deploy: WARNING: deployed with an open WebSocket origin policy.
