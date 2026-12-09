@@ -1,0 +1,23 @@
+# 2026-12-09T14:57:00-05:00 label=stock-realtime-text rounds=2 env: ADK_PATCHES=0 WIRE_FORCE_TEXT=realtime
+# fastapi==0.166.0
+# google-adk==2.16.0
+# google-genai==3.8.0
+# uvicorn==0.56.0
+# websockets==17.4
+  custom              digit 1: REFUSED  reported=None latency=--     speech="stabilize hand."
+  custom              digit 2: REFUSED  reported=None latency=--     speech="inadequate lighting."
+  custom              digit 3: OK       reported=3 latency=0.3s   speech="three digits."
+  custom              digit 4: REFUSED  reported=None latency=--     speech="stabilize hand."
+  custom              digit 5: REFUSED  reported=None latency=--     speech="inadequate lighting."
+  custom              digit 1: REFUSED  reported=None latency=--     speech="stabilize hand."
+  custom              digit 2: REFUSED  reported=None latency=--     speech="stabilize hand."
+  custom              digit 3: REFUSED  reported=None latency=--     speech="inadequate lighting."
+  custom              digit 4: REFUSED  reported=None latency=--     speech="inadequate lighting."
+  custom              digit 5: REFUSED  reported=None latency=--     speech="stabilize hand."
+
+condition               hits     p50    p90         up      down  outcome
+--------------------------------------------------------------------------------------
+custom               1/10 #.........   0.30s  0.30s   129.1kb   36.5kb  9 refused
+
+mean uplink 129.1 kbit/s, downlink 36.5 kbit/s; video frame 16183 bytes at 1.0 FPS
+wrote docs/article-gemini4/evidence/rerun/stock-realtime-text.json

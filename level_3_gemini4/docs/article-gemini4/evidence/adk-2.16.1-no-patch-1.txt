@@ -1,0 +1,23 @@
+# 2026-12-09T16:06:13-05:00 label=adk-2.16.1-no-patch-1 rounds=2 scan: defaults env: PYTHONPATH=/tmp/claude-1000/s/298056587346/scratchpad/adk-2161 ADK_PATCHES=0
+# google-adk==2.16.1 imported from /tmp/claude-1000/s/298056587346/scratchpad/adk-2161/google/adk
+# google-genai==3.8.0
+# fastapi==0.166.0
+# uvicorn==0.56.0
+# websockets==17.4
+  custom              digit 1: OK       reported=1 latency=0.37s  speech="one digit."
+  custom              digit 2: OK       reported=2 latency=0.7s   speech="two digits."
+  custom              digit 3: OK       reported=3 latency=0.49s  speech="three digits."
+  custom              digit 4: OK       reported=4 latency=0.52s  speech="four digits."
+  custom              digit 5: OK       reported=5 latency=0.54s  speech="five digits."
+  custom              digit 1: OK       reported=1 latency=0.66s  speech="one digit."
+  custom              digit 2: OK       reported=2 latency=0.65s  speech="two digits."
+  custom              digit 3: OK       reported=3 latency=0.68s  speech="three digits."
+  custom              digit 4: OK       reported=4 latency=0.62s  speech="four digits."
+  custom              digit 5: OK       reported=5 latency=0.69s  speech="five digits."
+
+condition               hits     p50    p90         up      down  outcome
+--------------------------------------------------------------------------------------
+custom               10/10 ##########   0.65s  0.70s   129.4kb   29.5kb  clean
+
+mean uplink 129.4 kbit/s, downlink 29.5 kbit/s; video frame 16183 bytes at 1.0 FPS
+wrote docs/article-gemini4/evidence/rerun/adk-2.16.1-no-patch-1.json

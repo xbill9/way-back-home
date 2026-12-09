@@ -1,0 +1,18 @@
+# 2026-12-09T16:06:20-05:00 scan_accuracy.py --url wss://biometric-scout-gemini4-289270257791.us-central1.run.app --rounds 2; image built with google-adk 2.16.0, google-genai 3.8.0 (cloud-run-deploy.txt)
+  custom              digit 1: OK       reported=1 latency=0.69s  speech="one digit."
+  custom              digit 2: OK       reported=2 latency=0.55s  speech="two digits."
+  custom              digit 3: OK       reported=3 latency=0.75s  speech="three digits."
+  custom              digit 4: OK       reported=4 latency=0.72s  speech="four digits."
+  custom              digit 5: OK       reported=5 latency=0.65s  speech="five digits."
+  custom              digit 1: OK       reported=1 latency=0.71s  speech="one digit."
+  custom              digit 2: OK       reported=2 latency=0.73s  speech="two digits."
+  custom              digit 3: OK       reported=3 latency=0.72s  speech="three digits."
+  custom              digit 4: OK       reported=4 latency=0.73s  speech="four digits."
+  custom              digit 5: OK       reported=5 latency=0.78s  speech="five digits."
+
+condition               hits     p50    p90         up      down  outcome
+--------------------------------------------------------------------------------------
+custom               10/10 ##########   0.72s  0.78s   129.4kb   32.5kb  clean
+
+mean uplink 129.4 kbit/s, downlink 32.5 kbit/s; video frame 16183 bytes at 1.0 FPS
+wrote docs/article-gemini4/evidence/rerun/cloud-run-scan.json

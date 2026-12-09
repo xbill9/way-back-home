@@ -109,3 +109,22 @@ def test_queue_is_closed_on_disconnect(spy, ws_connect):
         ws.receive_text()
 
     assert spy.closed
+
+
+def test_scan_is_sent_as_the_newest_frame_wording(spy, ws_connect):
+    """A bare "scan" reaches the model as SCAN_STIMULUS.
+
+    The bare word reported the previously held pose on 4 of 24 first scans; the
+    newest-frame wording got 36 of 36 (scan_accuracy.py --prime, 2026-12-09).
+    Any other text passes through unchanged -- the control.
+    """
+    import main
+
+    with ws_connect() as ws:
+        ws.receive_text()
+        ws.send_text(json.dumps({"type": "text", "text": "scan"}))
+        ws.send_text(json.dumps({"type": "text", "text": "scanner sentinel 41c"}))
+
+    assert main.SCAN_STIMULUS in spy.texts
+    assert "scan" not in spy.texts
+    assert "scanner sentinel 41c" in spy.texts

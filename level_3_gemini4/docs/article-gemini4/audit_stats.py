@@ -1,4 +1,10 @@
-"""Statistical audit of docs/article-gemini4/devto-gemini4-live-adk216.md. All numbers computed here."""
+"""Statistical audit of devto-gemini4-live-adk216.md. Every number is computed here.
+
+    python3 audit_stats.py evidence evidence/stat_audit.json
+
+Reads the scan records in evidence/ (all google-adk 2.16.0 / google-genai 3.8.0
+unless the run's header says otherwise) and writes one audit record per claim.
+"""
 
 import json
 import math
@@ -6,30 +12,20 @@ import pathlib
 import statistics
 import sys
 
-from scipy.stats import binomtest, fisher_exact, mannwhitneyu, wilcoxon
+import google.adk
+import google.genai
+from scipy.stats import binomtest, fisher_exact
 
 E = pathlib.Path(sys.argv[1])
 OUT = pathlib.Path(sys.argv[2])
+ENV = f"google-adk {google.adk.__version__}, google-genai {google.genai.__version__}"
+SRC = "devto-gemini4-live-adk216.md"
 
 
-def load(n):
-    return json.load(open(E / f"scan-{n}.json"))[0]
-
-
-runs = {
-    k: load(k)
-    for k in [
-        "gemini-4-live-default",
-        "gemini-4-live-no-patch",
-        "gemini-3.1-flash-live",
-        "gemini-4-live-blocking",
-        "gemini-4-live-thinking-high",
-        "latest-deps-local",
-        "latest-deps-cloud-run",
-        "adk-main-no-patch",
-        "adk-main-no-patch-2",
+def results(name):
+    return [
+        r for s in json.loads((E / f"{name}.json").read_text()) for r in s["results"]
     ]
-}
 
 
 def wilson(k, n, z=1.959963984540054):
@@ -40,316 +36,216 @@ def wilson(k, n, z=1.959963984540054):
     return [round((c - h) * 100, 1), round((c + h) * 100, 1)]
 
 
-def hits(r):
-    return [x["outcome"] == "hit" for x in r["results"]]
+def hits(rs):
+    return [r["outcome"] == "hit" for r in rs]
 
 
-def lat(r):
-    return [x["latency"] for x in r["results"]]
+def latencies(rs):
+    return [r["latency"] for r in rs if r["latency"] is not None]
 
 
-def mcnemar(a, b):
-    bb = sum(x and not y for x, y in zip(a, b, strict=True))
-    cc = sum(y and not x for x, y in zip(a, b, strict=True))
-    p = 1.0 if bb + cc == 0 else binomtest(bb, bb + cc, 0.5).pvalue
-    return bb, cc, p
+claims = []
 
 
-claims, rows = [], []
-
-
-def rec(id, statement, paper_value, source, computed, verdict, reason, conclusion):
+def rec(id, statement, paper_value, computed, reason, conclusion="HOLDS"):
+    pv = json.dumps(paper_value, sort_keys=True)
+    cv = json.dumps(computed, sort_keys=True)
     claims.append(
-        dict(
-            id=id,
-            statement=statement,
-            paper_value=paper_value,
-            paper_source=source,
-            computed=computed,
-            verdict=verdict,
-            reason=reason,
-            conclusion=conclusion,
-        )
+        {
+            "id": id,
+            "statement": statement,
+            "paper_value": paper_value,
+            "paper_source": SRC,
+            "computed": computed,
+            "verdict": "VERIFIED" if pv == cv else "MISMATCH",
+            "reason": reason,
+            "conclusion": conclusion if pv == cv else "CHECK",
+        }
     )
 
 
-src = "devto-gemini4-live-adk216.md"
-# 1. accuracy rates with Wilson intervals
-for key, label, pv in [
-    ("gemini-4-live-default", "Gemini 4 Live patched", "10/10"),
-    ("gemini-4-live-no-patch", "Gemini 4 Live stock ADK", "1/10"),
-    ("gemini-3.1-flash-live", "Gemini 3.1 Flash Live", "10/10"),
-    ("gemini-4-live-blocking", "Gemini 4 Live BLOCKING", "10/10"),
-    ("gemini-4-live-thinking-high", "Gemini 4 Live HIGH thinking", "5/5"),
-    (
-        "latest-deps-local",
-        "Gemini 4 Live patched, google-genai 3.8.0 (2026-12-09)",
-        "10/10",
-    ),
-    (
-        "latest-deps-cloud-run",
-        "Gemini 4 Live patched on Cloud Run, google-genai 3.8.0",
-        "10/10",
-    ),
-    ("adk-main-no-patch", "ADK main f1017e14dd, patch off, session 1", "9/10"),
-    ("adk-main-no-patch-2", "ADK main f1017e14dd, patch off, session 2", "10/10"),
+# 1. Accuracy with Wilson intervals
+for name, label, k_paper in [
+    ("patched", "Gemini 4 Live patched", 10),
+    ("stock", "Gemini 4 Live on stock ADK 2.16.0", 2),
+    ("gemini-3.1-flash-live", "Gemini 3.1 Flash Live", 10),
 ]:
-    r = runs[key]
-    k, n = r["hits"], r["trials"]
+    h = hits(results(name))
     rec(
-        f"acc-{key}",
-        f"{label} correct counts {pv}",
-        {"k": int(pv.split("/")[0]), "n": int(pv.split("/")[1])},
-        f"{src} Compare and Contrast / Summary; evidence scan-{key}.json",
-        {
-            "k": k,
-            "n": n,
-            "rate_pct": round(100 * k / n, 1),
-            "wilson95_pct": wilson(k, n),
-        },
-        "VERIFIED" if f"{k}/{n}" == pv else "MISMATCH",
-        "k/n recomputed from per-trial outcomes",
-        "HOLDS",
+        f"acc_{name}",
+        f"{label}: {k_paper}/10 correct",
+        {"k": k_paper, "n": 10},
+        {"k": sum(h), "n": len(h)},
+        f"{name}.json",
     )
-# 2. paired comparisons (same digit order 1..5 x2 in every 10-scan run)
-for a, b, claim, concl in [
-    (
-        "gemini-4-live-default",
-        "gemini-4-live-no-patch",
-        "patch on (10/10) vs stock ADK (1/10)",
-        None,
-    ),
-    (
-        "gemini-3.1-flash-live",
-        "gemini-4-live-default",
-        "3.1 (10/10) and 4 patched (10/10) match on accuracy",
-        None,
-    ),
+rec(
+    "wilson_10_of_10",
+    "10/10 has a 95% Wilson interval of 72.2% to 100%",
+    [72.2, 100.0],
+    wilson(sum(hits(results("patched"))), 10),
+    "Wilson score interval on patched.json",
+)
+rec(
+    "wilson_2_of_10",
+    "2/10 has a 95% Wilson interval of 5.7% to 51.0%",
+    [5.7, 51.0],
+    wilson(sum(hits(results("stock"))), 10),
+    "Wilson score interval on stock.json",
+)
+
+# 2. Patched against stock, same ten scans in the same order: exact McNemar
+a, b = hits(results("patched")), hits(results("stock"))
+only_a = sum(x and not y for x, y in zip(a, b, strict=True))
+only_b = sum(y and not x for x, y in zip(a, b, strict=True))
+rec(
+    "mcnemar_patch",
+    "the patch result is clear (exact McNemar p = 0.0078)",
+    0.0078,
+    round(binomtest(only_a, only_a + only_b, 0.5).pvalue, 4),
+    f"paired by scan: {only_a} right only patched, {only_b} right only stock",
+)
+
+# 3. True medians and slowest scans
+for name, med, mx in [
+    ("patched", 0.60, 0.70),
+    ("stock", 0.34, 0.39),
+    ("gemini-3.1-flash-live", 0.65, 0.70),
 ]:
-    ra, rb = runs[a], runs[b]
-    assert [x["expected"] for x in ra["results"]] == [
-        x["expected"] for x in rb["results"]
-    ]
-    bb, cc, p = mcnemar(hits(ra), hits(rb))
-    f_or, f_p = fisher_exact(
-        [
-            [ra["hits"], ra["trials"] - ra["hits"]],
-            [rb["hits"], rb["trials"] - rb["hits"]],
-        ]
-    )
-    concl = "HOLDS" if (p < 0.05) == ("vs" in claim) else "WITHIN NOISE"
+    lat = latencies(results(name))
     rec(
-        f"mcnemar-{a}-vs-{b}",
-        claim,
-        None,
-        f"{src}",
-        {
-            "b_only_first": bb,
-            "c_only_second": cc,
-            "mcnemar_exact_p": round(p, 5),
-            "mcnemar_exact_p_printed": f"{p:.4f}",
-            "fisher_two_sided_p": round(f_p, 5),
-        },
-        "NOT CHECKABLE",
-        "the article prints no p-value; record holds the test for the comparison it states",
-        concl,
+        f"latency_{name}",
+        f"{name}: median {med:.2f} s, slowest {mx:.2f} s",
+        {"median": med, "max": mx},
+        {"median": round(statistics.median(lat), 2), "max": round(max(lat), 2)},
+        f"true median of {len(lat)} latencies in {name}.json",
     )
-# 3. latency: article's 'median' and '90th percentile' vs scan_accuracy's index method and the true median
-for key, med, p90 in [
-    ("gemini-4-live-default", 0.61, 0.68),
-    ("gemini-4-live-no-patch", 0.35, 0.51),
-    ("gemini-3.1-flash-live", 0.62, 0.66),
-    ("gemini-4-live-blocking", 0.70, 0.88),
-    ("gemini-4-live-thinking-high", 2.53, 3.55),
-    ("latest-deps-local", 0.66, 0.74),
-]:
-    L = sorted(lat(runs[key]))
-    idx_med = L[len(L) // 2]
-    idx_90 = L[min(len(L) - 1, int(len(L) * 0.9))]
-    true_med = statistics.median(L)
-    v = "VERIFIED" if round(true_med, 2) == med else "MISMATCH"
+lat = latencies(results("thinking-high"))
+rec(
+    "latency_thinking_high",
+    "HIGH thinking: median 2.10 s",
+    2.10,
+    round(statistics.median(lat), 2),
+    f"true median of {len(lat)} latencies in thinking-high.json",
+)
+
+# 4. One call per scan, and BLOCKING repeats
+for name, total in [("patched", 10), ("blocking", 20), ("gemini-3.1-flash-live", 10)]:
     rec(
-        f"median-{key}",
-        f"median scan to report_digit {med} s",
-        {"median_s": med},
-        f"{src}",
-        {
-            "median_s": round(true_med, 3),
-            "median_s_printed": f"{true_med:.2f}",
-            "upper_middle_value_s": idx_med,
-            "sorted_latencies_s": L,
-        },
-        v,
-        "article calls scan_accuracy's p50 (sorted[n//2], the upper middle value for even n) the median; "
-        "true median is the mean of the two middle values"
-        if v == "MISMATCH"
-        else "true median matches",
-        "HOLDS",
-    )
-    rec(
-        f"p90-{key}",
-        f"90th percentile {p90} s",
-        {"p90_s": p90},
-        f"{src}",
-        {
-            "p90_s": idx_90,
-            "method": "sorted[min(n-1, int(0.9 n))], i.e. the maximum for n=10 and n=5",
-        },
-        "VERIFIED" if idx_90 == p90 else "MISMATCH",
-        "reproduces with scan_accuracy's index method; with n=10 that index is the slowest scan",
-        "HOLDS",
+        f"calls_{name}",
+        f"{name}: {total} tool calls for 10 scans",
+        total,
+        sum(r["calls"] for r in results(name)),
+        f"{name}.json",
     )
 
+# 5. ADK 2.16.1 with the patch off
+h = hits(results("adk-2.16.1-no-patch-1")) + hits(results("adk-2.16.1-no-patch-2"))
+rec(
+    "adk_2161",
+    "ADK 2.16.1, patch off: 20/20",
+    {"k": 20, "n": 20},
+    {"k": sum(h), "n": len(h)},
+    "adk-2.16.1-no-patch-{1,2}.json",
+)
 
-# 4. latency comparisons
-def wil(a, b):
-    la, lb = lat(runs[a]), lat(runs[b])
-    return wilcoxon(la, lb).pvalue
-
-
-p_31_vs_4 = wil("gemini-3.1-flash-live", "gemini-4-live-default")
-rec(
-    "lat-3.1-vs-4",
-    "latency differences of a few hundredths of a second sit within run-to-run noise (0.63 vs 0.61 s)",
-    None,
-    f"{src} Scope",
-    {"wilcoxon_signed_rank_p_paired_by_scan": round(p_31_vs_4, 4)},
-    "NOT CHECKABLE",
-    "no number printed; test supports the wording if p >= 0.05",
-    "HOLDS" if p_31_vs_4 >= 0.05 else "OVERSTATED",
-)
-p_blk = wil("gemini-4-live-blocking", "gemini-4-live-default")
-rec(
-    "lat-blocking-vs-silent",
-    "BLOCKING 0.71 s vs SILENT 0.61 s median (table, no claim of difference)",
-    None,
-    src,
-    {"wilcoxon_signed_rank_p_paired_by_scan": round(p_blk, 4)},
-    "NOT CHECKABLE",
-    "comparison is shown, not asserted",
-    "WITHIN NOISE" if p_blk >= 0.05 else "HOLDS",
-)
-hi = lat(runs["gemini-4-live-thinking-high"])
-lo = lat(runs["gemini-4-live-default"])
-p_hi = mannwhitneyu(hi, lo, alternative="two-sided").pvalue
-p_hi_paired = wilcoxon(hi, lo[:5]).pvalue
-rec(
-    "lat-high-vs-minimal",
-    "median detection time rises from 0.61 s to 2.53 s under HIGH thinking",
-    None,
-    src,
-    {
-        "mann_whitney_two_sided_p": round(p_hi, 5),
-        "wilcoxon_paired_first5_p": round(p_hi_paired, 4),
-        "note": "HIGH ran 5 scans in a separate session; minimal ran 10",
-    },
-    "NOT CHECKABLE",
-    "no p-value printed; with n=5 the smallest possible two-sided Wilcoxon p is 0.0625",
-    "HOLDS" if p_hi < 0.05 else "WITHIN NOISE",
-)
-# 5. call counts and spoken
-blk_calls = sum(x["calls"] for x in runs["gemini-4-live-blocking"]["results"])
-def_calls = sum(x["calls"] for x in runs["gemini-4-live-default"]["results"])
-blk_spoken = sum(
-    bool((x.get("speech") or "").strip())
-    for x in runs["gemini-4-live-blocking"]["results"]
-)
-pw = wilcoxon(
-    [x["calls"] for x in runs["gemini-4-live-blocking"]["results"]],
-    [x["calls"] for x in runs["gemini-4-live-default"]["results"]],
-).pvalue
-rec(
-    "calls-blocking",
-    "22 calls for 10 scans under BLOCKING vs 10 under SILENT",
-    {"blocking": 22, "silent": 10},
-    src,
-    {"blocking": blk_calls, "silent": def_calls, "wilcoxon_paired_p": round(pw, 4)},
-    "VERIFIED" if (blk_calls, def_calls) == (22, 10) else "MISMATCH",
-    "summed from per-trial calls",
-    "HOLDS" if pw < 0.05 else "WITHIN NOISE",
-)
-rec(
-    "spoken-blocking",
-    "one scan got no confirmation at all under BLOCKING",
-    {"unspoken": 1},
-    src,
-    {"unspoken": 10 - blk_spoken},
-    "VERIFIED" if 10 - blk_spoken == 1 else "MISMATCH",
-    "a single event; McNemar vs SILENT (10/10 spoken) cannot separate 9/10 from 10/10 (p=1.0)",
-    "HOLDS",
-)
-# 6. 2026-12-09 runs: ADK main without the patch, Cloud Run on latest deps, browser
-main_k = runs["adk-main-no-patch"]["hits"] + runs["adk-main-no-patch-2"]["hits"]
-main_n = runs["adk-main-no-patch"]["trials"] + runs["adk-main-no-patch-2"]["trials"]
-stock_k = runs["gemini-4-live-no-patch"]["hits"]
-stock_n = runs["gemini-4-live-no-patch"]["trials"]
-p_main = fisher_exact([[main_k, main_n - main_k], [stock_k, stock_n - stock_k]]).pvalue
-rec(
-    "adk-main-no-patch-combined",
-    "ADK main with the patch off: 19 of 20 over two sessions, against 1/10 for stock 2.16.0",
-    {"k": 19, "n": 20},
-    src,
-    {
-        "k": main_k,
-        "n": main_n,
-        "wilson95_pct": wilson(main_k, main_n),
-        "fisher_two_sided_p_vs_stock_2_16": round(p_main, 6),
-    },
-    "VERIFIED" if (main_k, main_n) == (19, 20) else "MISMATCH",
-    "independent sessions on different ADK builds, so Fisher's exact rather than McNemar",
-    "HOLDS" if p_main < 0.05 else "WITHIN NOISE",
-)
-cr = lat(runs["latest-deps-cloud-run"])
-rec(
-    "max-latest-deps-cloud-run",
-    "Cloud Run on latest releases: slowest scan 0.72 s (script's p90 column)",
-    {"max_s": 0.72},
-    src,
-    {"max_s": max(cr), "median_s": statistics.median(cr)},
-    "VERIFIED" if round(max(cr), 2) == 0.72 else "MISMATCH",
-    "the article quotes the printed row only",
-    "HOLDS",
-)
-browser = [
-    (2, 1),
-    (5, 5),
-    (4, 4),
-    (3, 3),
-    (5, 5),
-    (1, 1),
-    (3, 3),
-    (2, 2),
-    (5, 1),
-    (3, 3),
-    (4, 4),
-    (1, 1),
-    (3, 3),
-    (2, 2),
-    (1, 1),
-    (5, 5),
-    (3, 3),
-    (4, 4),
-    (2, 2),
-    (1, 1),
-    (4, 4),
-    (1, 1),
-    (3, 3),
-    (5, 5),
+# 6. Frame-to-scan gap
+for gap, k in [("0.05", 1), ("0.2", 10), ("0.4", 10), ("0.7", 10), ("1.0", 10)]:
+    h = hits(results(f"gap-{gap}"))
+    rec(f"gap_{gap}", f"gap {gap} s: {k}/10", k, sum(h), f"gap-{gap}.json")
+prev = [
+    r
+    for r in results("gap-0.05")
+    if r["outcome"] == "wrong" and r["reported"] == (r["expected"] - 2) % 5 + 1
 ]
-bk = sum(a == b for a, b in browser)
 rec(
-    "browser-latest-deps",
-    "browser on Cloud Run: 22 of 24 across six rounds",
-    {"k": 22, "n": 24},
-    src
-    + "; evidence cloud-run-browser-latest-deps.txt (pairs transcribed from the trace)",
-    {"k": bk, "n": len(browser), "wilson95_pct": wilson(bk, len(browser))},
-    "VERIFIED" if (bk, len(browser)) == (22, 24) else "MISMATCH",
-    "shown -> reported pairs from the Trace panel",
-    "HOLDS",
+    "gap_0.05_previous",
+    "at 0.05 s, 7 misses reported the previous hand",
+    7,
+    len(prev),
+    "digits run 1..5 then 1..5, so the previous hand is expected-1 (5 before 1)",
 )
-OUT.write_text(json.dumps({"article": src, "claims": claims}, indent=1))
-for c in claims:
-    print(
-        f"{c['id']:<48} {c['verdict']:<14} {c['conclusion']:<13} {json.dumps(c['computed'])[:150]}"
-    )
+
+
+# 7. First scan after a held pose
+def first_and_later(names):
+    first, later = [], []
+    for n in names:
+        for s in json.loads((E / f"{n}.json").read_text()):
+            first.append(s["results"][0])
+            later += s["results"][1:]
+    return first, later
+
+
+plain_first, plain_later = first_and_later(["first-scan-gap-0.5", "first-scan-gap-2.0"])
+new_first, new_later = first_and_later(["first-scan-stimulus-now"])
+plain_miss = sum(r["outcome"] != "hit" for r in plain_first)
+new_miss = sum(r["outcome"] != "hit" for r in new_first)
+rec(
+    "first_scan_plain",
+    "bare 'scan' after a held hand: 20/24 first scans",
+    {"k": 20, "n": 24},
+    {"k": len(plain_first) - plain_miss, "n": len(plain_first)},
+    "first-scan-gap-0.5.json + first-scan-gap-2.0.json",
+)
+rec(
+    "first_scan_plain_primed",
+    "every first-scan miss named the held hand (4 of 4)",
+    4,
+    sum(r["outcome"] == "wrong" and r["reported"] == 1 for r in plain_first),
+    "primed digit is 1",
+)
+rec(
+    "first_scan_new",
+    "newest-frame wording: 36/36 first scans",
+    {"k": 36, "n": 36},
+    {"k": len(new_first) - new_miss, "n": len(new_first)},
+    "first-scan-stimulus-now.json",
+)
+rec(
+    "later_scans",
+    "later scans 24/24 and 36/36",
+    [24, 36],
+    [sum(hits(plain_later)), sum(hits(new_later))],
+    "second trial of every primed session",
+)
+rec(
+    "fisher_first_scan",
+    "36/36 against 20/24, two-sided Fisher p = 0.022",
+    0.022,
+    round(
+        fisher_exact(
+            [
+                [plain_miss, len(plain_first) - plain_miss],
+                [new_miss, len(new_first) - new_miss],
+            ]
+        )[1],
+        3,
+    ),
+    "independent sessions, misses vs hits",
+)
+
+# 8. Cloud Run
+h = hits(results("cloud-run-scan"))
+rec(
+    "cloud_run_scan",
+    "Cloud Run 10/10",
+    {"k": 10, "n": 10},
+    {"k": sum(h), "n": len(h)},
+    "cloud-run-scan.json",
+)
+cf, cl = first_and_later(["cloud-run-first-scan"])
+rec(
+    "cloud_run_first",
+    "Cloud Run primed: 12/12 first, 12/12 later",
+    [12, 12],
+    [sum(hits(cf)), sum(hits(cl))],
+    "cloud-run-first-scan.json",
+)
+
+out = {"env": ENV, "claims": claims}
+OUT.write_text(json.dumps(out, indent=2) + "\n")
+bad = [c["id"] for c in claims if c["verdict"] != "VERIFIED"]
+print(
+    f"{ENV}: {len(claims)} records, {len(claims) - len(bad)} VERIFIED, mismatches: {bad}"
+)
+sys.exit(1 if bad else 0)

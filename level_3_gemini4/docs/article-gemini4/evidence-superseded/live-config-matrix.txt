@@ -1,0 +1,14 @@
+# live_config_matrix.py 2026-12-06 15:07  google-genai 3.7.0  api_version v1beta
+setting                            gemini-3.1-flash-live-preview                | gemini-4-live                               
+AUDIO response modality            accepted: model replied                      | accepted: model replied                     
+TEXT response modality             REFUSED: 1007 None. The requested combination of response modalities (TEXT) is not supported by the model. models/gemini-3.1-flash-live-preview | REFUSED: 1007 None. The requested combination of response modalities (TEXT) is not supported by the model. models/gemini_api_beyond_live_rev26_
+proactive_audio=False              accepted: model replied                      | REFUSED: 1007 None. Explicitly disabling proactive audio is not supported for this model.
+proactive_audio=True               accepted: model replied                      | accepted: model replied                     
+enable_affective_dialog=True       REFUSED: 1007 None. Request contains an invalid argument. | REFUSED: 1007 None. Request contains an invalid argument.
+thinking_level=MINIMAL             accepted: model replied                      | accepted: model replied                     
+thinking_level=HIGH                accepted: model replied                      | accepted: model replied                     
+tool, default (BLOCKING)           accepted: model replied                      | accepted: model replied                     
+tool, NON_BLOCKING                 accepted: model replied                      | accepted: model replied                     
+thinking HIGH + BLOCKING tool      accepted: model replied                      | accepted: model replied                     
+thinking HIGH + NON_BLOCKING tool  accepted: model replied                      | accepted: model replied                     
+speech_config voice Charon         accepted: model replied                      | accepted: model replied                     

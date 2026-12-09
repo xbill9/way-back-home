@@ -1,0 +1,5 @@
+# 2026-12-06 make test equivalents, google-adk 2.16.0
+$ python3 -m pytest -q
+74 passed, 15 subtests passed in 2.05s
+$ python3 -W error::DeprecationWarning -m pytest -q
+74 passed, 15 subtests passed in 1.73s

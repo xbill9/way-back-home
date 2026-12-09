@@ -1,0 +1,59 @@
+# google-adk 2.6.3 (wheel from PyPI) vs 2.16.0 (installed), Live-path comparison, 2026-12-06
+
+## _is_gemini_3_x_live() body
+-- 2.6.3
+  model_name = extract_model_name(model_string)
+  return (
+      model_name.startswith('gemini-3.')
+      and '-live' in model_name
+      and not is_gemini_3_5_live_translate(model_string)
+  )
+-- 2.16.0
+  model_name = extract_model_name(model_string)
+  return (
+      model_name.startswith('gemini-3.')
+      and '-live' in model_name
+      and not is_gemini_3_5_live_translate(model_string)
+  )
+
+## logic identical (body from 'model_name =' to the closing paren)? yes  (signature changed Optional[str] -> str | None)
+
+## flows/llm_flows/basic.py: settings dropped for 3.x Live
+-- 2.6.3
+133:  is_gemini_3_x = model_name_utils._is_gemini_3_x_live(active_model_name)
+134:  llm_request.live_connect_config.enable_affective_dialog = (
+136:      if is_gemini_3_x
+139:  llm_request.live_connect_config.proactivity = (
+140:      None if is_gemini_3_x else invocation_context.run_config.proactivity
+-- 2.16.0
+159:  is_gemini_3_x = model_name_utils._is_gemini_3_x_live(active_model_name)
+160:  llm_request.live_connect_config.enable_affective_dialog = (
+161:      None if is_gemini_3_x else run_config.enable_affective_dialog
+163:  llm_request.live_connect_config.proactivity = (
+164:      None if is_gemini_3_x else run_config.proactivity
+
+## Gemini.supported_models() registry pattern
+-- 2.6.3: r'gemini-.*' r'gemma-4.*' r'model-optimizer-.*' r'projects\/.+\/locations\/.+\/endpoints\/.+' r'projects\/.+\/locations\/.+\/publishers\/google\/models\/gemini.+' 
+-- 2.16.0: r'gemini-.*' r'gemma-4.*' r'model-optimizer-.*' r'projects\/.+\/locations\/.+\/endpoints\/.+' r'projects\/.+\/locations\/.+\/publishers\/google\/models\/gemini.+' 
+
+## call sites of _is_gemini_3_x_live in 2.16.0
+flows/llm_flows/basic.py:159:  is_gemini_3_x = model_name_utils._is_gemini_3_x_live(active_model_name)
+models/gemini_llm_connection.py:59:    self._is_gemini_3_x_live = model_name_utils._is_gemini_3_x_live(
+
+## RunConfig fields added in 2.16.0: ['service_tier']  removed: []
+
+## dependency metadata
+-- google_adk-2.6.3-py3-none-any.whl
+Requires-Dist: fastapi>=0.133,<1
+Requires-Dist: google-genai>=2.9,<3
+Requires-Dist: starlette>=1.3.1,<2
+Requires-Dist: websockets>=15.0.1,<16
+-- google_adk-2.16.0-py3-none-any.whl
+Requires-Dist: fastapi>=0.133,<1
+Requires-Dist: google-genai>=2.34,<4
+Requires-Dist: starlette>=1.3.1,<2
+Requires-Dist: websockets>=15.0.1,<16
+-- google_genai-3.7.0
+Requires-Dist: httpx2<3.0.0,>=2.0.0
+Requires-Dist: websockets<18.0,>=13.0.0
+Requires-Dist: httpx<1.0.0,>=0.28.1; extra == "httpx"

@@ -1,0 +1,23 @@
+# 2026-12-09T14:53:48-05:00 label=stock rounds=2 env: ADK_PATCHES=0
+# fastapi==0.166.0
+# google-adk==2.16.0
+# google-genai==3.8.0
+# uvicorn==0.56.0
+# websockets==17.4
+  custom              digit 1: WRONG    reported=3 latency=0.32s  speech="three digits."
+  custom              digit 2: WRONG    reported=1 latency=0.32s  speech="one digit."
+  custom              digit 3: WRONG    reported=4 latency=0.32s  speech="four digits."
+  custom              digit 4: WRONG    reported=2 latency=0.32s  speech="two digits."
+  custom              digit 5: OK       reported=5 latency=0.36s  speech="five digits."
+  custom              digit 1: WRONG    reported=3 latency=0.38s  speech="three digits."
+  custom              digit 2: WRONG    reported=3 latency=0.39s  speech="three digits."
+  custom              digit 3: OK       reported=3 latency=0.34s  speech="three digits."
+  custom              digit 4: WRONG    reported=3 latency=0.34s  speech="three digits."
+  custom              digit 5: WRONG    reported=3 latency=0.38s  speech=""
+
+condition               hits     p50    p90         up      down  outcome
+--------------------------------------------------------------------------------------
+custom               2/10 ##........   0.34s  0.39s   129.1kb   42.2kb  8 wrong
+
+mean uplink 129.1 kbit/s, downlink 42.2 kbit/s; video frame 16183 bytes at 1.0 FPS
+wrote docs/article-gemini4/evidence/rerun/stock.json

@@ -1,0 +1,45 @@
+# 2026-12-09T16:07:59-05:00 scan_accuracy.py --url wss://biometric-scout-gemini4-289270257791.us-central1.run.app --prime 1:12 --digits 4,2 --hold 7 --stimulus-delay 0.5 --sessions 12; image google-adk 2.16.0, google-genai 3.8.0, default SCAN_STIMULUS
+  custom#1            digit 4: OK       reported=4 latency=0.41s  speech="four digits."
+  custom#1            digit 2: OK       reported=2 latency=0.63s  speech="two digits."
+  custom#2            digit 4: OK       reported=4 latency=0.37s  speech="four digits."
+  custom#2            digit 2: OK       reported=2 latency=0.38s  speech="two digits."
+  custom#3            digit 4: OK       reported=4 latency=0.65s  speech="four digits."
+  custom#3            digit 2: OK       reported=2 latency=0.52s  speech="two digits."
+  custom#4            digit 4: OK       reported=4 latency=0.4s   speech="four digits."
+  custom#4            digit 2: OK       reported=2 latency=0.67s  speech="two digits.  
+following the operational prot"
+  custom#5            digit 4: OK       reported=4 latency=0.38s  speech="four digits."
+  custom#5            digit 2: OK       reported=2 latency=0.46s  speech="two digits."
+  custom#6            digit 4: OK       reported=4 latency=0.67s  speech="four digits."
+  custom#6            digit 2: OK       reported=2 latency=0.44s  speech="two digits."
+  custom#7            digit 4: OK       reported=4 latency=0.37s  speech="four digits."
+  custom#7            digit 2: OK       reported=2 latency=0.5s   speech="two digits."
+  custom#8            digit 4: OK       reported=4 latency=0.53s  speech="four digits."
+  custom#8            digit 2: OK       reported=2 latency=0.47s  speech="two digits."
+  custom#9            digit 4: OK       reported=4 latency=0.43s  speech="four digits."
+  custom#9            digit 2: OK       reported=2 latency=0.4s   speech="two digits."
+  custom#10           digit 4: OK       reported=4 latency=0.68s  speech="four digits."
+  custom#10           digit 2: OK       reported=2 latency=0.47s  speech="two digits."
+  custom#11           digit 4: OK       reported=4 latency=1.12s  speech="four digits."
+  custom#11           digit 2: OK       reported=2 latency=0.57s  speech="two digits."
+  custom#12           digit 4: OK       reported=4 latency=0.43s  speech="four digits."
+  custom#12           digit 2: OK       reported=2 latency=0.69s  speech="two digits."
+
+condition               hits     p50    p90         up      down  outcome
+--------------------------------------------------------------------------------------
+custom#1             2/2 ##########   0.63s  0.63s   229.8kb   38.5kb  clean
+custom#2             2/2 ##########   0.38s  0.38s   229.8kb   56.4kb  clean
+custom#3             2/2 ##########   0.65s  0.65s   229.8kb   46.5kb  clean
+custom#4             2/2 ##########   0.67s  0.67s   229.8kb   51.9kb  clean
+custom#5             2/2 ##########   0.46s  0.46s   229.8kb   52.6kb  clean
+custom#6             2/2 ##########   0.67s  0.67s   229.8kb   50.0kb  clean
+custom#7             2/2 ##########   0.50s  0.50s   229.8kb   51.4kb  clean
+custom#8             2/2 ##########   0.53s  0.53s   229.8kb   62.5kb  clean
+custom#9             2/2 ##########   0.43s  0.43s   229.8kb   47.3kb  clean
+custom#10            2/2 ##########   0.68s  0.68s   229.8kb   57.4kb  clean
+custom#11            2/2 ##########   1.12s  1.12s   229.8kb   56.2kb  clean
+custom#12            2/2 ##########   0.69s  0.69s   229.8kb   55.5kb  clean
+
+mean uplink 229.8 kbit/s, downlink 52.2 kbit/s; video frame 15472 bytes at 1.0 FPS
+first scan of a session: 12/12 correct (0 reported the primed pose); later scans: 12/12
+wrote docs/article-gemini4/evidence/rerun/cloud-run-first-scan.json

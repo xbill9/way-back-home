@@ -1,0 +1,12 @@
+# 2026-12-09T16:06:20-05:00 Cloud Build + deploy, PROJECT_ID=aisprint-491218
+build:  + fastapi==0.166.0
+build:  + google-adk==2.16.0
+build:  + google-genai==3.8.0
+build:  + uvicorn==0.56.0
+build:  + websockets==17.4
+build: ID                                    CREATE_TIME                DURATION  SOURCE                                                                                         IMAGES                                                    STATUS
+build: 0058c53b-7821-4854-a36f-ce5ae8a4b0ae  2026-12-09T21:04:44+00:00  53S       gs://aisprint-491218_cloudbuild/source/1796850283.778587-8860337953f54048ac0d7a527d531e0d.tgz  gcr.io/aisprint-491218/biometric-scout-gemini4 (+1 more)  SUCCESS
+deploy: Updated IAM policy for secret [gemini-api-key].
+deploy: Service [biometric-scout-gemini4] revision [biometric-scout-gemini4-00001-wxg] has been deployed and is serving 100 percent of traffic.
+deploy: Service URL: https://biometric-scout-gemini4-289270257791.us-central1.run.app
+deploy: WARNING: deployed with an open WebSocket origin policy.

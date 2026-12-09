@@ -1,0 +1,131 @@
+[
+  {
+    "label": "custom",
+    "fps": 1.0,
+    "seconds": 90.2,
+    "trials": 10,
+    "hits": 1,
+    "wrong": 0,
+    "refused": 9,
+    "silent": 0,
+    "p50": 0.3,
+    "p90": 0.3,
+    "up_kbps": 129.1,
+    "video_kbps": 129.1,
+    "audio_kbps": 0.0,
+    "down_kbps": 36.5,
+    "avg_frame_bytes": 16183,
+    "results": [
+      {
+        "outcome": "refused",
+        "reported": null,
+        "latency": null,
+        "calls": 0,
+        "speech": "stabilize hand.",
+        "condition": "custom",
+        "round": 1,
+        "expected": 1,
+        "frames": 9
+      },
+      {
+        "outcome": "refused",
+        "reported": null,
+        "latency": null,
+        "calls": 0,
+        "speech": "inadequate lighting.",
+        "condition": "custom",
+        "round": 1,
+        "expected": 2,
+        "frames": 9
+      },
+      {
+        "outcome": "hit",
+        "reported": 3,
+        "latency": 0.3,
+        "calls": 1,
+        "speech": "three digits.",
+        "condition": "custom",
+        "round": 1,
+        "expected": 3,
+        "frames": 9
+      },
+      {
+        "outcome": "refused",
+        "reported": null,
+        "latency": null,
+        "calls": 0,
+        "speech": "stabilize hand.",
+        "condition": "custom",
+        "round": 1,
+        "expected": 4,
+        "frames": 9
+      },
+      {
+        "outcome": "refused",
+        "reported": null,
+        "latency": null,
+        "calls": 0,
+        "speech": "inadequate lighting.",
+        "condition": "custom",
+        "round": 1,
+        "expected": 5,
+        "frames": 9
+      },
+      {
+        "outcome": "refused",
+        "reported": null,
+        "latency": null,
+        "calls": 0,
+        "speech": "stabilize hand.",
+        "condition": "custom",
+        "round": 2,
+        "expected": 1,
+        "frames": 9
+      },
+      {
+        "outcome": "refused",
+        "reported": null,
+        "latency": null,
+        "calls": 0,
+        "speech": "stabilize hand.",
+        "condition": "custom",
+        "round": 2,
+        "expected": 2,
+        "frames": 9
+      },
+      {
+        "outcome": "refused",
+        "reported": null,
+        "latency": null,
+        "calls": 0,
+        "speech": "inadequate lighting.",
+        "condition": "custom",
+        "round": 2,
+        "expected": 3,
+        "frames": 9
+      },
+      {
+        "outcome": "refused",
+        "reported": null,
+        "latency": null,
+        "calls": 0,
+        "speech": "inadequate lighting.",
+        "condition": "custom",
+        "round": 2,
+        "expected": 4,
+        "frames": 9
+      },
+      {
+        "outcome": "refused",
+        "reported": null,
+        "latency": null,
+        "calls": 0,
+        "speech": "stabilize hand.",
+        "condition": "custom",
+        "round": 2,
+        "expected": 5,
+        "frames": 9
+      }
+    ]
+  }
+]

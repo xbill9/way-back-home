@@ -1,0 +1,15 @@
+# 2026-12-09 source excerpts, google-adk 2.16.0 installed, google-genai 3.8.0
+## flows/llm_flows/tools/_agent_tools.py lines 143-148
+      if _is_streaming_tool(tool):
+        declaration.behavior = types.Behavior.NON_BLOCKING
+      elif tool.behavior is not None:
+        declaration.behavior = tool.behavior
+      elif tool.response_scheduling is not None:
+        declaration.behavior = types.Behavior.NON_BLOCKING
+## utils/model_name_utils.py lines 267-272
+  model_name = extract_model_name(model_string)
+  return (
+      model_name.startswith('gemini-3.')
+      and '-live' in model_name
+      and not is_gemini_3_5_live_translate(model_string)
+  )

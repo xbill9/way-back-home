@@ -78,6 +78,22 @@ def parse_args() -> argparse.Namespace:
     )
     p.add_argument("--rounds", type=int, default=1, help="passes over the digit list")
     p.add_argument(
+        "--prime",
+        default=None,
+        metavar="DIGIT:SECONDS",
+        help=(
+            "before the first trial, show DIGIT for SECONDS with no scan -- the "
+            "browser's opening state, where a user holds one pose before saying "
+            "'scan' for the first time"
+        ),
+    )
+    p.add_argument(
+        "--sessions",
+        type=int,
+        default=1,
+        help="repeat each condition in this many fresh Live sessions",
+    )
+    p.add_argument(
         "--hold", type=float, default=9.0, help="seconds to hold each hand up"
     )
     p.add_argument(
@@ -85,10 +101,8 @@ def parse_args() -> argparse.Namespace:
         type=float,
         default=4.0,
         help=(
-            "seconds of frames before saying 'scan'. Not a tuning knob: the model "
-            "answers roughly a second after the stimulus using the video it has "
-            "already ingested, so asking immediately gets the PREVIOUS hand "
-            "counted. At 0.5s every trial reported its predecessor's digit."
+            "seconds from the pose's first frame to saying 'scan', on its own "
+            "clock (not rounded to a frame tick)"
         ),
     )
     p.add_argument(
@@ -292,10 +306,16 @@ async def run_condition(args: argparse.Namespace, cond: dict) -> dict:
     label = cond["label"]
 
     digits = [int(d) for d in args.digits.split(",")]
+    prime = None
+    if args.prime:
+        pd, ps = args.prime.split(":")
+        prime = (int(pd), float(ps))
     rng = random.Random(args.seed)
     images = {
         d: apply_lighting(img, args.lighting)
-        for d, img in load_fixtures(digits).items()
+        for d, img in load_fixtures(
+            sorted({*digits, *([prime[0]] if prime else [])})
+        ).items()
     }
 
     url = f"{args.url.rstrip('/')}/ws/scan-accuracy/{uuid.uuid4()}"
@@ -360,6 +380,16 @@ async def run_condition(args: argparse.Namespace, cond: dict) -> dict:
         await asyncio.sleep(4.0)
         received.clear()
 
+        if prime:
+            prime_until = time.monotonic() + prime[1]
+            while time.monotonic() < prime_until:
+                payload = encode_frame(images[prime[0]], rng, args)
+                await ws.send(bytes([jpeg_prefix]) + payload)
+                counters["video_bytes"] += len(payload) + 1
+                counters["video_frames"] += 1
+                await asyncio.sleep(interval)
+            received.clear()
+
         started = time.monotonic()
         results = []
         for rnd in range(args.rounds):
@@ -393,20 +423,30 @@ async def run_condition(args: argparse.Namespace, cond: dict) -> dict:
                     stimulus_at = await send_stimulus()
                     await asyncio.sleep(max(0.0, deadline - time.monotonic()))
                 else:
+                    # The stimulus has its own clock. It used to be checked only
+                    # on frame ticks, so --stimulus-delay 0.5 really waited one
+                    # full frame interval (1 s at 1 FPS) and no sub-second gap
+                    # between a pose's first frame and "scan" could be tested --
+                    # which is the gap a person produces in the browser.
+                    next_frame = time.monotonic()
+                    stimulus_due = start + args.stimulus_delay
                     while time.monotonic() < deadline:
+                        now = time.monotonic()
                         answering = (
                             stimulus_at is not None
-                            and time.monotonic() - stimulus_at < args.pause_after_scan
+                            and now - stimulus_at < args.pause_after_scan
                         )
-                        if not answering:
-                            await send_frame()
-                            frames += 1
-                        if (
-                            stimulus_at is None
-                            and time.monotonic() - start >= args.stimulus_delay
-                        ):
+                        if now >= next_frame:
+                            if not answering:
+                                await send_frame()
+                                frames += 1
+                            next_frame += interval
+                        if stimulus_at is None and time.monotonic() >= stimulus_due:
                             stimulus_at = await send_stimulus()
-                        await asyncio.sleep(interval)
+                        wake = min(next_frame, deadline)
+                        if stimulus_at is None:
+                            wake = min(wake, stimulus_due)
+                        await asyncio.sleep(max(0.0, wake - time.monotonic()))
 
                 # Scored from the stimulus, not the window start: anything said
                 # before it was asked belongs to the previous trial.
@@ -419,6 +459,7 @@ async def run_condition(args: argparse.Namespace, cond: dict) -> dict:
                 scored = classify(window, digit) | {
                     "condition": label,
                     "round": rnd + 1,
+                    "trial": len(results) + 1,
                     "expected": digit,
                     "frames": frames,
                 }
@@ -516,9 +557,28 @@ async def main() -> int:
 
     summaries = []
     for cond in conditions:
-        summaries.append(await run_condition(args, cond))
+        for k in range(args.sessions):
+            c = dict(cond)
+            if args.sessions > 1:
+                c["label"] = f"{cond['label']}#{k + 1}"
+            summaries.append(await run_condition(args, c))
 
     render(summaries)
+    if args.sessions > 1 or args.prime:
+        first = [s["results"][0] for s in summaries if s["results"]]
+        later = [r for s in summaries for r in s["results"][1:]]
+        prev = [
+            r
+            for r in first
+            if args.prime
+            and r["outcome"] == "wrong"
+            and r["reported"] == int(args.prime.split(":")[0])
+        ]
+        print(
+            f"first scan of a session: {sum(r['outcome'] == 'hit' for r in first)}/{len(first)} "
+            f"correct ({len(prev)} reported the primed pose); "
+            f"later scans: {sum(r['outcome'] == 'hit' for r in later)}/{len(later)}"
+        )
 
     if args.json_out:
         pathlib.Path(args.json_out).write_text(json.dumps(summaries, indent=2))

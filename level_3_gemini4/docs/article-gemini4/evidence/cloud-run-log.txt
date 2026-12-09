@@ -1,0 +1,5 @@
+# 2026-12-09T16:14:11-05:00 Cloud Run log, revision biometric-scout-gemini4-00001-wxg (google-adk 2.16.0, google-genai 3.8.0), covering cloud-run-scan, cloud-run-first-scan and cloud-run-browser
+lines: 949
+lines matching ERROR|Traceback|1007: 0
+# the scan check, the first-scan sessions and the browser rounds overlapped in time on one instance, so scans are scored by each client's own record (cloud-run-*.json, cloud-run-browser.txt), not by pairing log lines
+lines with 'DUPLICATE, TOLD TO STOP' (a repeat report_digit for one scan, answered by the backend): 1

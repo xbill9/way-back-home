@@ -1,6 +1,6 @@
-# 2026-12-06  google-genai 3.7.0
+# 2026-12-09  google-genai 3.8.0
 default client api_version: v1
-default client models.list(): 28 models, 0 with 'live' in the name
+default client models.list(): 29 models, 0 with 'live' in the name
 
 v1beta client, supported_actions containing bidiGenerateContent: 11
 models/gemini-2.5-flash-native-audio-latest          Gemini 2.5 Flash Native Audio Latest  in=131072 out=8192

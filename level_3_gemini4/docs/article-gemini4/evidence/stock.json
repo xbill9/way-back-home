@@ -1,0 +1,131 @@
+[
+  {
+    "label": "custom",
+    "fps": 1.0,
+    "seconds": 90.2,
+    "trials": 10,
+    "hits": 2,
+    "wrong": 8,
+    "refused": 0,
+    "silent": 0,
+    "p50": 0.34,
+    "p90": 0.39,
+    "up_kbps": 129.1,
+    "video_kbps": 129.1,
+    "audio_kbps": 0.0,
+    "down_kbps": 42.2,
+    "avg_frame_bytes": 16183,
+    "results": [
+      {
+        "outcome": "wrong",
+        "reported": 3,
+        "latency": 0.32,
+        "calls": 1,
+        "speech": "three digits.",
+        "condition": "custom",
+        "round": 1,
+        "expected": 1,
+        "frames": 9
+      },
+      {
+        "outcome": "wrong",
+        "reported": 1,
+        "latency": 0.32,
+        "calls": 1,
+        "speech": "one digit.",
+        "condition": "custom",
+        "round": 1,
+        "expected": 2,
+        "frames": 9
+      },
+      {
+        "outcome": "wrong",
+        "reported": 4,
+        "latency": 0.32,
+        "calls": 1,
+        "speech": "four digits.",
+        "condition": "custom",
+        "round": 1,
+        "expected": 3,
+        "frames": 9
+      },
+      {
+        "outcome": "wrong",
+        "reported": 2,
+        "latency": 0.32,
+        "calls": 1,
+        "speech": "two digits.",
+        "condition": "custom",
+        "round": 1,
+        "expected": 4,
+        "frames": 9
+      },
+      {
+        "outcome": "hit",
+        "reported": 5,
+        "latency": 0.36,
+        "calls": 1,
+        "speech": "five digits.",
+        "condition": "custom",
+        "round": 1,
+        "expected": 5,
+        "frames": 9
+      },
+      {
+        "outcome": "wrong",
+        "reported": 3,
+        "latency": 0.38,
+        "calls": 1,
+        "speech": "three digits.",
+        "condition": "custom",
+        "round": 2,
+        "expected": 1,
+        "frames": 9
+      },
+      {
+        "outcome": "wrong",
+        "reported": 3,
+        "latency": 0.39,
+        "calls": 1,
+        "speech": "three digits.",
+        "condition": "custom",
+        "round": 2,
+        "expected": 2,
+        "frames": 9
+      },
+      {
+        "outcome": "hit",
+        "reported": 3,
+        "latency": 0.34,
+        "calls": 1,
+        "speech": "three digits.",
+        "condition": "custom",
+        "round": 2,
+        "expected": 3,
+        "frames": 9
+      },
+      {
+        "outcome": "wrong",
+        "reported": 3,
+        "latency": 0.34,
+        "calls": 1,
+        "speech": "three digits.",
+        "condition": "custom",
+        "round": 2,
+        "expected": 4,
+        "frames": 9
+      },
+      {
+        "outcome": "wrong",
+        "reported": 3,
+        "latency": 0.38,
+        "calls": 1,
+        "speech": "",
+        "condition": "custom",
+        "round": 2,
+        "expected": 5,
+        "frames": 9
+      }
+    ]
+  }
+]

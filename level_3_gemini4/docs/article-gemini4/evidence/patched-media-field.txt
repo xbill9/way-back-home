@@ -1,0 +1,23 @@
+# 2026-12-09T15:00:12-05:00 label=patched-media-field rounds=2 env: WIRE_FORCE_VIDEO=media
+# fastapi==0.166.0
+# google-adk==2.16.0
+# google-genai==3.8.0
+# uvicorn==0.56.0
+# websockets==17.4
+  custom              digit 1: WRONG    reported=4 latency=0.36s  speech="four digits."
+  custom              digit 2: WRONG    reported=4 latency=0.35s  speech="four digits."
+  custom              digit 3: WRONG    reported=4 latency=0.29s  speech="four digits."
+  custom              digit 4: WRONG    reported=5 latency=0.31s  speech="five digits."
+  custom              digit 5: OK       reported=5 latency=0.34s  speech="five digits."
+  custom              digit 1: WRONG    reported=3 latency=0.31s  speech="three digits."
+  custom              digit 2: WRONG    reported=1 latency=0.3s   speech="one digit."
+  custom              digit 3: WRONG    reported=2 latency=0.37s  speech="two digits."
+  custom              digit 4: OK       reported=4 latency=0.27s  speech="four digits."
+  custom              digit 5: OK       reported=5 latency=0.59s  speech="five digits."
+
+condition               hits     p50    p90         up      down  outcome
+--------------------------------------------------------------------------------------
+custom               3/10 ###.......   0.34s  0.59s   129.1kb   34.6kb  7 wrong
+
+mean uplink 129.1 kbit/s, downlink 34.6 kbit/s; video frame 16183 bytes at 1.0 FPS
+wrote docs/article-gemini4/evidence/rerun/patched-media-field.json

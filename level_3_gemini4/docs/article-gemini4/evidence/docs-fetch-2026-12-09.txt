@@ -1,0 +1,12 @@
+# env: none -- documentation pages fetched 2026-12-09 (HTTP 200 each); quotes as served, markup stripped
+## https://aistudio.google.com/docs/models/gemini-4-live
+"Gemini 4 Live replaces both Gemini 3.8 Live and Gemini 3.8 Live Extended Thinking with a single gemini-4-live endpoint."
+Input token limit 131,072 (131072). Output token limit 65,536 (65536).
+Deeper thinking mode: "Does not support BLOCKING calls or function response scheduling."
+"Requires NON_BLOCKING function declarations and server_content.interaction_status tracking."
+## https://aistudio.google.com/docs/live-api/capabilities
+Asynchronous function calling row: "In LOW/MEDIUM/HIGH mode: NON_BLOCKING only; scheduling is not supported."
+Receiving response row: "check server_content.interaction_status (IN_PROGRESS versus IDLE)" when thinkingLevel is LOW, MEDIUM, or HIGH.
+Sending video: "Video frames are sent as individual images (e.g., JPEG or PNG) at a specific frame rate (max 1 frame per second)."
+## https://aistudio.google.com/docs/models/gemini-3.1-flash-live-preview
+Input token limit 131,072 (131072). Output token limit 65,536 (65536). Legacy preview page; recommends Gemini 3.8 Live for new applications.

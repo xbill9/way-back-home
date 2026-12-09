@@ -1,0 +1,18 @@
+# 2026-12-09T15:05:00-05:00 label=thinking-high rounds=1 env: THINKING_LEVEL=HIGH
+# fastapi==0.166.0
+# google-adk==2.16.0
+# google-genai==3.8.0
+# uvicorn==0.56.0
+# websockets==17.4
+  custom              digit 1: OK       reported=1 latency=3.73s  speech="processing the hand scan."
+  custom              digit 2: OK       reported=2 latency=2.02s  speech="analyzing current gesture. two digits."
+  custom              digit 3: OK       reported=3 latency=2.1s   speech="assessing the gesture. three digits."
+  custom              digit 4: OK       reported=4 latency=1.88s  speech="evaluating the hand position. four digits."
+  custom              digit 5: OK       reported=5 latency=2.52s  speech="verifying the five fingers."
+
+condition               hits     p50    p90         up      down  outcome
+--------------------------------------------------------------------------------------
+custom               5/5 ##########   2.10s  3.73s   129.1kb   72.9kb  clean
+
+mean uplink 129.1 kbit/s, downlink 72.9 kbit/s; video frame 16183 bytes at 1.0 FPS
+wrote docs/article-gemini4/evidence/rerun/thinking-high.json

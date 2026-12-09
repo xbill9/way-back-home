@@ -145,6 +145,16 @@ if DEFAULT_LANGUAGE not in LANGUAGES:
 # thing to be looking at. This is how to see what the model was actually sent.
 DEBUG_FRAME_DIR = os.getenv("DEBUG_FRAME_DIR", "").strip() or None
 
+# What the model is told when the client says "scan"; SCAN_STIMULUS= (empty)
+# forwards the bare word. Measured 2026-12-09 with scan_accuracy.py --prime 1:12
+# (one pose held 12 s, then a new pose and the session's first scan): the bare
+# "scan" reported the held pose on 4 of 24 first scans, at 0.5 s and at 2.0 s
+# after the new pose; this wording got 36 of 36 (Fisher p = 0.022). Later scans
+# were right either way (24/24, 36/36).
+SCAN_STIMULUS = os.getenv(
+    "SCAN_STIMULUS", "Scan now: count the fingers on the hand in the newest frame."
+).strip()
+
 # How large the context is allowed to get before it is compressed, and what it
 # is compressed down to. See the RunConfig below for why these are set at all.
 #
@@ -729,6 +739,8 @@ async def websocket_endpoint(
                         answer_gate["open"] = True
                         answer_gate["calls"] = 0
                         answer_gate["nudged"] = False
+                        if SCAN_STIMULUS and user_text.strip().lower() == "scan":
+                            user_text = SCAN_STIMULUS
                         send_text_stimulus(live_request_queue, user_text)
         except Exception as e:
             logger.error(f"Error in upstream_task: {e}")

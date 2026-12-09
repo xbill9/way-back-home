@@ -1,0 +1,45 @@
+# env: none -- upstream state checked 2026-12-09T15:47:20-05:00
+## PyPI google-adk latest
+latest 2.16.0 uploaded 2026-12-03T23:00:56
+## PyPI google-genai latest
+latest 3.8.0 uploaded 2026-12-08T03:14:16
+## issue 8494
+`run_live`: Live models after Gemini 3.x (e.g. `gemini-4-live`) get the legacy realtime protocol, so caller audio is ignored after the greeting | CLOSED | closed 2026-12-07T19:26:36Z
+## commits
+416c5e03fc 2026-12-04T19:50:53Z fix(live): use the Gemini 3 Live handling for Gemini 4 and later Live models
+7edd10e514 2026-12-08T05:54:57Z refactor(live): rename _is_gemini_3_x_live to _is_gemini_3_or_newer_live
+f1017e14dd 2026-12-09T06:41:25Z refactor(artifacts): share version lookup in FsspecArtifactService
+## latest GitHub release
+v2.16.1 2026-12-09T18:38:31Z
+## does v2.16.1 contain the fix commits?
+416c5e03fc vs v2.16.1: status=diverged behind_by=8 ahead_by=8
+7edd10e514 vs v2.16.1: status=diverged behind_by=29 ahead_by=8
+## v2.16.1 model_name_utils check names
+201:def _is_gemini_3_or_newer(model_string: str | None) -> bool:
+256:def _is_gemini_3_x_live(model_string: str | None) -> bool:
+## v2.16.1 _is_gemini_3_x_live body
+def _is_gemini_3_x_live(model_string: str | None) -> bool:
+  """Check if the model is a Gemini 3.0 or later Live model.
+
+  Args:
+    model_string: The model name
+
+  Returns:
+    True if it's a Gemini 3.0 or later Live model, False otherwise
+  """
+  if not model_string:
+    return False
+  model_name = extract_model_name(model_string)
+  return (
+      _is_gemini_3_or_newer(model_string)
+      and '-live' in model_name
+      and not _is_gemini_live_translate(model_string)
+  )
+
+
+def _is_gemini_4_or_newer_live(model_string: str | None) -> bool:
+## v2.16.1 release commits (compare v2.16.0...v2.16.1)
+3e4a6a732b fix(live): use the Gemini 3 Live handling for Gemini 4 and later Live models
+2cd85304c7 fix(tools): reload rotated mTLS client certs in GoogleApiToolset
+7296be4605 fix(tools): reload mTLS cert and service account token on 401
+cac3311a4e chore(release/candidate): release 2.16.1 (#8578)

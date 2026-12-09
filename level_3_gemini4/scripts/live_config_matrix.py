@@ -81,6 +81,24 @@ def cases():
             },
         ),
         (
+            "MINIMAL + tool response SILENT",
+            {
+                **audio,
+                "thinking_config": types.ThinkingConfig(thinking_level="MINIMAL"),
+                "tools": tool(types.Behavior.NON_BLOCKING),
+                "_respond": types.FunctionResponseScheduling.SILENT,
+            },
+        ),
+        (
+            "HIGH + tool response SILENT",
+            {
+                **audio,
+                "thinking_config": types.ThinkingConfig(thinking_level="HIGH"),
+                "tools": tool(types.Behavior.NON_BLOCKING),
+                "_respond": types.FunctionResponseScheduling.SILENT,
+            },
+        ),
+        (
             "speech_config voice Charon",
             {
                 **audio,
@@ -96,9 +114,43 @@ def cases():
     ]
 
 
-async def one(client, model, config):
+async def one(client, model, config, respond=None):
+    # `respond`: make the model call report_digit and answer with that
+    # scheduling, since a scheduling refusal only shows up once a function
+    # response carries one. Cases carry it as `_respond`, which is ours.
     try:
         async with client.aio.live.connect(model=model, config=config) as session:
+            if respond is not None:
+                await session.send_realtime_input(
+                    text="Call report_digit with count 3, then say the count."
+                )
+
+                async def answered():
+                    async for msg in session.receive():
+                        if msg.tool_call:
+                            await session.send_tool_response(
+                                function_responses=[
+                                    types.FunctionResponse(
+                                        id=fc.id,
+                                        name=fc.name,
+                                        response={"status": "ok"},
+                                        scheduling=respond,
+                                    )
+                                    for fc in msg.tool_call.function_calls
+                                ]
+                            )
+                            break
+                    else:
+                        return "accepted: stream ended before a tool call"
+                    async for msg in session.receive():
+                        sc = msg.server_content
+                        if sc and (sc.model_turn or sc.output_transcription):
+                            return "accepted: replied after the tool response"
+                        if sc and sc.turn_complete:
+                            return "accepted: turn complete after the tool response"
+                    return "accepted: stream ended"
+
+                return await asyncio.wait_for(answered(), timeout=20)
             await session.send_realtime_input(text="Say hello.")
 
             async def first():
@@ -133,7 +185,11 @@ async def main():
         f"{'setting':<34} " + " | ".join(f"{m:<44}" for m in models),
     ]
     for name, cfg in cases():
-        row = [await one(client, m, types.LiveConnectConfig(**cfg)) for m in models]
+        respond = cfg.pop("_respond", None)
+        row = [
+            await one(client, m, types.LiveConnectConfig(**cfg), respond)
+            for m in models
+        ]
         lines.append(f"{name:<34} " + " | ".join(f"{r:<44}" for r in row))
         print(lines[-1], flush=True)
     if a.out:

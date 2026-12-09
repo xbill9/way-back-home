@@ -1,0 +1,14 @@
+# 2026-12-09T16:14:44-05:00 teardown
+$ gcloud run services delete biometric-scout-gemini4 --project aisprint-491218 --region us-central1 --quiet
+Deleting [biometric-scout-gemini4]...
+...............done.
+Deleted service [biometric-scout-gemini4].
+$ gcloud container images delete gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:f22255d008e2581bd74eca7c4bc1a3c12dc8f3cf8fe4ebfe1bfe07205b8f5bb6 --force-delete-tags --quiet
+Digests:
+- gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:f22255d008e2581bd74eca7c4bc1a3c12dc8f3cf8fe4ebfe1bfe07205b8f5bb6
+  Associated tags:
+ - latest
+Deleted [gcr.io/aisprint-491218/biometric-scout-gemini4:latest].
+Deleted [gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:f22255d008e2581bd74eca7c4bc1a3c12dc8f3cf8fe4ebfe1bfe07205b8f5bb6].
+$ gcloud run services list --project aisprint-491218 --region us-central1 --filter=metadata.name=biometric-scout-gemini4
+Listed 0 items.

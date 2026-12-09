@@ -1,0 +1,9 @@
+# 2026-12-09T16:15:27-05:00 installed by ./scripts/install_deps.sh --dev (unpinned, --upgrade); google-adk 2.16.0, google-genai 3.8.0
+google-adk==2.16.0
+google-genai==3.8.0
+fastapi==0.166.0
+uvicorn==0.56.0
+websockets==17.4
+httpx2==2.18.1
+google-adk requires: ['google-genai>=2.34,<4', 'websockets>=15.0.1,<16']
+google-genai requires: ['httpx2<3.0.0,>=2.0.0', 'websockets<18.0,>=13.0.0']

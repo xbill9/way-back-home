@@ -1,0 +1,21 @@
+# 2026-12-09T16:17:32-05:00 python3 scripts/wire_timeline.py docs/article-gemini4/evidence/patched.wire.jsonl --scans-only  (run: patched.txt, google-adk 2.16.0, google-genai 3.8.0)
+    8.94  out  SCAN #1 via realtime_input.text; frames since last scan: 1 1 1 1 1
+    9.35  in   TOOL report_digit({"count": 1})  (IMAGE tokens in the last usage report: 0)
+   17.96  out  SCAN #2 via realtime_input.text; frames since last scan: 1 1 1 1 2 2 2 2 2
+   18.36  in   TOOL report_digit({"count": 2})  (IMAGE tokens in the last usage report: 266)
+   26.98  out  SCAN #3 via realtime_input.text; frames since last scan: 2 2 2 2 3 3 3 3 3
+   27.55  in   TOOL report_digit({"count": 3})  (IMAGE tokens in the last usage report: 329)
+   36.00  out  SCAN #4 via realtime_input.text; frames since last scan: 3 3 3 3 4 4 4 4 4
+   36.66  in   TOOL report_digit({"count": 4})  (IMAGE tokens in the last usage report: 595)
+   45.02  out  SCAN #5 via realtime_input.text; frames since last scan: 4 4 4 4 5 5 5 5 5
+   45.58  in   TOOL report_digit({"count": 5})  (IMAGE tokens in the last usage report: 658)
+   54.05  out  SCAN #6 via realtime_input.text; frames since last scan: 5 5 5 5 1 1 1 1 1
+   54.74  in   TOOL report_digit({"count": 1})  (IMAGE tokens in the last usage report: 924)
+   63.07  out  SCAN #7 via realtime_input.text; frames since last scan: 1 1 1 1 2 2 2 2 2
+   63.47  in   TOOL report_digit({"count": 2})  (IMAGE tokens in the last usage report: 987)
+   72.09  out  SCAN #8 via realtime_input.text; frames since last scan: 2 2 2 2 3 3 3 3 3
+   72.73  in   TOOL report_digit({"count": 3})  (IMAGE tokens in the last usage report: 1253)
+   81.11  out  SCAN #9 via realtime_input.text; frames since last scan: 3 3 3 3 4 4 4 4 4
+   81.73  in   TOOL report_digit({"count": 4})  (IMAGE tokens in the last usage report: 1316)
+   90.13  out  SCAN #10 via realtime_input.text; frames since last scan: 4 4 4 4 5 5 5 5 5
+   90.78  in   TOOL report_digit({"count": 5})  (IMAGE tokens in the last usage report: 1582)

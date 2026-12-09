@@ -30,7 +30,10 @@ import sys
 from google.adk.models.google_llm import Gemini
 from google.genai import types
 
-from . import adk_patches  # noqa: F401  -- applies the ADK patches on import
+from . import (
+    adk_patches,  # noqa: F401  -- applies the ADK patches on import
+    wire_trace,  # noqa: F401  -- diagnostic, inert unless WIRE_TRACE is set
+)
 
 GEMINI_4_LIVE = "models/gemini-4-live"
 DEFAULT_MODEL_ID = GEMINI_4_LIVE

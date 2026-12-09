@@ -55,6 +55,14 @@ export function useGeminiSocket(
   // The phrase the wake word matched on, carried to the backend for diagnosis.
   const lastHeard = useRef("");
   const HOLD_FRAMES_MS = 6000;
+  // How long the scan text waits after the burst frames are on the socket.
+  // Gemini 4 Live answers from frames it has had time to take in: with
+  // "scan" 50 ms after the new pose's first frame it scored 1/10, seven of
+  // the misses naming the PREVIOUS pose; at 200, 400, 700 and 1000 ms, 10/10
+  // each (scan_accuracy.py --stimulus-delay, 2026-12-09, google-genai 3.8.0).
+  // The browser's first-scan misses had 30-380 ms. 500 leaves margin over
+  // the 200 that measured clean, at half a second per scan.
+  const SCAN_SETTLE_MS = 500;
   const getStreamer = useCallback(() => {
     audioStreamer.current ??= new AudioStreamer(24000); // 24kHz out
     return audioStreamer.current;
@@ -733,13 +741,18 @@ export function useGeminiSocket(
             });
 
             wakeWord.current = new WakeWordListener(undefined, {
-              onCommand: (heard) => {
+              onCommand: async (heard) => {
                 if (ws.current?.readyState !== WebSocket.OPEN) return;
                 lastHeard.current = heard;
-                // Frames first, then the request. They share a socket, so
-                // ordering is guaranteed: the model has the pose in hand before
-                // it is asked to count it.
-                captureBurstRef.current?.();
+                // Frames first, then the request -- awaited, because calling
+                // the burst and sending straight after put the text on the
+                // socket 10-140 ms BEFORE both frames (measured 2026-12-09
+                // with the server's wire trace). Then SCAN_SETTLE_MS more:
+                // see its comment for what the model does with a frame that
+                // arrives just before the question.
+                await captureBurstRef.current?.();
+                await new Promise((r) => setTimeout(r, SCAN_SETTLE_MS));
+                if (ws.current?.readyState !== WebSocket.OPEN) return;
                 let outcome;
                 if (alwaysInterrupt) {
                   ws.current.send(
@@ -848,15 +861,19 @@ export function useGeminiSocket(
           // That distinction is the whole reason this is safe where per-scan
           // sessions were not: the model keeps every frame it had when asked,
           // and starving it of that context is what wrecked recognition then.
-          if (!force && performance.now() < holdFramesUntil.current) return;
-
-          if (ws.current?.readyState === WebSocket.OPEN) {
+          // Resolves once the frame is on the socket (or was skipped), so a
+          // caller can order a message after it: toBlob and arrayBuffer are
+          // both asynchronous, and a send made right after calling this lands
+          // BEFORE the frame.
+          if (!force && performance.now() < holdFramesUntil.current) return Promise.resolve();
+          if (ws.current?.readyState !== WebSocket.OPEN) return Promise.resolve();
+          return new Promise((resolve) => {
             ctx.drawImage(videoElement, 0, 0, width, height);
 
             // Optimized: toBlob is async and doesn't block the main thread like toDataURL
             canvas.toBlob(
               (blob) => {
-                if (!blob) return;
+                if (!blob) return resolve();
                 blob.arrayBuffer().then((buffer) => {
                   frameCount++;
                   if (frameCount % 10 === 0) {
@@ -872,12 +889,13 @@ export function useGeminiSocket(
                     meter.frames += 1;
                     meter.lastFrameAt = performance.now();
                   }
-                });
+                  resolve();
+                }, resolve);
               },
               "image/jpeg",
               quality,
             );
-          }
+          });
 
         };
 
@@ -901,9 +919,16 @@ export function useGeminiSocket(
         // when the hold runs its full length -- would send the request with no
         // fresh frames behind it, which is how the model ends up answering with
         // the previous hand.
-        captureBurstRef.current = (count = 2, gapMs = 120) => {
-          for (let i = 0; i < count; i++) setTimeout(() => captureOnce(true), i * gapMs);
-        };
+        captureBurstRef.current = (count = 2, gapMs = 120) =>
+          Promise.all(
+            Array.from(
+              { length: count },
+              (_, i) =>
+                new Promise((resolve) =>
+                  setTimeout(() => captureOnce(true).then(resolve), i * gapMs),
+                ),
+            ),
+          );
 
         const captureFrame = () => {
           captureOnce();

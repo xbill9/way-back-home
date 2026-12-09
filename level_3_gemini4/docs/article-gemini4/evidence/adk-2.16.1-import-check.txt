@@ -1,0 +1,9 @@
+# 2026-12-09T15:48:01-05:00 google-adk 2.16.1 from the GitHub tag v2.16.1 (not on PyPI at this time), pip install --no-deps --target <scratch>, used via PYTHONPATH; google-genai 3.8.0
+google-adk 2.16.1 from /tmp/claude-1000/s/298056587346/scratchpad/adk-2161/google/adk
+gemini-4-live True
+models/gemini-4-live True
+gemini-3.1-flash-live-preview True
+gemini-4-live-translate False
+adk_patches.needed(): False | check left as ADK shipped it: True
+build_live_model(models/gemini-4-live): Gemini
+LLMRegistry.resolve(models/gemini-4-live): ValueError Model models/gemini-4-live not found.
