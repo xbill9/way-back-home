@@ -7,7 +7,7 @@ tags: python, googleadk, gemini, geminilive
 cover_image: https://raw.githubusercontent.com/xbill9/way-back-home/main/level_3_gemini4/docs/article-gemini4/devto-cover.d81e006d.jpg
 ---
 
-Yes. Gemini 4 Live counts fingers as well as Gemini 3.1 Flash Live does, and stock ADK 2.16.0 hands it video it never sees. The scanner connects, greets the user, answers every scan out loud and gets 1 of 10 right, with no error anywhere. ADK decides how to speak to a Live model by reading its name, its check knows only `gemini-3.`, and a ten-line monkey patch brings the demo back to 10/10.
+Yes. Gemini 4 Live counts fingers as well as Gemini 3.1 Flash Live does, and stock ADK 2.16.0 hands it video it never sees. The scanner connects, greets the user, answers every scan out loud and gets 1 of 10 right, with no error anywhere. ADK decides how to speak to a Live model by reading its name, its check knows only `gemini-3.`, and a ten-line monkey patch brings the demo back to 10/10. ADK has since fixed the check upstream; until that fix reaches a release on PyPI, the patch stays.
 
 This article covers everything that changed in the ADK biometric scanner demo between Gemini 3.1 Flash Live on ADK 2.6.3 and Gemini 4 Live on ADK 2.16.0: the gotchas, the features and the patch. Each change is measured against the real Live API with the same backend, the same five hand images and the same scoring script.
 
@@ -221,7 +221,15 @@ The same ten scans with the patch on:
 custom               10/10 ##########   0.61s  0.68s   128.6kb   36.8kb  clean
 ```
 
-Ten out of ten, one tool call per scan, every confirmation spoken. The upstream report is google/adk-python issue #8494, open at the time of writing, which proposes the same fix.
+Ten out of ten, one tool call per scan, every confirmation spoken.
+
+---
+
+#### 🔎 Tip: The Patch Retires Itself
+
+The upstream report is google/adk-python issue #8494. ADK closed it on 2026-12-07 with commit `416c5e03fc`, which changes `_is_gemini_3_x_live()` to accept any Gemini 3.0-or-later Live name except Live Translate, and also keeps `proactive_video` while dropping `proactive_audio` for Gemini 4 Live. The maintainer's note on the issue says the fix ships in the next release after 2.16.0. On 2026-12-09, 2.16.0 was still the latest release on PyPI and on GitHub.
+
+The patch asks ADK's own check first and only adds `gemini-4*-live` names when that check says no. On a release carrying the fix, ADK's check already says yes, so the patch changes nothing and the module can be deleted. That conclusion comes from reading the fix commit; the fixed ADK has not been run here.
 
 ---
 
@@ -441,7 +449,7 @@ The three server-side tools, context window compression, Secret Manager for the 
 - **Deeper thinking switches the tools to `NON_BLOCKING`** with no scheduling, since the model refuses scheduling above `MINIMAL`.
 - **`proactive_audio=False` must never be sent.** Gemini 4 Live refuses it at setup.
 - **Model listing asks for `v1beta`**, because google-genai 3.x defaults to `v1`.
-- **ADK, google-genai, FastAPI, Uvicorn and websockets** all moved to their latest releases with no deprecation warnings.
+- **ADK, google-genai, FastAPI, Uvicorn and websockets** all moved to the releases current on 2026-12-06, with no deprecation warnings.
 
 ---
 
@@ -457,8 +465,9 @@ The goal of this article was to move a working Gemini Live agent from Gemini 3.1
 - 🟢 **The dependency upgrade itself was clean**: 74 tests and zero deprecation warnings on ADK 2.16.0.
 - 🟢 **It holds on Cloud Run**: 10/10 with one call per scan through the deployed service, and six of six voice scans in a real browser session.
 - ⚠️ **One local confirmation in ten came back empty** while its count still reached the UI.
+- 🟢 **ADK fixed the name check upstream** on 2026-12-07 (commit `416c5e03fc`). The fix ships after 2.16.0, and the patch steps aside on its own once it lands.
 
-Scope: one backend on one Linux machine and one Cloud Run service in us-central1, against the Gemini API with an API key, scoring five hand images through `scripts/scan_accuracy.py`, plus one browser session on the deployed service whose counts were judged by the person holding up the fingers. Each condition is one session of ten scans (five for `HIGH` thinking), run once on 2026-12-06. Ten scans bound accuracy loosely: 10/10 has a 95% Wilson interval of 72.2% to 100%, and 1/10 one of 1.8% to 40.4%, so the patch result is clear (exact McNemar p = 0.0039) while 10/10 against 9/10 would be indistinguishable. Medians in the text are true medians; the scoring script's summary line prints the upper of the two middle values, so its pasted output can read a hundredth of a second higher. The scoring images are static, so the runs measure counting a held pose.
+Scope: one backend on one Linux machine and one Cloud Run service in us-central1, against the Gemini API with an API key, scoring five hand images through `scripts/scan_accuracy.py`, plus one browser session on the deployed service whose counts were judged by the person holding up the fingers. Each condition is one session of ten scans (five for `HIGH` thinking), run once on 2026-12-06. Ten scans bound accuracy loosely: 10/10 has a 95% Wilson interval of 72.2% to 100%, and 1/10 one of 1.8% to 40.4%, so the patch result is clear (exact McNemar p = 0.0039) while 10/10 against 9/10 would be indistinguishable. Medians in the text are true medians; the scoring script's summary line prints the upper of the two middle values, so its pasted output can read a hundredth of a second higher. The scoring images are static, so the runs measure counting a held pose. The upstream ADK fix was read from its commit on 2026-12-09 and has not been run.
 
 The strategy for moving a Gemini Live agent to a new model and ADK release was validated with an incremental step by step approach.
 

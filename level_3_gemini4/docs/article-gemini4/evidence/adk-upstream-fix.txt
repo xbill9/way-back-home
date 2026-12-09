@@ -1,0 +1,116 @@
+# Upstream status of google/adk-python#8494, read 2026-12-09 with gh
+## gh issue view 8494 -R google/adk-python --json state,closedAt
+state=CLOSED closedAt=2026-12-07T19:26:36Z
+## closing comment
+wuliang229 2026-12-07T19:26:36Z
+Fixed in 416c5e03fc. Gemini 4 and later Live models such as `gemini-4-live` now take the same path as Gemini 3 Live: realtime audio and text input, tool calls yielded as they arrive, and `enable_affective_dialog` dropped. For `proactivity`, `proactive_audio` is dropped and other fields such as `proactive_video` are kept. The fix ships in the next release after 2.16.0.
+
+@xbill9 the `models/gemini-4-live` lookup is a separate issue: `LLMRegistry` rejects the `models/` prefix for every Gemini model (`models/gemini-2.5-flash` fails the same way). Please open a new issue if you need it.
+## gh api repos/google/adk-python/commits/416c5e03fc
+416c5e03fcc64bae21648d0583c5e310ccfe9022 2026-12-04T19:50:53Z
+fix(live): use the Gemini 3 Live handling for Gemini 4 and later Live models
+files: src/google/adk/flows/llm_flows/basic.py, src/google/adk/models/gemini_llm_connection.py, src/google/adk/utils/model_name_utils.py, tests/unittests/flows/llm_flows/test_basic_processor.py, tests/unittests/models/test_gemini_llm_connection.py, tests/unittests/utils/test_model_name_utils.py
+## _is_gemini_3_x_live and callers after the fix (patch hunks)
+--- src/google/adk/flows/llm_flows/basic.py
+@@ -160,9 +160,19 @@ def _build_basic_request(
+   llm_request.live_connect_config.enable_affective_dialog = (
+       None if is_gemini_3_x else run_config.enable_affective_dialog
+   )
+-  llm_request.live_connect_config.proactivity = (
+-      None if is_gemini_3_x else run_config.proactivity
+-  )
++  if not is_gemini_3_x:
++    proactivity = run_config.proactivity
++  elif run_config.proactivity and model_name_utils._is_gemini_4_or_newer_live(
++      active_model_name
++  ):
++    proactivity = run_config.proactivity.model_copy(
++        update={'proactive_audio': None}
++    )
++    if not proactivity.model_dump(exclude_none=True):
++      proactivity = None
++  else:
++    proactivity = None
++  llm_request.live_connect_config.proactivity = proactivity
+   # Copied rather than aliased: live request assembly writes into both of these
+   # while the session runs. `BaseLlmFlow.run_live` stamps each server-issued
+   # resumption handle onto `session_resumption`, and sets
+--- src/google/adk/models/gemini_llm_connection.py
+@@ -60,7 +60,7 @@ def __init__(
+         model_version
+     )
+     self._is_gemini_3_5_live_translate = (
+-        model_name_utils.is_gemini_3_5_live_translate(model_version)
++        model_name_utils._is_gemini_live_translate(model_version)
+     )
+ 
+   async def send_history(self, history: list[types.Content]) -> None:
+--- src/google/adk/utils/model_name_utils.py
+@@ -254,24 +254,52 @@ def _supports_builtin_tools_with_function_calling(
+ 
+ 
+ def _is_gemini_3_x_live(model_string: str | None) -> bool:
+-  """Check if the model is a Gemini 3.x Live model.
++  """Check if the model is a Gemini 3.0 or later Live model.
+ 
+   Args:
+     model_string: The model name
+ 
+   Returns:
+-    True if it's a Gemini 3.x Live model, False otherwise
++    True if it's a Gemini 3.0 or later Live model, False otherwise
+   """
+   if not model_string:
+     return False
+   model_name = extract_model_name(model_string)
+   return (
+-      model_name.startswith('gemini-3.')
++      _is_gemini_3_or_newer(model_string)
+       and '-live' in model_name
+-      and not is_gemini_3_5_live_translate(model_string)
++      and not _is_gemini_live_translate(model_string)
+   )
+ 
+ 
++def _is_gemini_4_or_newer_live(model_string: str | None) -> bool:
++  """Check if the model is a Gemini 4.0 or later Live model.
++
++  Args:
++    model_string: The model name
++
++  Returns:
++    True if it's a Gemini 4.0 or later Live model, False otherwise
++  """
++  major = _gemini_major_version(model_string)
++  return major is not None and major >= 4 and _is_gemini_3_x_live(model_string)
++
++
++def _is_gemini_live_translate(model_string: str | None) -> bool:
++  """Check if the model is a Gemini Live Translate model of any version.
++
++  Args:
++    model_string: The model name
++
++  Returns:
++    True if it's a Gemini Live Translate model, False otherwise
++  """
++  if not model_string:
++    return False
++  model_name = extract_model_name(model_string)
++  return model_name.startswith('gemini-') and '-live-translate' in model_name
++
++
+ def is_gemini_3_5_live_translate(model_string: str | None) -> bool:
+   """Check if the model is a Gemini 3.5 Live Translate model.
+ 
+## gh release list -R google/adk-python -L 1
+v2.16.0	Latest	v2.16.0	2026-12-03T19:30:36Z
+## pip index versions google-adk (head)
+google-adk (2.16.0)
+## installed (pip show)
+Name: google-adk
+Version: 2.16.0
+Name: google-genai
+Version: 3.8.0
+Name: websockets
+Version: 15.0.1

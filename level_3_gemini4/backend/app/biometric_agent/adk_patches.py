@@ -28,8 +28,10 @@ Live Translate models keep ADK's own handling: ADK gives
 `gemini-3.5-live-translate` a separate path, and `gemini-4-live-translate` has
 not been exercised here.
 
-Upstream: https://github.com/google/adk-python/issues/8494 (open; 2.16.0 findings
-added in a comment on 2026-12-06).
+Upstream: https://github.com/google/adk-python/issues/8494, closed 2026-12-07 by
+commit 416c5e03fc ("use the Gemini 3 Live handling for Gemini 4 and later Live
+models"), which ships in the first release after 2.16.0. This wrapper asks ADK's
+own check first, so on that release it is a no-op: delete this patch then.
 """
 
 from __future__ import annotations
