@@ -100,7 +100,7 @@ websockets==17.4
 
 ADK 2.16.0 still declares `websockets>=15.0.1,<16`, so `overrides.txt` keeps lifting that cap. google-genai 3.7.0 allows websockets below 18, so ADK is now the only package with a cap below the installed version. google-genai 3.7.0 also adds a new dependency, `httpx2`.
 
-On 2026-12-09 the same install brought google-genai 3.8.0, FastAPI 0.166.0 and Uvicorn 0.56.0, with ADK 2.16.0 still the latest. The ten-scan check from Step 5 scored 10/10 on that set, with one tool call per scan and a 0.66 s median.
+Step 9 repeats the local, Cloud Run and browser checks on the releases current on 2026-12-09.
 
 The offline suite and the deprecation check both pass on the new versions:
 
@@ -239,7 +239,26 @@ Ten out of ten, one tool call per scan, every confirmation spoken.
 
 The upstream report is google/adk-python issue #8494. ADK closed it on 2026-12-07 with commit `416c5e03fc`, which changes the name check to accept any Gemini 3.0-or-later Live name except Live Translate, and also keeps `proactive_video` while dropping `proactive_audio` for Gemini 4 Live. The maintainer's note on the issue says the fix ships in the next release after 2.16.0. On 2026-12-09, 2.16.0 was still the latest release on PyPI and on GitHub.
 
-A second commit, `7edd10e514` on 2026-12-08, renames the check to `_is_gemini_3_or_newer_live()`. A patch that reads the old name at import would stop the app on that release with an `AttributeError`, so the patch steps aside on two conditions: the old name is gone, or ADK's own check already accepts `gemini-4-live`. On a release carrying the fix it changes nothing, and the module can be deleted. That comes from reading both commits and from a test that deletes the old name and reloads the patch; the fixed ADK has not been run here.
+A second commit, `7edd10e514` on 2026-12-08, renames the check to `_is_gemini_3_or_newer_live()`. A patch that reads the old name at import would stop the app on that release with an `AttributeError`, so the patch steps aside on two conditions: the old name is gone, or ADK's own check already accepts `gemini-4-live`. On a release carrying the fix it changes nothing, and the module can be deleted.
+
+ADK main at `f1017e14dd`, installed beside the release and run with `ADK_PATCHES=0`, shows both halves. The patch module imports without error, and ADK's own check now accepts `gemini-4-live`:
+
+```plaintext
+no _is_gemini_3_x_live
+gemini-4-live True
+models/gemini-4-live True
+gemini-3.1-flash-live-preview True
+gemini-4-live-translate False
+```
+
+The same backend on that ADK, patch off, over two ten-scan sessions:
+
+```plaintext
+custom               9/10 #########.   0.50s  0.74s   129.1kb   35.2kb  1 silent
+custom               10/10 ##########   0.65s  0.70s   129.1kb   33.6kb  clean
+```
+
+Nineteen of twenty, with no wrong counts. The one miss is a scan with no tool call, whose "two digits." was spoken during the next scan. Stock ADK 2.16.0 with the patch off scored 1/10, so the upstream fix does the patch's job.
 
 ---
 
@@ -420,6 +439,48 @@ The Secret Manager secret stays, since other services in the project share it.
 
 ---
 
+#### Step 9 — Re-run on the Latest Releases
+
+On 2026-12-09 the unpinned install brought google-genai 3.8.0, FastAPI 0.166.0, Uvicorn 0.56.0 and websockets 17.4, with ADK 2.16.0 still the latest. Cloud Build resolved the same set:
+
+```console
+$ PROJECT_ID=aisprint-491218 make build
+ + fastapi==0.166.0
+ + google-adk==2.16.0
+ + google-genai==3.8.0
+ + uvicorn==0.56.0
+ + websockets==17.4
+```
+
+The ten-scan check, locally and then against the redeployed service:
+
+```console
+$ python3 scripts/scan_accuracy.py --rounds 2
+custom               10/10 ##########   0.66s  0.74s   129.1kb   66.8kb  clean
+$ python3 scripts/scan_accuracy.py --url wss://biometric-scout-gemini4-289270257791.us-central1.run.app --rounds 2
+custom               10/10 ##########   0.67s  0.72s   129.1kb   32.0kb  clean
+```
+
+Both ran one tool call per scan. On Cloud Run every confirmation was spoken, and the service log has no errors in 146 lines.
+
+Then the real UI in Chrome against the deployed service, six rounds of four scans. The page's camera was a canvas drawing the same five hand images, and its speech recognizer was a stand-in that hears "scan", so the app's own wake-word, scan-queue and socket code ran unchanged. Each pose went up 2.5 s before its scan:
+
+```plaintext
+round  sequence  held for ~12 s   shown -> reported            outcome
+1      2 5 4 3   1                2->1  5->5  4->4  3->3       failed
+2      5 1 3 2   3 (~5 s)         5->5  1->1  3->3  2->2       complete
+3      5 3 4 1   1                5->1  3->3  4->4  1->1       failed
+4      3 2 1 5   3                3->3  2->2  1->1  5->5       complete
+5      3 4 2 1   2                3->3  4->4  2->2  1->1       complete
+6      4 1 3 5   1                4->4  1->1  3->3  5->5       complete
+```
+
+Twenty-two of twenty-four, one tool call per scan. Both misses were a round's first scan, each reporting the one-finger pose held before it. Round 6 repeated that setup and read every scan correctly, so the cause is unconfirmed.
+
+The service and its image were deleted again afterwards.
+
+---
+
 #### Compare and Contrast
 
 Same backend, same ADK 2.16.0, same ten scans per row:
@@ -475,9 +536,11 @@ The goal of this article was to move a working Gemini Live agent from Gemini 3.1
 - 🟢 **The dependency upgrade itself was clean**: 74 tests and zero deprecation warnings on ADK 2.16.0.
 - 🟢 **It holds on Cloud Run**: 10/10 with one call per scan through the deployed service, and six of six voice scans in a real browser session.
 - ⚠️ **One local confirmation in ten came back empty** while its count still reached the UI.
-- 🟢 **ADK fixed the name check upstream** on 2026-12-07 (commit `416c5e03fc`). The fix and a rename of the check ship after 2.16.0, and the patch steps aside on its own once they land.
+- 🟢 **The latest releases hold**: google-genai 3.8.0, FastAPI 0.166.0 and Uvicorn 0.56.0 scored 10/10 locally and 10/10 on Cloud Run.
+- ⚠️ **The browser read 22 of 24** across six rounds on Cloud Run; both misses were a first scan reporting the pose held before it.
+- 🟢 **ADK fixed the name check upstream** on 2026-12-07 (commit `416c5e03fc`). ADK main with the patch off scored 19 of 20, and the patch steps aside on its own once the fix ships.
 
-Scope: one backend on one Linux machine and one Cloud Run service in us-central1, against the Gemini API with an API key, scoring five hand images through `scripts/scan_accuracy.py`, plus one browser session on the deployed service whose counts were judged by the person holding up the fingers. Each condition is one session of ten scans (five for `HIGH` thinking), run once on 2026-12-06. Ten scans bound accuracy loosely: 10/10 has a 95% Wilson interval of 72.2% to 100%, and 1/10 one of 1.8% to 40.4%, so the patch result is clear (exact McNemar p = 0.0039) while 10/10 against 9/10 would be indistinguishable. Medians in the text are true medians; the scoring script's summary line prints the upper of the two middle values, so its pasted output can read a hundredth of a second higher. The scoring images are static, so the runs measure counting a held pose. The 2026-12-09 re-run on google-genai 3.8.0 was local only. The upstream ADK fix was read from its commits on 2026-12-09 and has not been run.
+Scope: one backend on one Linux machine and one Cloud Run service in us-central1, against the Gemini API with an API key, scoring five hand images through `scripts/scan_accuracy.py`, plus one browser session on the deployed service whose counts were judged by the person holding up the fingers. Each condition is one session of ten scans (five for `HIGH` thinking), run once on 2026-12-06. Step 9 and the ADK main runs are from 2026-12-09; there the browser's camera and speech recognizer were stand-ins feeding the five hand images and the word "scan", and ADK main is an unreleased commit. Ten scans bound accuracy loosely: 10/10 has a 95% Wilson interval of 72.2% to 100%, and 1/10 one of 1.8% to 40.4%, so the patch result is clear (exact McNemar p = 0.0039) while 10/10 against 9/10 would be indistinguishable. Medians in the text are true medians; the scoring script's summary line prints the upper of the two middle values, so its pasted output can read a hundredth of a second higher. The scoring images are static, so the runs measure counting a held pose.
 
 The strategy for moving a Gemini Live agent to a new model and ADK release was validated with an incremental step by step approach.
 

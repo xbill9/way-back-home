@@ -1,0 +1,13 @@
+# 2026-12-09, google/adk-python main @ f1017e14dd installed with
+#   pip install --no-deps --target <scratch>/adk-main git+https://github.com/google/adk-python@f1017e14dd
+# then run with PYTHONPATH=<scratch>/adk-main from backend/app
+$ python3 -c "... m._is_gemini_3_x_live ..."
+no _is_gemini_3_x_live
+['_is_gemini_3_or_newer_live', '_is_gemini_4_or_newer_live', '_is_gemini_live_translate', 'is_gemini_3_5_live_translate']
+$ python3 -c "... m._is_gemini_3_or_newer_live(n) ...; import biometric_agent.adk_patches"
+adk from <scratch>/adk-main/google/adk/__init__.py
+gemini-4-live True
+models/gemini-4-live True
+gemini-3.1-flash-live-preview True
+gemini-4-live-translate False
+# (import of biometric_agent.adk_patches raised nothing)

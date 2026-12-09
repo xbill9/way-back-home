@@ -25,6 +25,9 @@ runs = {
         "gemini-4-live-blocking",
         "gemini-4-live-thinking-high",
         "latest-deps-local",
+        "latest-deps-cloud-run",
+        "adk-main-no-patch",
+        "adk-main-no-patch-2",
     ]
 }
 
@@ -83,6 +86,13 @@ for key, label, pv in [
         "Gemini 4 Live patched, google-genai 3.8.0 (2026-12-09)",
         "10/10",
     ),
+    (
+        "latest-deps-cloud-run",
+        "Gemini 4 Live patched on Cloud Run, google-genai 3.8.0",
+        "10/10",
+    ),
+    ("adk-main-no-patch", "ADK main f1017e14dd, patch off, session 1", "9/10"),
+    ("adk-main-no-patch-2", "ADK main f1017e14dd, patch off, session 2", "10/10"),
 ]:
     r = runs[key]
     k, n = r["hits"], r["trials"]
@@ -266,6 +276,76 @@ rec(
     {"unspoken": 10 - blk_spoken},
     "VERIFIED" if 10 - blk_spoken == 1 else "MISMATCH",
     "a single event; McNemar vs SILENT (10/10 spoken) cannot separate 9/10 from 10/10 (p=1.0)",
+    "HOLDS",
+)
+# 6. 2026-12-09 runs: ADK main without the patch, Cloud Run on latest deps, browser
+main_k = runs["adk-main-no-patch"]["hits"] + runs["adk-main-no-patch-2"]["hits"]
+main_n = runs["adk-main-no-patch"]["trials"] + runs["adk-main-no-patch-2"]["trials"]
+stock_k = runs["gemini-4-live-no-patch"]["hits"]
+stock_n = runs["gemini-4-live-no-patch"]["trials"]
+p_main = fisher_exact([[main_k, main_n - main_k], [stock_k, stock_n - stock_k]]).pvalue
+rec(
+    "adk-main-no-patch-combined",
+    "ADK main with the patch off: 19 of 20 over two sessions, against 1/10 for stock 2.16.0",
+    {"k": 19, "n": 20},
+    src,
+    {
+        "k": main_k,
+        "n": main_n,
+        "wilson95_pct": wilson(main_k, main_n),
+        "fisher_two_sided_p_vs_stock_2_16": round(p_main, 6),
+    },
+    "VERIFIED" if (main_k, main_n) == (19, 20) else "MISMATCH",
+    "independent sessions on different ADK builds, so Fisher's exact rather than McNemar",
+    "HOLDS" if p_main < 0.05 else "WITHIN NOISE",
+)
+cr = lat(runs["latest-deps-cloud-run"])
+rec(
+    "max-latest-deps-cloud-run",
+    "Cloud Run on latest releases: slowest scan 0.72 s (script's p90 column)",
+    {"max_s": 0.72},
+    src,
+    {"max_s": max(cr), "median_s": statistics.median(cr)},
+    "VERIFIED" if round(max(cr), 2) == 0.72 else "MISMATCH",
+    "the article quotes the printed row only",
+    "HOLDS",
+)
+browser = [
+    (2, 1),
+    (5, 5),
+    (4, 4),
+    (3, 3),
+    (5, 5),
+    (1, 1),
+    (3, 3),
+    (2, 2),
+    (5, 1),
+    (3, 3),
+    (4, 4),
+    (1, 1),
+    (3, 3),
+    (2, 2),
+    (1, 1),
+    (5, 5),
+    (3, 3),
+    (4, 4),
+    (2, 2),
+    (1, 1),
+    (4, 4),
+    (1, 1),
+    (3, 3),
+    (5, 5),
+]
+bk = sum(a == b for a, b in browser)
+rec(
+    "browser-latest-deps",
+    "browser on Cloud Run: 22 of 24 across six rounds",
+    {"k": 22, "n": 24},
+    src
+    + "; evidence cloud-run-browser-latest-deps.txt (pairs transcribed from the trace)",
+    {"k": bk, "n": len(browser), "wilson95_pct": wilson(bk, len(browser))},
+    "VERIFIED" if (bk, len(browser)) == (22, 24) else "MISMATCH",
+    "shown -> reported pairs from the Trace panel",
     "HOLDS",
 )
 OUT.write_text(json.dumps({"article": src, "claims": claims}, indent=1))

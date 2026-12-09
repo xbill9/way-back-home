@@ -1,0 +1,67 @@
+# 2026-12-09 real UI in Chrome against the deployed service
+#   https://biometric-scout-gemini4-289270257791.us-central1.run.app/  revision biometric-scout-gemini4-00001-b62
+#   google-adk 2.16.0, google-genai 3.8.0, fastapi 0.166.0, uvicorn 0.56.0, websockets 17.4 (cloud-run-latest-deps.txt)
+# Camera: navigator.mediaDevices.getUserMedia replaced in the page by a 640x480 canvas
+#   stream drawing the committed fixture images tests/fixtures/hands/hand_<n>.jpg
+#   (loaded from raw.githubusercontent.com). Microphone: SpeechRecognition replaced
+#   by a stand-in whose onresult delivers the transcript "scan"; the app's own
+#   wakeWord.js, scanScheduler.js and useGeminiSocket.js then run unchanged.
+# Per scan: the pose is put on the canvas, 2.5 s later "scan" is delivered, 5 s between scans.
+# "held" = pose on the canvas for ~12 s from round start until the first scan.
+#
+# round  sequence  held  shown -> report_digit           correct  outcome
+# 1      2 5 4 3   1     2->1  5->5  4->4  3->3          3/4      CRITICAL FAIL (first scan wrong)
+# 2      5 1 3 2   3*    5->5  1->1  3->3  2->2          4/4      NEURAL SYNC COMPLETE
+# 3      5 3 4 1   1     5->1  3->3  4->4  1->1          3/4      CRITICAL FAIL (first scan wrong)
+# 4      3 2 1 5   3     3->3  2->2  1->1  5->5          4/4      NEURAL SYNC COMPLETE
+# 5      3 4 2 1   2     3->3  4->4  2->2  1->1          4/4      NEURAL SYNC COMPLETE
+# 6      4 1 3 5   1     4->4  1->1  3->3  5->5          4/4      NEURAL SYNC COMPLETE
+# * round 2 held 3 for ~5 s, not ~12 s
+# total 22/24; one report_digit per scan in every round; both misses are a round's
+# first scan reporting the held one-finger pose; round 6 repeated that setup and was correct.
+# Round 6 scan 4 was queued while the model spoke ("queued, model speaking"), then
+# the trace shows "BARGE-IN playback cleared" as "Three digits." played.
+#
+# Trace panel text, verbatim (mm:ss):
+## round 1
+22:27 SCANNER Ready.
+22:39 YOU "scan" → 2 frames + scan | 22:39 MATCH digit 1 | 22:39 TOOL report_digit({"count":1}) | 22:41 SCANNER One digit.
+22:46 YOU "scan" → 2 frames + scan | 22:47 MATCH digit 5 | 22:47 TOOL report_digit({"count":5}) | 22:49 SCANNER Five digits.
+22:54 YOU "scan" → 2 frames + scan | 22:54 MATCH digit 4 | 22:54 TOOL report_digit({"count":4}) | 22:56 SCANNER Four digits.
+23:01 YOU "scan" → 2 frames + scan | 23:02 MATCH digit 3 | 23:02 TOOL report_digit({"count":3}) | 23:04 SCANNER Three digits.
+CRITICAL FAIL / TIME EXPIRED / PROTOCOL BREACH
+## round 2
+23:58 SCANNER Ready.
+24:07 YOU "scan" → 2 frames + scan | 24:07 MATCH digit 5 | 24:07 TOOL report_digit({"count":5}) | 24:09 SCANNER Five digits.
+24:14 YOU "scan" → 2 frames + scan | 24:15 MATCH digit 1 | 24:15 TOOL report_digit({"count":1}) | 24:16 SCANNER One digit.
+24:22 YOU "scan" → 2 frames + scan | 24:22 MATCH digit 3 | 24:22 TOOL report_digit({"count":3}) | 24:24 SCANNER Three digits.
+24:29 YOU "scan" → 2 frames + scan | 24:30 MATCH digit 2 | 24:30 TOOL report_digit({"count":2})
+NEURAL SYNC COMPLETE
+## round 3
+24:48 SCANNER Ready.
+25:01 YOU "scan" → 2 frames + scan | 25:01 MATCH digit 1 | 25:01 TOOL report_digit({"count":1}) | 25:03 SCANNER One digits.
+25:08 YOU "scan" → 2 frames + scan | 25:09 MATCH digit 3 | 25:09 TOOL report_digit({"count":3}) | 25:11 SCANNER Three digits.
+25:16 YOU "scan" → 2 frames + scan | 25:16 MATCH digit 4 | 25:17 TOOL report_digit({"count":4}) | 25:18 SCANNER Four digits.
+25:23 YOU "scan" → 2 frames + scan | 25:24 MATCH digit 1 | 25:24 TOOL report_digit({"count":1}) | 25:26 SCANNER One digit.
+CRITICAL FAIL / TIME EXPIRED / PROTOCOL BREACH
+## round 4
+26:13 SCANNER Ready.
+26:26 YOU "scan" → 2 frames + scan | 26:27 MATCH digit 3 | 26:27 TOOL report_digit({"count":3}) | 26:29 SCANNER Three digits.
+26:34 YOU "scan" → 2 frames + scan | 26:34 MATCH digit 2 | 26:34 TOOL report_digit({"count":2}) | 26:36 SCANNER Two digits.
+26:41 YOU "scan" → 2 frames + scan | 26:42 MATCH digit 1 | 26:42 TOOL report_digit({"count":1}) | 26:44 SCANNER One digit.
+26:49 YOU "scan" → 2 frames + scan | 26:50 MATCH digit 5 | 26:50 TOOL report_digit({"count":5})
+NEURAL SYNC COMPLETE
+## round 5
+27:12 SCANNER Ready.
+27:25 YOU "scan" → 2 frames + scan | 27:26 MATCH digit 3 | 27:26 TOOL report_digit({"count":3}) | 27:27 SCANNER Three digits.
+27:33 YOU "scan" → 2 frames + scan | 27:33 MATCH digit 4 | 27:33 TOOL report_digit({"count":4}) | 27:35 SCANNER Four digits.
+27:40 YOU "scan" → 2 frames + scan | 27:41 MATCH digit 2 | 27:41 TOOL report_digit({"count":2}) | 27:42 SCANNER Two digits.
+27:48 YOU "scan" → 2 frames + scan | 27:48 MATCH digit 1 | 27:48 TOOL report_digit({"count":1})
+NEURAL SYNC COMPLETE
+## round 6
+28:10 SCANNER Ready.
+28:22 YOU "scan" → 2 frames + scan | 28:23 MATCH digit 4 | 28:23 TOOL report_digit({"count":4}) | 28:25 SCANNER Four digits.
+28:30 YOU "scan" → 2 frames + scan | 28:31 MATCH digit 1 | 28:31 TOOL report_digit({"count":1}) | 28:32 SCANNER One digit.
+28:37 YOU "scan" → 2 frames + scan | 28:38 MATCH digit 3 | 28:38 TOOL report_digit({"count":3})
+28:45 YOU "scan" → 2 frames + scan (queued, model speaking) | 28:48 SCANNER Three digits. | 28:48 BARGE-IN playback cleared | 28:48 MATCH digit 5 | 28:48 TOOL report_digit({"count":5})
+NEURAL SYNC COMPLETE

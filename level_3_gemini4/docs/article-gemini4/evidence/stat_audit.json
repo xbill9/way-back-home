@@ -128,6 +128,69 @@
    "conclusion": "HOLDS"
   },
   {
+   "id": "acc-latest-deps-cloud-run",
+   "statement": "Gemini 4 Live patched on Cloud Run, google-genai 3.8.0 correct counts 10/10",
+   "paper_value": {
+    "k": 10,
+    "n": 10
+   },
+   "paper_source": "devto-gemini4-live-adk216.md Compare and Contrast / Summary; evidence scan-latest-deps-cloud-run.json",
+   "computed": {
+    "k": 10,
+    "n": 10,
+    "rate_pct": 100.0,
+    "wilson95_pct": [
+     72.2,
+     100.0
+    ]
+   },
+   "verdict": "VERIFIED",
+   "reason": "k/n recomputed from per-trial outcomes",
+   "conclusion": "HOLDS"
+  },
+  {
+   "id": "acc-adk-main-no-patch",
+   "statement": "ADK main f1017e14dd, patch off, session 1 correct counts 9/10",
+   "paper_value": {
+    "k": 9,
+    "n": 10
+   },
+   "paper_source": "devto-gemini4-live-adk216.md Compare and Contrast / Summary; evidence scan-adk-main-no-patch.json",
+   "computed": {
+    "k": 9,
+    "n": 10,
+    "rate_pct": 90.0,
+    "wilson95_pct": [
+     59.6,
+     98.2
+    ]
+   },
+   "verdict": "VERIFIED",
+   "reason": "k/n recomputed from per-trial outcomes",
+   "conclusion": "HOLDS"
+  },
+  {
+   "id": "acc-adk-main-no-patch-2",
+   "statement": "ADK main f1017e14dd, patch off, session 2 correct counts 10/10",
+   "paper_value": {
+    "k": 10,
+    "n": 10
+   },
+   "paper_source": "devto-gemini4-live-adk216.md Compare and Contrast / Summary; evidence scan-adk-main-no-patch-2.json",
+   "computed": {
+    "k": 10,
+    "n": 10,
+    "rate_pct": 100.0,
+    "wilson95_pct": [
+     72.2,
+     100.0
+    ]
+   },
+   "verdict": "VERIFIED",
+   "reason": "k/n recomputed from per-trial outcomes",
+   "conclusion": "HOLDS"
+  },
+  {
    "id": "mcnemar-gemini-4-live-default-vs-gemini-4-live-no-patch",
    "statement": "patch on (10/10) vs stock ADK (1/10)",
    "paper_value": null,
@@ -479,6 +542,62 @@
    },
    "verdict": "VERIFIED",
    "reason": "a single event; McNemar vs SILENT (10/10 spoken) cannot separate 9/10 from 10/10 (p=1.0)",
+   "conclusion": "HOLDS"
+  },
+  {
+   "id": "adk-main-no-patch-combined",
+   "statement": "ADK main with the patch off: 19 of 20 over two sessions, against 1/10 for stock 2.16.0",
+   "paper_value": {
+    "k": 19,
+    "n": 20
+   },
+   "paper_source": "devto-gemini4-live-adk216.md",
+   "computed": {
+    "k": 19,
+    "n": 20,
+    "wilson95_pct": [
+     76.4,
+     99.1
+    ],
+    "fisher_two_sided_p_vs_stock_2_16": 7e-06
+   },
+   "verdict": "VERIFIED",
+   "reason": "independent sessions on different ADK builds, so Fisher's exact rather than McNemar",
+   "conclusion": "HOLDS"
+  },
+  {
+   "id": "max-latest-deps-cloud-run",
+   "statement": "Cloud Run on latest releases: slowest scan 0.72 s (script's p90 column)",
+   "paper_value": {
+    "max_s": 0.72
+   },
+   "paper_source": "devto-gemini4-live-adk216.md",
+   "computed": {
+    "max_s": 0.72,
+    "median_s": 0.635
+   },
+   "verdict": "VERIFIED",
+   "reason": "the article quotes the printed row only",
+   "conclusion": "HOLDS"
+  },
+  {
+   "id": "browser-latest-deps",
+   "statement": "browser on Cloud Run: 22 of 24 across six rounds",
+   "paper_value": {
+    "k": 22,
+    "n": 24
+   },
+   "paper_source": "devto-gemini4-live-adk216.md; evidence cloud-run-browser-latest-deps.txt (pairs transcribed from the trace)",
+   "computed": {
+    "k": 22,
+    "n": 24,
+    "wilson95_pct": [
+     74.2,
+     97.7
+    ]
+   },
+   "verdict": "VERIFIED",
+   "reason": "shown -> reported pairs from the Trace panel",
    "conclusion": "HOLDS"
   }
  ]

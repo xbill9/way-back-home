@@ -1,0 +1,28 @@
+# Cloud Run log summary, revision biometric-scout-gemini4-00001-b62, 2026-12-09 (gcloud logging read, 30m freshness)
+log lines: 146; ERROR/CRITICAL lines: 0; lines matching 1007|traceback|exception: 0; report_digit lines: 10
+WARNING lines:
+2026-12-09 19:13:59,004 - WARNING - Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+2026-12-09 19:13:58,711 - WARNING - Both GOOGLE_API_KEY and GEMINI_API_KEY are set. Using GOOGLE_API_KEY.
+2026-12-09 19:13:38,329 - WARNING - ALLOWED_ORIGINS is unset: the WebSocket accepts any origin. Fine for local work; set it before exposing this on a public URL.
+# build (Cloud Build 5f39e1fc-891a-476b-bfad-2f39f2c6b659):
+ + fastapi==0.166.0
+ + google-adk==2.16.0
+ + google-genai==3.8.0
+ + uvicorn==0.56.0
+ + websockets==17.4
+5f39e1fc-891a-476b-bfad-2f39f2c6b659  2026-12-09T19:12:16+00:00  52S       gs://
+# deploy:
+Service [biometric-scout-gemini4] revision [biometric-scout-gemini4-00001-b62] has been deployed and is serving 100 percent of traffic.
+Service URL: https://biometric-scout-gemini4-289270257791.us-central1.run.app
+# teardown 2026-12-09
+$ gcloud run services delete biometric-scout-gemini4 --project aisprint-491218 --region us-central1 --quiet
+Deleting [biometric-scout-gemini4]...
+..................done.
+Deleted service [biometric-scout-gemini4].
+$ curl -s -o /dev/null -w '%{http_code}' <service URL>
+404
+$ gcloud container images delete gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:07643... --force-delete-tags --quiet
+Deleted [gcr.io/aisprint-491218/biometric-scout-gemini4:latest].
+Deleted [gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:07643c6217b4613f5a52c320700cdf8f38dc23dddb5bb24c81cbc5b1ab0d6aa1].
+$ gcloud container images list-tags gcr.io/aisprint-491218/biometric-scout-gemini4
+Listed 0 items.
