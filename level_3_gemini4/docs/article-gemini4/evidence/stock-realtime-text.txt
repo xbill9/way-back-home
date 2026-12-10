@@ -1,23 +1,23 @@
-# 2026-12-09T14:57:00-05:00 label=stock-realtime-text rounds=2 env: ADK_PATCHES=0 WIRE_FORCE_TEXT=realtime
+# 2026-12-10T12:22:18-05:00 label=stock-realtime-text rounds=2 scan: defaults env: SCAN_STIMULUS= ADK_PATCHES=0 WIRE_FORCE_TEXT=realtime
+# google-adk==2.16.0 imported from /home/xbill/.pyenv/versions/3.14.7/lib/python3.14/site-packages/google/adk
+# google-genai==3.9.0
 # fastapi==0.166.0
-# google-adk==2.16.0
-# google-genai==3.8.0
 # uvicorn==0.56.0
 # websockets==17.4
-  custom              digit 1: REFUSED  reported=None latency=--     speech="stabilize hand."
-  custom              digit 2: REFUSED  reported=None latency=--     speech="inadequate lighting."
-  custom              digit 3: OK       reported=3 latency=0.3s   speech="three digits."
-  custom              digit 4: REFUSED  reported=None latency=--     speech="stabilize hand."
-  custom              digit 5: REFUSED  reported=None latency=--     speech="inadequate lighting."
-  custom              digit 1: REFUSED  reported=None latency=--     speech="stabilize hand."
-  custom              digit 2: REFUSED  reported=None latency=--     speech="stabilize hand."
-  custom              digit 3: REFUSED  reported=None latency=--     speech="inadequate lighting."
-  custom              digit 4: REFUSED  reported=None latency=--     speech="inadequate lighting."
-  custom              digit 5: REFUSED  reported=None latency=--     speech="stabilize hand."
+  custom              digit 1: WRONG    reported=0 latency=0.35s  speech=""
+  custom              digit 2: WRONG    reported=5 latency=0.49s  speech="five digits."
+  custom              digit 3: WRONG    reported=0 latency=0.46s  speech=""
+  custom              digit 4: WRONG    reported=0 latency=0.35s  speech=""
+  custom              digit 5: WRONG    reported=0 latency=0.35s  speech=""
+  custom              digit 1: WRONG    reported=0 latency=0.34s  speech=""
+  custom              digit 2: WRONG    reported=0 latency=0.34s  speech=""
+  custom              digit 3: WRONG    reported=0 latency=0.47s  speech=""
+  custom              digit 4: WRONG    reported=0 latency=0.34s  speech=""
+  custom              digit 5: WRONG    reported=0 latency=0.38s  speech=""
 
 condition               hits     p50    p90         up      down  outcome
 --------------------------------------------------------------------------------------
-custom               1/10 #.........   0.30s  0.30s   129.1kb   36.5kb  9 refused
+custom               0/10 ..........   0.35s  0.49s   129.4kb    6.2kb  10 wrong
 
-mean uplink 129.1 kbit/s, downlink 36.5 kbit/s; video frame 16183 bytes at 1.0 FPS
-wrote docs/article-gemini4/evidence/rerun/stock-realtime-text.json
+mean uplink 129.4 kbit/s, downlink 6.2 kbit/s; video frame 16183 bytes at 1.0 FPS
+wrote docs/article-gemini4/evidence/stock-realtime-text.json

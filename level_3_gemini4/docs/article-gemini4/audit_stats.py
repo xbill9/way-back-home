@@ -2,7 +2,7 @@
 
     python3 audit_stats.py evidence evidence/stat_audit.json
 
-Reads the scan records in evidence/ (all google-adk 2.16.0 / google-genai 3.8.0
+Reads the scan records in evidence/ (all google-adk 2.16.0 / google-genai 3.9.0
 unless the run's header says otherwise) and writes one audit record per claim.
 """
 
@@ -67,7 +67,7 @@ def rec(id, statement, paper_value, computed, reason, conclusion="HOLDS"):
 # 1. Accuracy with Wilson intervals
 for name, label, k_paper in [
     ("patched", "Gemini 4 Live patched", 10),
-    ("stock", "Gemini 4 Live on stock ADK 2.16.0", 2),
+    ("stock", "Gemini 4 Live on stock ADK 2.16.0", 0),
     ("gemini-3.1-flash-live", "Gemini 3.1 Flash Live", 10),
 ]:
     h = hits(results(name))
@@ -86,9 +86,9 @@ rec(
     "Wilson score interval on patched.json",
 )
 rec(
-    "wilson_2_of_10",
-    "2/10 has a 95% Wilson interval of 5.7% to 51.0%",
-    [5.7, 51.0],
+    "wilson_0_of_10",
+    "0/10 has a 95% Wilson interval of 0% to 27.8%",
+    [0.0, 27.8],
     wilson(sum(hits(results("stock"))), 10),
     "Wilson score interval on stock.json",
 )
@@ -99,17 +99,17 @@ only_a = sum(x and not y for x, y in zip(a, b, strict=True))
 only_b = sum(y and not x for x, y in zip(a, b, strict=True))
 rec(
     "mcnemar_patch",
-    "the patch result is clear (exact McNemar p = 0.0078)",
-    0.0078,
+    "the patch result is clear (exact McNemar p = 0.002)",
+    0.002,
     round(binomtest(only_a, only_a + only_b, 0.5).pvalue, 4),
     f"paired by scan: {only_a} right only patched, {only_b} right only stock",
 )
 
 # 3. True medians and slowest scans
 for name, med, mx in [
-    ("patched", 0.60, 0.70),
-    ("stock", 0.34, 0.39),
-    ("gemini-3.1-flash-live", 0.65, 0.70),
+    ("patched", 0.67, 0.92),
+    ("stock", 0.38, 0.51),
+    ("gemini-3.1-flash-live", 0.59, 0.72),
 ]:
     lat = latencies(results(name))
     rec(
@@ -122,14 +122,14 @@ for name, med, mx in [
 lat = latencies(results("thinking-high"))
 rec(
     "latency_thinking_high",
-    "HIGH thinking: median 2.10 s",
-    2.10,
+    "HIGH thinking: median 2.40 s",
+    2.40,
     round(statistics.median(lat), 2),
     f"true median of {len(lat)} latencies in thinking-high.json",
 )
 
 # 4. One call per scan, and BLOCKING repeats
-for name, total in [("patched", 10), ("blocking", 20), ("gemini-3.1-flash-live", 10)]:
+for name, total in [("patched", 10), ("blocking", 22), ("gemini-3.1-flash-live", 10)]:
     rec(
         f"calls_{name}",
         f"{name}: {total} tool calls for 10 scans",
@@ -149,7 +149,7 @@ rec(
 )
 
 # 6. Frame-to-scan gap
-for gap, k in [("0.05", 1), ("0.2", 10), ("0.4", 10), ("0.7", 10), ("1.0", 10)]:
+for gap, k in [("0.05", 0), ("0.2", 10), ("0.4", 10), ("0.7", 10), ("1.0", 10)]:
     h = hits(results(f"gap-{gap}"))
     rec(f"gap_{gap}", f"gap {gap} s: {k}/10", k, sum(h), f"gap-{gap}.json")
 prev = [
@@ -182,15 +182,15 @@ plain_miss = sum(r["outcome"] != "hit" for r in plain_first)
 new_miss = sum(r["outcome"] != "hit" for r in new_first)
 rec(
     "first_scan_plain",
-    "bare 'scan' after a held hand: 20/24 first scans",
-    {"k": 20, "n": 24},
+    "bare 'scan' after a held hand: 17/24 first scans",
+    {"k": 17, "n": 24},
     {"k": len(plain_first) - plain_miss, "n": len(plain_first)},
     "first-scan-gap-0.5.json + first-scan-gap-2.0.json",
 )
 rec(
     "first_scan_plain_primed",
-    "every first-scan miss named the held hand (4 of 4)",
-    4,
+    "every first-scan miss named the held hand (7 of 7)",
+    7,
     sum(r["outcome"] == "wrong" and r["reported"] == 1 for r in plain_first),
     "primed digit is 1",
 )
@@ -210,8 +210,8 @@ rec(
 )
 rec(
     "fisher_first_scan",
-    "36/36 against 20/24, two-sided Fisher p = 0.022",
-    0.022,
+    "36/36 against 17/24, two-sided Fisher p = 0.0009",
+    0.0009,
     round(
         fisher_exact(
             [
@@ -219,12 +219,12 @@ rec(
                 [new_miss, len(new_first) - new_miss],
             ]
         )[1],
-        3,
+        4,
     ),
     "independent sessions, misses vs hits",
 )
 
-# 8. Cloud Run, revision 00002 (client SCAN_SETTLE_MS=500)
+# 8. Cloud Run, revision 00001-5p2 on google-genai 3.9.0 (client SCAN_SETTLE_MS=500)
 h = hits(results("cloud-run-3-scan"))
 rec(
     "cloud_run_scan",
@@ -236,8 +236,8 @@ rec(
 cf, cl = first_and_later(["cloud-run-3-es-primed"])
 rec(
     "cloud_run_es_primed",
-    "Cloud Run, Spanish, primed: 6/6 first, 18/18 later (24/24)",
-    [6, 18],
+    "Cloud Run, Spanish, primed: 5/6 first, 18/18 later",
+    [5, 18],
     [sum(hits(cf)), sum(hits(cl))],
     "cloud-run-3-es-primed.json",
 )
@@ -270,10 +270,22 @@ rec(
 )
 rec(
     "cloud_run_gap_previous",
-    "all three misses at 0.2 s named the hand before",
-    3,
+    "two misses at 0.2 s reported the hand before; the third made no call",
+    2,
     gaps["0.2_prev"],
     "previous hand = primed 1, then the session's prior expected digit",
+)
+
+cr_first = sum(
+    sum(hits(first_and_later([n])[0]))
+    for n in ("cloud-run-3-es-primed", "cloud-run-2-gap-0.2", "cloud-run-2-gap-0.5")
+)
+rec(
+    "cloud_run_first_scans",
+    "on Cloud Run 29 of 30 scripted first scans after a held hand were right",
+    [29, 30],
+    [cr_first, 30],
+    "cloud-run-3-es-primed + cloud-run-2-gap-{0.2,0.5}: 6 + 12 + 12 sessions",
 )
 
 # 10. Other languages
@@ -289,7 +301,11 @@ rec(
 )
 ja = [sum(hits(results(n))) for n in ("lang-ja-JP", "lang-ja-JP-2", "lang-ja-JP-3")]
 rec(
-    "lang_ja", "Japanese 9/10, 10/10, 10/10", [9, 10, 10], ja, "lang-ja-JP{,-2,-3}.json"
+    "lang_ja",
+    "Japanese 10/10, 10/10, 10/10",
+    [10, 10, 10],
+    ja,
+    "lang-ja-JP{,-2,-3}.json",
 )
 
 out = {"env": ENV, "claims": claims}

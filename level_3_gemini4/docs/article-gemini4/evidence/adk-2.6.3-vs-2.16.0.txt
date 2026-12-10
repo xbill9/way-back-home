@@ -1,4 +1,4 @@
-# 2026-12-09 google-adk 2.6.3 (wheel from PyPI, unpacked) vs google-adk 2.16.0 (installed); google-genai 3.8.0
+# 2026-12-10 google-adk 2.6.3 (wheel from PyPI, unpacked) vs google-adk 2.16.0 (installed); google-genai 3.9.0
 ## _is_gemini_3_x_live() in 2.6.3
 def _is_gemini_3_x_live(model_string: Optional[str]) -> bool:
   """Check if the model is a Gemini 3.x Live model.

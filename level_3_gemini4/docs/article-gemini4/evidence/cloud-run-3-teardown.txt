@@ -1,16 +1,8 @@
-# 2026-12-09T17:30:10-05:00 teardown after the third deploy
-Deleting [biometric-scout-gemini4]...
-................done.
+# 2026-12-10T14:08:26-05:00 teardown after the google-genai 3.9.0 Cloud Run runs
+$ gcloud run services delete biometric-scout-gemini4 --project aisprint-491218 --region us-central1 --quiet
 Deleted service [biometric-scout-gemini4].
-services named *gemini4* remaining: 0
-# images
-Digests:
-- gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:13a9a622054c67e40cffa03f633c11211586a9ba7b50fe80ffe118979919bf53
-  Associated tags:
- - latest
+$ gcloud container images delete gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:4024311976bc6595e63bd9006bdc36a7c1446363cf3475905c0765dbd63143cf --force-delete-tags --quiet
 Deleted [gcr.io/aisprint-491218/biometric-scout-gemini4:latest].
-Deleted [gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:13a9a622054c67e40cffa03f633c11211586a9ba7b50fe80ffe118979919bf53].
-Digests:
-- gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:030cde304fc8f69aa7b35f645bd6a433f5e1b1f335a3b3d26823f687d788b049
-Deleted [gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:030cde304fc8f69aa7b35f645bd6a433f5e1b1f335a3b3d26823f687d788b049].
+Deleted [gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:4024311976bc6595e63bd9006bdc36a7c1446363cf3475905c0765dbd63143cf].
+services remaining: 0
 images remaining: 0

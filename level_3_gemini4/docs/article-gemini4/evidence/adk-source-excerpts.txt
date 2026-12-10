@@ -1,4 +1,4 @@
-# 2026-12-09 source excerpts, google-adk 2.16.0 installed, google-genai 3.8.0
+# 2026-12-10 source excerpts, google-adk 2.16.0 installed, google-genai 3.9.0
 ## flows/llm_flows/tools/_agent_tools.py lines 143-148
       if _is_streaming_tool(tool):
         declaration.behavior = types.Behavior.NON_BLOCKING

@@ -1,23 +1,23 @@
-# 2026-12-09T14:52:12-05:00 label=patched rounds=2 env: 
+# 2026-12-10T12:17:30-05:00 label=patched rounds=2 scan: defaults env: SCAN_STIMULUS=
+# google-adk==2.16.0 imported from /home/xbill/.pyenv/versions/3.14.7/lib/python3.14/site-packages/google/adk
+# google-genai==3.9.0
 # fastapi==0.166.0
-# google-adk==2.16.0
-# google-genai==3.8.0
 # uvicorn==0.56.0
 # websockets==17.4
-  custom              digit 1: OK       reported=1 latency=0.42s  speech="one digit."
-  custom              digit 2: OK       reported=2 latency=0.4s   speech="two digits."
-  custom              digit 3: OK       reported=3 latency=0.57s  speech="three digits."
+  custom              digit 1: OK       reported=1 latency=0.56s  speech="one digit."
+  custom              digit 2: OK       reported=2 latency=0.42s  speech="two digits."
+  custom              digit 3: OK       reported=3 latency=0.59s  speech="three digits."
+  custom              digit 4: OK       reported=4 latency=0.66s  speech="four digits."
+  custom              digit 5: OK       reported=5 latency=0.92s  speech="five digits."
+  custom              digit 1: OK       reported=1 latency=0.73s  speech="one digit."
+  custom              digit 2: OK       reported=2 latency=0.65s  speech="two digits."
+  custom              digit 3: OK       reported=3 latency=0.72s  speech="three digits."
   custom              digit 4: OK       reported=4 latency=0.67s  speech="four digits."
-  custom              digit 5: OK       reported=5 latency=0.56s  speech="five digits."
-  custom              digit 1: OK       reported=1 latency=0.7s   speech="one digit."
-  custom              digit 2: OK       reported=2 latency=0.41s  speech="two digits."
-  custom              digit 3: OK       reported=3 latency=0.65s  speech="three digits."
-  custom              digit 4: OK       reported=4 latency=0.63s  speech="four digits."
-  custom              digit 5: OK       reported=5 latency=0.65s  speech="five digits."
+  custom              digit 5: OK       reported=5 latency=0.7s   speech="five digits."
 
 condition               hits     p50    p90         up      down  outcome
 --------------------------------------------------------------------------------------
-custom               10/10 ##########   0.63s  0.70s   129.1kb   29.5kb  clean
+custom               10/10 ##########   0.67s  0.92s   129.4kb   30.6kb  clean
 
-mean uplink 129.1 kbit/s, downlink 29.5 kbit/s; video frame 16183 bytes at 1.0 FPS
-wrote docs/article-gemini4/evidence/rerun/patched.json
+mean uplink 129.4 kbit/s, downlink 30.6 kbit/s; video frame 16183 bytes at 1.0 FPS
+wrote docs/article-gemini4/evidence/patched.json

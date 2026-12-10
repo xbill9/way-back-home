@@ -2,14 +2,14 @@
 title: "Do I Need a Monkey Patch for Gemini 4 Live?"
 published: false
 series: ADK
-description: "On ADK 2.16.0, yes: Gemini 4 Live drops every camera frame stock ADK sends it, and the scanner scores 2 of 10 with no error anywhere. ADK 2.16.1 carries the fix, and the first scan needed one more."
+description: "On ADK 2.16.0, yes: Gemini 4 Live drops every camera frame stock ADK sends it, and the scanner scores 0 of 10 with no error anywhere. ADK 2.16.1 carries the fix, and the first scan needed one more."
 tags: python, googleadk, gemini, geminilive
 cover_image: https://raw.githubusercontent.com/xbill9/way-back-home/main/level_3_gemini4/docs/article-gemini4/devto-cover.d81e006d.jpg
 ---
 
-On ADK 2.16.0, yes. Stock ADK 2.16.0 sends Gemini 4 Live its camera frames in a field the model drops without an error, so the scanner connects, greets the user, answers every scan out loud and gets 2 of 10 right. A short monkey patch brings it to 10/10. ADK 2.16.1, tagged on GitHub on 2026-12-09, carries the same fix, and the patch steps aside on it.
+On ADK 2.16.0, yes. Stock ADK 2.16.0 sends Gemini 4 Live its camera frames in a field the model drops without an error, so the scanner connects, greets the user, calls the tool once per scan and gets 0 of 10 right. A short monkey patch brings it to 10/10. ADK 2.16.1, tagged on GitHub on 2026-12-09, carries the same fix, and the patch steps aside on it.
 
-This article covers what changed in the ADK biometric scanner demo between Gemini 3.1 Flash Live on ADK 2.6.3 and Gemini 4 Live on ADK 2.16.0: the gotchas, the features, the patch, and a fix for the first scan of a session, which a real browser misread. Every measurement here was taken on 2026-12-09 on google-genai 3.8.0, against the real Live API, with the same backend, the same five hand images and the same scoring script.
+This article covers what changed in the ADK biometric scanner demo between Gemini 3.1 Flash Live on ADK 2.6.3 and Gemini 4 Live on ADK 2.16.0: the gotchas, the features, the patch, and a fix for the first scan of a session, which a real browser misread. Every measurement here was taken on 2026-12-10 on google-genai 3.9.0, against the real Live API, with the same backend, the same five hand images and the same scoring script.
 
 ```console
 git clone https://github.com/xbill9/way-back-home
@@ -42,7 +42,7 @@ Dependencies install through one script, which takes the latest release of every
 
 #### Which Live Models Are There Now?
 
-The Live API model list has eleven entries on this key:
+The Live API model list has twelve entries on this key:
 
 ```plaintext
 models/gemini-2.5-flash-native-audio-latest          Gemini 2.5 Flash Native Audio Latest  in=131072 out=8192
@@ -56,6 +56,7 @@ models/gemini-3.8-live-extended-thinking             Gemini 3.8 Live Extended Th
 models/gemini-4-live                                 Gemini 4 Live  in=131072 out=65536
 models/gemini-4-live-translate                       Gemini 4 Live Translate  in=16384 out=32768
 models/gemini-robotics-er-2-streaming-preview        Gemini Robotics-ER 2 Streaming Preview  in=131072 out=65536
+models/gemini-transcribe-live-1                      Gemini Transcribe Live 1  in=32768 out=8192
 ```
 
 The AI Studio model page describes the newest one this way: "Gemini 4 Live replaces both Gemini 3.8 Live and Gemini 3.8 Live Extended Thinking with a single gemini-4-live endpoint." Gemini 4 Live and Gemini 3.1 Flash Live list the same token limits, 131072 in and 65536 out.
@@ -64,13 +65,13 @@ The AI Studio model page describes the newest one this way: "Gemini 4 Live repla
 
 #### 🔎 Tip: google-genai 3.x Lists No Live Models by Default
 
-ADK 2.16.0 requires `google-genai>=2.34,<4`, so the upgrade pulls in google-genai 3.8.0. Its `Client` defaults to API version `v1`, and the `v1` model list has no Live models in it:
+ADK 2.16.0 requires `google-genai>=2.34,<4`, so the upgrade pulls in google-genai 3.9.0. Its `Client` defaults to API version `v1`, and the `v1` model list has no Live models in it:
 
 ```plaintext
 default client api_version: v1
 default client models.list(): 29 models, 0 with 'live' in the name
 
-v1beta client, supported_actions containing bidiGenerateContent: 11
+v1beta client, supported_actions containing bidiGenerateContent: 12
 ```
 
 Ask for `v1beta` when listing models:
@@ -85,25 +86,25 @@ ADK's own Live connection picks its API version itself, so sessions keep working
 
 #### Step 1 — Swap the Model and Upgrade ADK
 
-`requirements.txt` lists package names with no versions, and `install_deps.sh` installs them with `--upgrade`, so every install takes the latest release and none can move a package backwards. On 2026-12-09 that was:
+`requirements.txt` lists package names with no versions, and `install_deps.sh` installs them with `--upgrade`, so every install takes the latest release and none can move a package backwards. On 2026-12-10 that was:
 
 ```plaintext
 google-adk==2.16.0
-google-genai==3.8.0
+google-genai==3.9.0
 fastapi==0.166.0
 uvicorn==0.56.0
 websockets==17.4
 ```
 
-ADK 2.16.0 still declares `websockets>=15.0.1,<16`, so `overrides.txt` keeps lifting that cap. google-genai 3.8.0 allows websockets below 18, so ADK is the only package with a cap below the installed version. google-genai 3.8.0 also depends on `httpx2`.
+ADK 2.16.0 still declares `websockets>=15.0.1,<16`, so `overrides.txt` keeps lifting that cap. google-genai 3.9.0 allows websockets below 18, so ADK is the only package with a cap below the installed version. google-genai 3.9.0 also depends on `httpx2`.
 
 The offline suite and the deprecation check both pass:
 
 ```console
 $ python3 -m pytest -q
-77 passed, 13 warnings, 15 subtests passed in 0.64s
+77 passed, 13 warnings, 15 subtests passed in 0.69s
 $ python3 -W error::DeprecationWarning -m pytest -q -p no:langsmith_plugin -p no:asyncio
-77 passed, 15 subtests passed in 0.83s
+77 passed, 15 subtests passed in 0.77s
 ```
 
 The two `-p no:` flags switch off globally installed pytest plugins this project does not use, which raise deprecation warnings of their own. The suites stub `run_live()`, so they say nothing about what the model receives. The next step is where that shows.
@@ -117,14 +118,14 @@ The scoring script drives the real endpoint with five hand images and a text "sc
 ```console
 $ ADK_PATCHES=0 make run   # in one terminal
 $ python3 scripts/scan_accuracy.py --rounds 2
-  custom              digit 1: WRONG    reported=3 latency=0.32s  speech="three digits."
-  custom              digit 2: WRONG    reported=1 latency=0.32s  speech="one digit."
-  custom              digit 3: WRONG    reported=4 latency=0.32s  speech="four digits."
+  custom              digit 1: WRONG    reported=0 latency=0.35s  speech=""
+  custom              digit 2: WRONG    reported=5 latency=0.33s  speech="five digits."
+  custom              digit 3: WRONG    reported=0 latency=0.4s   speech=""
   ...
-custom               2/10 ##........   0.34s  0.39s   129.1kb   42.2kb  8 wrong
+custom               0/10 ..........   0.40s  0.51s   129.4kb    6.4kb  10 wrong
 ```
 
-Two correct answers in ten. The session connects, the model greets the user, calls the tool once per scan and speaks nine of the ten answers, and every answer is a guess. Nothing in the server log is an error.
+No correct answers in ten. The session connects, the model greets the user and calls the tool once per scan. Nine of the ten calls report zero fingers and come with no spoken reply; the tenth says "Five digits." to a two-finger hand. Nothing in the server log is an error.
 
 ---
 
@@ -133,12 +134,12 @@ Two correct answers in ten. The session connects, the model greets the user, cal
 `biometric_agent/wire_trace.py` records every message google-genai sends to and receives from the Live socket when `WIRE_TRACE=<file>` is set, including which field each frame travels in, a hash of each JPEG, and the per-modality token counts the model reports. `scripts/wire_timeline.py` turns that file into a timeline, naming the hand in each frame. The stock run:
 
 ```plaintext
-    8.92  out  SCAN #1 via client_content turn_complete=True; frames since last scan: 1 1 1 1 1
-    9.23  in   TOOL report_digit({"count": 3})  (IMAGE tokens in the last usage report: 0)
-   17.94  out  SCAN #2 via client_content turn_complete=True; frames since last scan: 1 1 1 1 2 2 2 2 2
-   18.25  in   TOOL report_digit({"count": 1})  (IMAGE tokens in the last usage report: 0)
-   26.96  out  SCAN #3 via client_content turn_complete=True; frames since last scan: 2 2 2 2 3 3 3 3 3
-   27.26  in   TOOL report_digit({"count": 4})  (IMAGE tokens in the last usage report: 0)
+    9.04  out  SCAN #1 via client_content turn_complete=True; frames since last scan: 1 1 1 1 1
+    9.38  in   TOOL report_digit({"count": 0})  (IMAGE tokens in the last usage report: 0)
+   18.05  out  SCAN #2 via client_content turn_complete=True; frames since last scan: 1 1 1 1 2 2 2 2 2
+   18.37  in   TOOL report_digit({"count": 5})  (IMAGE tokens in the last usage report: 0)
+   27.05  out  SCAN #3 via client_content turn_complete=True; frames since last scan: 2 2 2 2 3 3 3 3 3
+   27.44  in   TOOL report_digit({"count": 0})  (IMAGE tokens in the last usage report: 0)
 ```
 
 Both runs send the same 90 frames. What differs is the field they travel in and what the model counts at the end of the session:
@@ -147,20 +148,20 @@ Both runs send the same 90 frames. What differs is the field they travel in and 
 |---|---|---|
 | Field carrying the frames | `realtime_input.mediaChunks` | `realtime_input.video` |
 | Field carrying "scan" | `client_content`, `turn_complete=True` | `realtime_input.text` |
-| Prompt tokens at the end | 1,949 (text 1,109, audio 330) | 3,769 (text 1,133, audio 270, image 1,645) |
-| Correct counts | 2/10 | 10/10 |
+| Prompt tokens at the end | 1,350 (text 934, audio 58) | 3,764 (text 1,127, audio 284, image 1,645) |
+| Correct counts | 0/10 | 10/10 |
 
 The stock session reports zero image tokens. Gemini 4 Live accepts frames in `mediaChunks` and never puts them in front of the model. To separate the two differences, `wire_trace.py` can rewrite one field in flight (`WIRE_FORCE_VIDEO`, `WIRE_FORCE_TEXT`), with everything else left as it was:
 
 | Frames sent as | "scan" sent as | ADK | Correct |
 |---|---|---|---|
-| `mediaChunks` | `client_content` | stock | 2/10, 8 wrong |
+| `mediaChunks` | `client_content` | stock | 0/10, 10 wrong |
 | **`video`** | `client_content` | stock | **10/10** |
-| `mediaChunks` | `realtime_input.text` | stock | 1/10, 9 refused |
+| `mediaChunks` | `realtime_input.text` | stock | 0/10, 10 wrong |
 | `video` | `realtime_input.text` | stock | 10/10 |
-| `mediaChunks` | `realtime_input.text` | patched | 3/10, 7 wrong |
+| `mediaChunks` | `realtime_input.text` | patched | 2/10, 8 wrong |
 
-The frame field decides it in both directions: moving the frames to `video` fixes stock ADK, and moving them back to the old field breaks the patched one. With no image in context the model either guesses a count or declines; asked as realtime text it mostly said "Stabilize hand." or "Inadequate lighting."
+The frame field decides it in both directions: moving the frames to `video` fixes stock ADK, and moving them back to the old field breaks the patched one. With no image in context, both stock sessions reported zero fingers on nine scans of ten and said nothing on those nine. The patched session with its frames forced back guessed instead, and said its guess out loud on nine scans.
 
 ---
 
@@ -243,10 +244,10 @@ apply()
 The same ten scans with the patch on:
 
 ```plaintext
-custom               10/10 ##########   0.63s  0.70s   129.1kb   29.5kb  clean
+custom               10/10 ##########   0.67s  0.92s   129.4kb   30.6kb  clean
 ```
 
-Ten out of ten, one tool call per scan, every confirmation spoken, and a median of 0.60 s from "scan" to `report_digit`.
+Ten out of ten, one tool call per scan, every confirmation spoken, and a median of 0.67 s from "scan" to `report_digit`.
 
 ---
 
@@ -271,8 +272,8 @@ The patch sees that ADK's own check already accepts `gemini-4-live` and leaves i
 The same backend on 2.16.1 with `ADK_PATCHES=0`, over two ten-scan sessions:
 
 ```plaintext
-custom               10/10 ##########   0.65s  0.70s   129.4kb   29.5kb  clean
-custom               10/10 ##########   0.63s  0.74s   129.4kb   31.8kb  clean
+custom               10/10 ##########   0.66s  0.85s   129.4kb   31.2kb  clean
+custom               10/10 ##########   0.66s  0.86s   129.4kb   48.6kb  clean
 ```
 
 Twenty of twenty, frames in `video`, and 1,645 image tokens in context in each session. Once 2.16.1 is on PyPI, the patch module can be deleted.
@@ -284,11 +285,11 @@ Twenty of twenty, frames in `video`, and 1,645 image tokens in context in each s
 Gemini 4 Live calls the tool again on its own result when the result is allowed to start a new turn. Ten scans with tools declared `BLOCKING`:
 
 ```plaintext
-calls per scan: [1, 1, 2, 1, 3, 2, 3, 2, 2, 3]
-custom               10/10 ##########   0.62s  0.66s   129.1kb   40.2kb  clean
+calls per scan: [1, 1, 1, 2, 3, 2, 3, 3, 3, 3]
+custom               10/10 ##########   0.65s  0.71s   129.4kb   49.8kb  clean
 ```
 
-Every count is right, but 20 calls for 10 scans means the spoken confirmation waits behind the repeats, and one scan got no spoken confirmation at all. The fix has two halves that only work together:
+Every count is right, but 22 calls for 10 scans means the spoken confirmation waits behind the repeats, and one scan got no spoken confirmation at all. The fix has two halves that only work together:
 
 - **The tool result is `SILENT`.** It goes into context without starting a new turn, so the model has nothing to re-call from.
 - **The backend asks for the spoken confirmation on the first call.** A `SILENT` result on its own produces a scanner that detects digits and says nothing.
@@ -309,7 +310,7 @@ So the default here is `NON_BLOCKING` plus `SILENT`, with ten calls for ten scan
 
 #### What Gemini 4 Live Accepts and Refuses
 
-Each setting below opens one session directly through google-genai 3.8.0 on `v1beta`, sends one short text turn and records the first reply or the close code. Both models run the same list:
+Each setting below opens one session directly through google-genai 3.9.0 on `v1beta`, sends one short text turn and records the first reply or the close code. Both models run the same list:
 
 | Setting | Gemini 3.1 Flash Live | Gemini 4 Live |
 |---|---|---|
@@ -355,12 +356,13 @@ if thinks_deeply(model_id):
 With that, `HIGH` works and costs time:
 
 ```plaintext
-  custom              digit 1: OK       reported=1 latency=3.73s  speech="processing the hand scan."
-  custom              digit 2: OK       reported=2 latency=2.02s  speech="analyzing current gesture. two digits."
-custom               5/5 ##########   2.10s  3.73s   129.1kb   72.9kb  clean
+  custom              digit 1: OK       reported=1 latency=3.17s  speech=""
+  custom              digit 2: OK       reported=2 latency=2.4s   speech=""
+  custom              digit 3: OK       reported=3 latency=1.57s  speech="three digits."
+custom               5/5 ##########   2.40s  3.17s   129.4kb   34.9kb  clean
 ```
 
-Every count is right, the median detection time rises from 0.60 s to 2.10 s, and each spoken reply opens with a filler line. The guide also says to check `server_content.interaction_status` at these levels, and ADK drops that field when it rebuilds server messages. This demo stays on `MINIMAL`.
+Every count is right, and the median detection time rises from 0.67 s to 2.40 s. The scoring script heard no count for the first two scans; over those two the transcript has "One digit." and a filler line, "Scanning the gesture.", and no "Two digits." The guide also says to check `server_content.interaction_status` at these levels, and ADK drops that field when it rebuilds server messages. This demo stays on `MINIMAL`.
 
 ---
 
@@ -372,13 +374,13 @@ The scoring script holds each hand for four seconds before it says "scan". A per
 
 | Frame to "scan" | Correct | Misses |
 |---|---|---|
-| 0.05 s | 1/10 | 7 reported the previous hand |
+| 0.05 s | 0/10 | 7 reported the previous hand, 3 gave no count |
 | 0.2 s | 10/10 | — |
 | 0.4 s | 10/10 | — |
 | 0.7 s | 10/10 | — |
 | 1.0 s | 10/10 | — |
 
-The browser sent its scan before its own frames. On the wake word, `useGeminiSocket.js` grabbed two fresh frames and sent the text in the same tick, but `canvas.toBlob()` is asynchronous, so the trace shows "scan" arriving 10 to 140 ms ahead of both frames. On three of four scans in that session, the model's first report named the hand shown before. The client now waits until both frames are on the socket, then `SCAN_SETTLE_MS` (500 ms) more:
+The browser sent its scan before its own frames. On the wake word, `useGeminiSocket.js` grabbed two fresh frames and sent the text in the same tick, but `canvas.toBlob()` is asynchronous, so the trace shows "scan" arriving 12 to 146 ms ahead of both frames. On three of the six scans after a pose change in that session, the model's report named the hand shown before. The client now waits until both frames are on the socket, then `SCAN_SETTLE_MS` (500 ms) more:
 
 ```javascript
 await captureBurstRef.current?.();
@@ -394,15 +396,15 @@ $ python3 scripts/scan_accuracy.py --url wss://... --prime 1:12 --digits 4,2,5,3
 first scan of a session: 12/12 correct (0 reported the primed pose); later scans: 36/36
 ```
 
-All three misses at 0.2 s named the hand before. At 0.5 s every scan was correct, so the wait stays at 500 ms.
+Two of the three misses at 0.2 s reported the hand before, and the third made no tool call and said "two digits.", the hand before, out loud. At 0.5 s every scan was correct, so the wait stays at 500 ms.
 
 **The first scan leans towards a hand held for a long time.** The scoring script's `--prime 1:12` shows one finger for 12 s with no scan, then a new hand and the session's first scan. With the plain word "scan", twelve sessions per gap:
 
 ```console
 $ python3 scripts/scan_accuracy.py --prime 1:12 --digits 4,2 --hold 7 --stimulus-delay 0.5 --sessions 12
-first scan of a session: 11/12 correct (1 reported the primed pose); later scans: 12/12
-$ python3 scripts/scan_accuracy.py --prime 1:12 --digits 4,2 --hold 7 --stimulus-delay 2.0 --sessions 12
 first scan of a session: 9/12 correct (3 reported the primed pose); later scans: 12/12
+$ python3 scripts/scan_accuracy.py --prime 1:12 --digits 4,2 --hold 7 --stimulus-delay 2.0 --sessions 12
+first scan of a session: 8/12 correct (4 reported the primed pose); later scans: 12/12
 ```
 
 Two full seconds of the new hand did not remove it, so this one is separate from timing. Every miss named the held hand, and no later scan missed. The backend now replaces the bare word with an instruction that names the frame to count:
@@ -419,19 +421,19 @@ Thirty-six sessions with that wording, set up the same way:
 first scan of a session: 36/36 correct (0 reported the primed pose); later scans: 36/36
 ```
 
-Thirty-six of thirty-six first scans against twenty of twenty-four, a two-sided Fisher p of 0.022. `SCAN_STIMULUS=` with an empty value restores the bare word.
+Thirty-six of thirty-six first scans against seventeen of twenty-four, a two-sided Fisher p of 0.0009. `SCAN_STIMULUS=` with an empty value restores the bare word.
 
 The wording is English whatever language the session speaks, and the model still answers in the session's language. Picked with `--lang`, the same value the UI's language menu sends:
 
 ```console
 $ python3 scripts/scan_accuracy.py --lang es-ES --rounds 2
-  custom              digit 3: OK       reported=3 latency=0.43s  speech="tres dígitos."
-custom               10/10 ##########   0.56s  0.75s   129.4kb   38.5kb  clean
+  custom              digit 3: OK       reported=3 latency=0.69s  speech="tres dígitos."
+custom               10/10 ##########   0.63s  0.70s   129.4kb   33.9kb  clean
 $ python3 scripts/scan_accuracy.py --lang es-ES --prime 1:12 --digits 4,2 --hold 7 --stimulus-delay 0.5 --sessions 12
 first scan of a session: 12/12 correct (0 reported the primed pose); later scans: 12/12
 ```
 
-Japanese scored 9/10, 10/10 and 10/10 over three sessions. Its one miss was the first scan of the first session, which reported five fingers for one.
+Japanese scored 10/10 in each of three sessions.
 
 ---
 
@@ -442,10 +444,10 @@ The final commit, at default settings, against the real endpoint:
 ```console
 $ make run   # in one terminal
 $ python3 scripts/scan_accuracy.py --rounds 2
-custom               10/10 ##########   0.67s  0.73s   129.4kb   50.1kb  clean
+custom               10/10 ##########   0.64s  0.78s   129.4kb   33.7kb  clean
 ```
 
-Ten correct counts, one tool call per scan, and one of the ten confirmations came back empty. The count still reached the UI for that scan; only the spoken line was missing.
+Ten correct counts, one tool call per scan, and every confirmation spoken.
 
 ---
 
@@ -455,20 +457,20 @@ Ten correct counts, one tool call per scan, and one of the ten confirmations cam
 
 ```console
 $ PROJECT_ID=aisprint-491218 make build
- + fastapi==0.166.0
+ + fastapi==0.167.0
  + google-adk==2.16.0
- + google-genai==3.8.0
+ + google-genai==3.9.0
  + uvicorn==0.56.0
  + websockets==17.4
 ID                                    CREATE_TIME                DURATION  SOURCE ...
-f19c5d24-b6cf-4876-bec5-8712093752a0  2026-12-09T22:20:41+00:00  1M        gs://aisprint-491218_cloudbuild/source/...
+f59613e4-f984-49fa-8fc8-84dba73f15e2  2026-12-10T18:33:12+00:00  50S       gs://aisprint-491218_cloudbuild/source/...
 ```
 
 The deploy stores the API key in Secret Manager and passes it to the service with `--set-secrets`:
 
 ```console
 $ PROJECT_ID=aisprint-491218 make deploy
-Service [biometric-scout-gemini4] revision [biometric-scout-gemini4-00002-knc] has been deployed and is serving 100 percent of traffic.
+Service [biometric-scout-gemini4] revision [biometric-scout-gemini4-00001-5p2] has been deployed and is serving 100 percent of traffic.
 Service URL: https://biometric-scout-gemini4-289270257791.us-central1.run.app
 WARNING: deployed with an open WebSocket origin policy.
 ```
@@ -483,20 +485,24 @@ The ten scans, pointed at the deployed service, then six primed sessions in Span
 
 ```console
 $ python3 scripts/scan_accuracy.py --url wss://biometric-scout-gemini4-289270257791.us-central1.run.app --rounds 2
-custom               10/10 ##########   0.68s  0.95s   129.4kb   37.4kb  clean
+custom               10/10 ##########   0.72s  1.46s   129.4kb   31.3kb  clean
 $ python3 scripts/scan_accuracy.py --url wss://... --lang es-ES --prime 1:12 --digits 4,2,5,3 --hold 7 --stimulus-delay 0.5 --sessions 6
-first scan of a session: 6/6 correct (0 reported the primed pose); later scans: 18/18
+first scan of a session: 5/6 correct (1 reported the primed pose); later scans: 18/18
 ```
 
 Then the real UI in Chrome, six rounds of four scans. The page's camera was a canvas drawing the same five hand images, and its speech recognizer was a stand-in that hears "scan", so the app's own wake-word, scan-queue and socket code ran unchanged (`scripts/browser_standin.js`). Each round held one finger for 12 s before its first scan, and each target went up 0.7 s before its "scan":
 
 ```plaintext
 round:shown->reported
-1:3->3 1:1->1 1:5->5 1:2->2 2:3->3 2:2->2 2:1->1 2:5->5 3:4->4 3:5->5 3:1->1 3:2->2
-4:4->4 4:2->2 4:3->3 4:5->5 5:3->3 5:1->1 5:4->4 5:5->5 6:5->5 6:3->3 6:1->1 6:4->4
+1:3->3 1:1->1 1:2->2 1:4->4 2:2->2 2:5->5 2:1->1 2:4->4 3:4->4 3:5->5 3:1->1 3:3->3
+4:3->3 4:1->1 4:4->4 4:2->2 5:2->2 5:5->5 5:3->3 5:1->1 6:5->5 6:2->2 6:3->3 6:4->4
 ```
 
-Twenty-four of twenty-four, one detection per scan, and every first scan correct after the held finger. Three more rounds with Spanish picked in the language menu scored 12 of 12, with the transcript reading "Cinco dígitos." The service log has 1,054 entries and no errors over all of it. Its nine warnings are 404s for `/config.json`, which the UI's optional progress hook requests once per completed round and this deploy does not ship.
+Twenty-four of twenty-four, one detection per scan, and every first scan correct after the held finger. Three more rounds with Spanish picked in the language menu scored 12 of 12, with the transcript reading "Cinco dígitos." and "Un dígito."
+
+The one miss on Cloud Run was a first scan: in the second Spanish session the model answered "un dígito." for four fingers, the one finger held for 12 s before it. Counting the 0.2 s and 0.5 s sessions above, the newest-frame wording got 29 of 30 scripted first scans right on Cloud Run, so the held-hand miss is now rare: one first scan in thirty.
+
+The service log has 2,513 entries and no errors over all of it. Its nine warnings are 404s for `/config.json`, which the UI's optional progress hook requests once per completed round and this deploy does not ship.
 
 ---
 
@@ -507,8 +513,8 @@ The service runs with `--min-instances=1`, so it bills while idle. Delete it and
 ```console
 $ gcloud run services delete biometric-scout-gemini4 --project aisprint-491218 --region us-central1 --quiet
 Deleted service [biometric-scout-gemini4].
-$ gcloud container images delete gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:030cde30... --force-delete-tags --quiet
-Deleted [gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:030cde304fc8f69aa7b35f645bd6a433f5e1b1f335a3b3d26823f687d788b049].
+$ gcloud container images delete gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:40243119... --force-delete-tags --quiet
+Deleted [gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:4024311976bc6595e63bd9006bdc36a7c1446363cf3475905c0765dbd63143cf].
 ```
 
 The Secret Manager secret stays, since other services in the project share it.
@@ -521,10 +527,10 @@ Same backend, same ADK 2.16.0, same ten scans with the plain word "scan" per col
 
 | | Gemini 3.1 Flash Live | Gemini 4 Live, patched | Gemini 4 Live, stock ADK |
 |---|---|---|---|
-| Correct counts | 🥇 10/10 | 🥇 10/10 | 2/10 |
+| Correct counts | 🥇 10/10 | 🥇 10/10 | 0/10 |
 | Tool calls for 10 scans | 🥇 10 | 🥇 10 | 10 |
-| Median scan to `report_digit` | 0.65 s | 0.60 s | 0.34 s |
-| Slowest scan | 0.70 s | 0.70 s | 0.39 s |
+| Median scan to `report_digit` | 0.59 s | 0.67 s | 0.38 s |
+| Slowest scan | 0.72 s | 0.92 s | 0.51 s |
 | Image tokens at the end | 10,710 | 1,645 | 0 |
 | Needs `SILENT` + confirmation prompt | no | yes | yes |
 | Needs the ADK patch on 2.16.0 | no | yes | — |
@@ -535,7 +541,7 @@ The stock-ADK column answers fastest because it has no image to look at. Gemini 
 
 #### So, Which One?
 
-For this demo, Gemini 4 Live with the patch, or on ADK 2.16.1 without it. It matches Gemini 3.1 Flash Live on accuracy, calls and speed, it is the model the documentation now points to, and the pieces it needs (one module, one scheduling rule and one scan wording) are small and isolated.
+For this demo, Gemini 4 Live with the patch, or on ADK 2.16.1 without it. It matches Gemini 3.1 Flash Live on accuracy and calls, with a median of 0.67 s against 0.59 s, it is the model the documentation now points to, and the pieces it needs (one module, one scheduling rule and one scan wording) are small and isolated.
 
 Gemini 3.1 Flash Live is the choice for a project that cannot carry a patch and cannot wait for 2.16.1 on PyPI: stock ADK 2.16.0 drives it correctly, and it needs no scheduling help to stay at one call per scan.
 
@@ -554,7 +560,7 @@ The three server-side tools, context window compression, Secret Manager for the 
 - **Tool results are `SILENT`**, paired with a first-call confirmation prompt, to hold one call per scan.
 - **Deeper thinking switches the tools to `NON_BLOCKING`** with no scheduling, since the model refuses scheduling above `MINIMAL`.
 - **`proactive_audio=False` must never be sent.** Gemini 4 Live refuses it at setup.
-- **The scan waits for its frames**, and **asks for the newest frame by name**, which fixed the first scan of a session.
+- **The scan waits for its frames**, and **asks for the newest frame by name**, which made a wrong first scan rare.
 - **Model listing asks for `v1beta`**, because google-genai 3.x defaults to `v1`.
 - **Every dependency installs unpinned at its latest release**, with no deprecation warnings from ADK, google-genai, FastAPI, Uvicorn or websockets.
 
@@ -564,18 +570,17 @@ The three server-side tools, context window compression, Secret Manager for the 
 
 The goal of this article was to move a working Gemini Live agent from Gemini 3.1 Flash Live on ADK 2.6.3 to Gemini 4 Live on ADK 2.16.0. The key to the solution was tracing what the model receives, since every offline test passes while stock ADK sends Gemini 4 Live frames it never sees. The results were:
 
-- 🟢 **Gemini 4 Live with the patch scores 10/10** with one tool call per scan, a 0.60 s median and every confirmation spoken.
-- ❌ **Stock ADK 2.16.0 scores 2/10 on Gemini 4 Live.** It sends frames in `mediaChunks`, and the model reports zero image tokens for the whole session.
+- 🟢 **Gemini 4 Live with the patch scores 10/10** with one tool call per scan, a 0.67 s median and every confirmation spoken.
+- ❌ **Stock ADK 2.16.0 scores 0/10 on Gemini 4 Live.** It sends frames in `mediaChunks`, and the model reports zero image tokens for the whole session.
 - 🟢 **ADK 2.16.1 carries the fix**: 20/20 with the patch off, and the patch steps aside on its own.
 - ❌ **`HIGH` thinking with `SILENT` scheduling is refused at setup** with a 1007, until the tools switch to `NON_BLOCKING` with no scheduling.
-- ⚠️ **`HIGH` thinking works but costs 2.10 s median per detection** and opens every reply with filler.
-- ❌ **A frame sent 50 ms before "scan" is missed** (1/10); locally 200 ms and more scored 10/10, but on Cloud Run 0.2 s missed 3 of 36 later scans and 0.5 s none.
-- 🟢 **Asking for the newest frame fixed the first scan**: 36/36 against 20/24 for the bare word after a held hand.
-- 🟢 **It holds on Cloud Run**: 10/10, 24/24 primed scans in Spanish, and 36/36 in the real UI in English and Spanish.
+- ⚠️ **`HIGH` thinking works but costs 2.40 s median per detection**, and one spoken count became a filler line.
+- ❌ **A frame sent 50 ms before "scan" is missed** (0/10); locally 200 ms and more scored 10/10, but on Cloud Run 0.2 s missed 3 of 36 later scans and 0.5 s none.
+- 🟢 **Asking for the newest frame fixed most first scans**: 36/36 locally against 17/24 for the bare word after a held hand, and 29/30 on Cloud Run.
+- 🟢 **It holds on Cloud Run**: 10/10, 23/24 primed scans in Spanish, 0.5 s clean over 48 scans, and 36/36 in the real UI in English and Spanish.
 - ⚠️ **google-genai 3.x lists no Live models** unless the client asks for `v1beta`.
-- ⚠️ **One local confirmation in ten came back empty** while its count still reached the UI.
 
-Scope: one backend on one Linux machine and one Cloud Run service in us-central1, against the Gemini API with an API key, on google-genai 3.8.0 and ADK 2.16.0 (2.16.1 from its GitHub tag where named), all on 2026-12-09. The scoring script uses five static hand images; the browser runs replaced the camera and speech recognizer with stand-ins feeding the same images and the word "scan". Most conditions are one session of ten scans (five for `HIGH` thinking). Ten scans bound accuracy loosely: 10/10 has a 95% Wilson interval of 72.2% to 100%, and 2/10 one of 5.7% to 51.0%, so the patch result is clear (exact McNemar p = 0.0078) while 10/10 against 9/10 would be indistinguishable. Medians in the text are true medians; the scoring script's summary line prints the upper of the two middle values.
+Scope: one backend on one Linux machine and one Cloud Run service in us-central1, against the Gemini API with an API key, on google-genai 3.9.0 and ADK 2.16.0 (2.16.1 from its GitHub tag where named), all on 2026-12-10. The scoring script uses five static hand images; the browser runs replaced the camera and speech recognizer with stand-ins feeding the same images and the word "scan". Most conditions are one session of ten scans (five for `HIGH` thinking). Ten scans bound accuracy loosely: 10/10 has a 95% Wilson interval of 72.2% to 100%, and 0/10 one of 0% to 27.8%, so the patch result is clear (exact McNemar p = 0.002) while 10/10 against 9/10 would be indistinguishable. Medians in the text are true medians; the scoring script's summary line prints the upper of the two middle values.
 
 The strategy for moving a Gemini Live agent to a new model and ADK release was validated with an incremental step by step approach.
 

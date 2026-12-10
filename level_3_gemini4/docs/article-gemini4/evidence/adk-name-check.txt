@@ -1,4 +1,4 @@
-# 2026-12-09 google-adk 2.16.0, google-genai 3.8.0, websockets 17.4; adk_patches NOT imported
+# 2026-12-10 google-adk 2.16.0, google-genai 3.9.0, websockets 17.4; adk_patches NOT imported
 model                                  _is_gemini_3_x_live  LLMRegistry.resolve
 gemini-2.5-flash-native-audio-latest   False                ok
 gemini-3.1-flash-live-preview          True                 ok

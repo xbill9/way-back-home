@@ -1,70 +1,68 @@
-# 2026-12-09T17:11:30-05:00 revision biometric-scout-gemini4-00001-9tv (google-adk 2.16.0, google-genai 3.8.0): --prime 1:12 --digits 4,2,5,3 --hold 7 --stimulus-delay 0.2 --sessions 12
-  custom#1            digit 4: OK       reported=4 latency=0.91s  speech="four digits."
-  custom#1            digit 2: OK       reported=2 latency=0.46s  speech="two digits."
-  custom#1            digit 5: OK       reported=5 latency=0.45s  speech="five digits."
-  custom#1            digit 3: OK       reported=3 latency=0.67s  speech="three digits."
-  custom#2            digit 4: OK       reported=4 latency=0.58s  speech="four digits."
-  custom#2            digit 2: OK       reported=2 latency=0.62s  speech="two digits."
-  custom#2            digit 5: OK       reported=5 latency=0.68s  speech="five digits."
-  custom#2            digit 3: OK       reported=3 latency=0.59s  speech="three digits."
-  custom#3            digit 4: OK       reported=4 latency=0.4s   speech="four digits."
-  custom#3            digit 2: OK       reported=2 latency=0.59s  speech="two digits."
-  custom#3            digit 5: WRONG    reported=2 latency=0.56s  speech="two digits."
-  custom#3            digit 3: OK       reported=3 latency=0.6s   speech="three digits."
-  custom#4            digit 4: OK       reported=4 latency=0.86s  speech="four digits."
-  custom#4            digit 2: OK       reported=2 latency=0.64s  speech="two digits."
-  custom#4            digit 5: OK       reported=5 latency=0.65s  speech="five digits."
-  custom#4            digit 3: OK       reported=3 latency=0.69s  speech="three digits."
-  custom#5            digit 4: OK       reported=4 latency=0.58s  speech="four digits."
-  custom#5            digit 2: OK       reported=2 latency=0.69s  speech="two digits."
-  custom#5            digit 5: OK       reported=5 latency=0.45s  speech="five digits."
-  custom#5            digit 3: OK       reported=3 latency=0.45s  speech="three digits."
-  custom#6            digit 4: OK       reported=4 latency=0.57s  speech="four digits."
-  custom#6            digit 2: OK       reported=2 latency=0.66s  speech="two digits."
-  custom#6            digit 5: OK       reported=5 latency=0.65s  speech="five digits."
+# 2026-12-10T13:40:58-05:00 revision biometric-scout-gemini4-00001-5p2 (google-adk 2.16.0, google-genai 3.9.0; client SCAN_SETTLE_MS=500): --prime 1:12 --digits 4,2,5,3 --hold 7 --stimulus-delay 0.2 --sessions 12
+  custom#1            digit 4: OK       reported=4 latency=0.6s   speech="four digits."
+  custom#1            digit 2: OK       reported=2 latency=0.67s  speech="two digits."
+  custom#1            digit 5: OK       reported=5 latency=0.68s  speech="five digits."
+  custom#1            digit 3: OK       reported=3 latency=0.57s  speech="three digits."
+  custom#2            digit 4: OK       reported=4 latency=0.4s   speech="four digits."
+  custom#2            digit 2: OK       reported=2 latency=0.66s  speech="two digits."
+  custom#2            digit 5: OK       reported=5 latency=0.64s  speech="five digits."
+  custom#2            digit 3: OK       reported=3 latency=0.68s  speech="three digits."
+  custom#3            digit 4: OK       reported=4 latency=0.55s  speech="four digits."
+  custom#3            digit 2: OK       reported=2 latency=0.54s  speech="two digits."
+  custom#3            digit 5: OK       reported=5 latency=0.67s  speech="five digits."
+  custom#3            digit 3: OK       reported=3 latency=0.68s  speech="three digits."
+  custom#4            digit 4: OK       reported=4 latency=0.52s  speech="four digits."
+  custom#4            digit 2: OK       reported=2 latency=0.44s  speech="two digits."
+  custom#4            digit 5: OK       reported=5 latency=0.43s  speech="five digits."
+  custom#4            digit 3: OK       reported=3 latency=0.49s  speech="three digits."
+  custom#5            digit 4: OK       reported=4 latency=0.5s   speech="four digits."
+  custom#5            digit 2: OK       reported=2 latency=0.42s  speech="two digits."
+  custom#5            digit 5: WRONG    reported=2 latency=0.44s  speech=""
+  custom#5            digit 3: OK       reported=3 latency=0.49s  speech="three digits."
+  custom#6            digit 4: OK       reported=4 latency=0.56s  speech="four digits."
+  custom#6            digit 2: OK       reported=2 latency=0.45s  speech="two digits."
+  custom#6            digit 5: WRONG    reported=2 latency=0.42s  speech="five digits."
   custom#6            digit 3: OK       reported=3 latency=0.68s  speech="three digits."
-  custom#7            digit 4: OK       reported=4 latency=0.64s  speech="four digits.  \end{aligned} \end{matrix}$$
-
-"
-  custom#7            digit 2: OK       reported=2 latency=0.43s  speech="two digits."
-  custom#7            digit 5: OK       reported=5 latency=0.5s   speech="five digits."
-  custom#7            digit 3: OK       reported=3 latency=0.59s  speech="three digits."
-  custom#8            digit 4: OK       reported=4 latency=0.53s  speech="four digits."
-  custom#8            digit 2: OK       reported=2 latency=0.58s  speech="two digits."
-  custom#8            digit 5: WRONG    reported=2 latency=0.75s  speech="two digits."
-  custom#8            digit 3: OK       reported=3 latency=0.79s  speech="three digits."
-  custom#9            digit 4: OK       reported=4 latency=0.66s  speech="four digits."
-  custom#9            digit 2: OK       reported=2 latency=0.45s  speech="two digits."
-  custom#9            digit 5: OK       reported=5 latency=0.86s  speech="five digits."
-  custom#9            digit 3: OK       reported=3 latency=0.63s  speech="three digits."
-  custom#10           digit 4: OK       reported=4 latency=0.7s   speech="four digits."
-  custom#10           digit 2: OK       reported=2 latency=0.55s  speech="two digits."
-  custom#10           digit 5: OK       reported=5 latency=0.69s  speech="five digits."
-  custom#10           digit 3: OK       reported=3 latency=0.46s  speech="three digits."
-  custom#11           digit 4: OK       reported=4 latency=0.36s  speech="four digits."
-  custom#11           digit 2: OK       reported=2 latency=0.59s  speech="two digits."
-  custom#11           digit 5: OK       reported=5 latency=0.47s  speech="five digits."
-  custom#11           digit 3: OK       reported=3 latency=0.57s  speech="three digits."
-  custom#12           digit 4: OK       reported=4 latency=0.65s  speech="four digits."
-  custom#12           digit 2: OK       reported=2 latency=0.69s  speech="two digits."
-  custom#12           digit 5: WRONG    reported=2 latency=0.41s  speech="two digits."
-  custom#12           digit 3: OK       reported=3 latency=0.45s  speech="three digits."
+  custom#7            digit 4: OK       reported=4 latency=0.48s  speech="four digits."
+  custom#7            digit 2: OK       reported=2 latency=0.45s  speech="two digits."
+  custom#7            digit 5: OK       reported=5 latency=0.69s  speech="five digits."
+  custom#7            digit 3: OK       reported=3 latency=0.77s  speech="three digits."
+  custom#8            digit 4: OK       reported=4 latency=0.55s  speech="four digits."
+  custom#8            digit 2: OK       reported=2 latency=0.39s  speech="two digits."
+  custom#8            digit 5: OK       reported=5 latency=0.68s  speech="five digits."
+  custom#8            digit 3: OK       reported=3 latency=0.68s  speech="three digits."
+  custom#9            digit 4: OK       reported=4 latency=0.37s  speech="four digits."
+  custom#9            digit 2: OK       reported=2 latency=0.56s  speech="two digits."
+  custom#9            digit 5: SILENT   reported=None latency=--     speech="two digits."
+  custom#9            digit 3: OK       reported=3 latency=0.7s   speech="three digits."
+  custom#10           digit 4: OK       reported=4 latency=0.68s  speech="four digits."
+  custom#10           digit 2: OK       reported=2 latency=0.63s  speech="two digits."
+  custom#10           digit 5: OK       reported=5 latency=0.45s  speech="five digits."
+  custom#10           digit 3: OK       reported=3 latency=0.58s  speech="three digits."
+  custom#11           digit 4: OK       reported=4 latency=0.56s  speech="four digits."
+  custom#11           digit 2: OK       reported=2 latency=0.66s  speech="two digits."
+  custom#11           digit 5: OK       reported=5 latency=0.63s  speech="five digits."
+  custom#11           digit 3: OK       reported=3 latency=0.69s  speech="three digits."
+  custom#12           digit 4: OK       reported=4 latency=0.41s  speech="four digits."
+  custom#12           digit 2: OK       reported=2 latency=1.74s  speech="two digits."
+  custom#12           digit 5: OK       reported=5 latency=0.63s  speech="five digits."
+  custom#12           digit 3: OK       reported=3 latency=0.66s  speech="three digits."
 
 condition               hits     p50    p90         up      down  outcome
 --------------------------------------------------------------------------------------
-custom#1             4/4 ##########   0.67s  0.91s   183.2kb   42.1kb  clean
-custom#2             4/4 ##########   0.62s  0.68s   183.2kb   45.7kb  clean
-custom#3             3/4 ########..   0.59s  0.60s   183.2kb   48.3kb  1 wrong
-custom#4             4/4 ##########   0.69s  0.86s   183.2kb   47.4kb  clean
-custom#5             4/4 ##########   0.58s  0.69s   183.2kb   47.4kb  clean
-custom#6             4/4 ##########   0.66s  0.68s   183.2kb   53.1kb  clean
-custom#7             4/4 ##########   0.59s  0.64s   183.2kb   40.3kb  clean
-custom#8             3/4 ########..   0.75s  0.79s   183.2kb   41.4kb  1 wrong
-custom#9             4/4 ##########   0.66s  0.86s   183.2kb   42.8kb  clean
-custom#10            4/4 ##########   0.69s  0.70s   183.2kb   57.6kb  clean
-custom#11            4/4 ##########   0.57s  0.59s   183.2kb   44.7kb  clean
-custom#12            3/4 ########..   0.65s  0.69s   183.2kb   46.5kb  1 wrong
+custom#1             4/4 ##########   0.67s  0.68s   183.2kb   40.7kb  clean
+custom#2             4/4 ##########   0.66s  0.68s   183.2kb   45.0kb  clean
+custom#3             4/4 ##########   0.67s  0.68s   183.2kb   43.4kb  clean
+custom#4             4/4 ##########   0.49s  0.52s   183.2kb   37.6kb  clean
+custom#5             3/4 ########..   0.49s  0.50s   183.2kb   32.0kb  1 wrong
+custom#6             3/4 ########..   0.56s  0.68s   183.2kb   44.1kb  1 wrong
+custom#7             4/4 ##########   0.69s  0.77s   183.2kb   44.1kb  clean
+custom#8             4/4 ##########   0.68s  0.68s   183.2kb   46.9kb  clean
+custom#9             3/4 ########..   0.56s  0.70s   183.2kb   42.0kb  1 silent
+custom#10            4/4 ##########   0.63s  0.68s   183.2kb   46.1kb  clean
+custom#11            4/4 ##########   0.66s  0.69s   183.2kb   46.6kb  clean
+custom#12            4/4 ##########   0.66s  1.74s   183.2kb   45.7kb  clean
 
-mean uplink 183.2 kbit/s, downlink 46.4 kbit/s; video frame 16034 bytes at 1.0 FPS
+mean uplink 183.2 kbit/s, downlink 42.9 kbit/s; video frame 16034 bytes at 1.0 FPS
 first scan of a session: 12/12 correct (0 reported the primed pose); later scans: 33/36
 wrote docs/article-gemini4/evidence/cloud-run-2-gap-0.2.json

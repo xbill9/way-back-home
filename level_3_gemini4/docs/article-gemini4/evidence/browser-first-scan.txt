@@ -1,74 +1,167 @@
-# 2026-12-09T15:07:57-05:00 browser round, local server, google-adk 2.16.0, google-genai 3.8.0; stand-in camera draws hand images, stand-in wake word says scan 0.7 s after each pose change; frames labelled by pixel diff against the hand images
-63 frames saved, 63 frames on the wire
-  32.30 frame #  0 shows 1 (diff 0.0)
-  33.30 frame #  1 shows 1 (diff 0.0)
-  34.32 frame #  2 shows 1 (diff 0.0)
-  35.32 frame #  3 shows 1 (diff 0.0)
-  36.34 frame #  4 shows 1 (diff 0.0)
-  37.35 frame #  5 shows 1 (diff 0.0)
-  38.37 frame #  6 shows 1 (diff 0.0)
-  39.37 frame #  7 shows 1 (diff 0.0)
-  40.37 frame #  8 shows 1 (diff 0.0)
-  41.37 frame #  9 shows 1 (diff 0.0)
-  42.37 frame # 10 shows 1 (diff 0.0)
-  43.39 frame # 11 shows 1 (diff 0.0)
-  44.39 frame # 12 shows 1 (diff 0.0)
-  45.39 frame # 13 shows 1 (diff 0.0)
-  46.40 frame # 14 shows 1 (diff 0.0)
-  47.40 frame # 15 shows 4 (diff 0.0)
-  47.43 >>> SCAN text sent
-  47.44 frame # 16 shows 4 (diff 0.0)
-  47.57 frame # 17 shows 4 (diff 0.0)
-  47.82 <<< report_digit({'count': 1})
-  48.44 <<< report_digit({'count': 4})
-  54.41 frame # 18 shows 4 (diff 0.0)
-  55.13 >>> SCAN text sent
-  55.15 frame # 19 shows 5 (diff 0.0)
-  55.26 frame # 20 shows 5 (diff 0.0)
-  56.41 frame # 21 shows 5 (diff 0.0)
-  57.43 frame # 22 shows 5 (diff 0.0)
-  58.43 frame # 23 shows 5 (diff 0.0)
-  59.43 frame # 24 shows 5 (diff 0.0)
-  60.43 frame # 25 shows 5 (diff 0.0)
-  61.45 frame # 26 shows 5 (diff 0.0)
-  62.45 frame # 27 shows 1 (diff 0.0)
-  62.83 >>> SCAN text sent
-  62.85 frame # 28 shows 1 (diff 0.0)
-  62.97 frame # 29 shows 1 (diff 0.0)
-  63.46 <<< report_digit({'count': 5})
-  63.46 <<< report_digit({'count': 1})
-  64.45 frame # 30 shows 1 (diff 0.0)
-  65.46 frame # 31 shows 1 (diff 0.0)
-  66.46 frame # 32 shows 1 (diff 0.0)
-  67.48 frame # 33 shows 1 (diff 0.0)
-  68.48 frame # 34 shows 1 (diff 0.0)
-  69.48 frame # 35 shows 1 (diff 0.0)
-  70.48 frame # 36 shows 3 (diff 0.0)
-  70.53 >>> SCAN text sent
-  70.55 frame # 37 shows 3 (diff 0.0)
-  70.67 frame # 38 shows 3 (diff 0.0)
-  71.00 <<< report_digit({'count': 1})
-  72.49 frame # 39 shows 3 (diff 0.0)
-  73.50 frame # 40 shows 3 (diff 0.0)
-  74.50 frame # 41 shows 3 (diff 0.0)
-  75.51 frame # 42 shows 3 (diff 0.0)
-  76.52 frame # 43 shows 3 (diff 0.0)
-  77.52 frame # 44 shows 3 (diff 0.0)
-  78.52 frame # 45 shows 3 (diff 0.0)
-  79.54 frame # 46 shows 3 (diff 0.0)
-  80.54 frame # 47 shows 3 (diff 0.0)
-  81.54 frame # 48 shows 3 (diff 0.0)
-  82.56 frame # 49 shows 3 (diff 0.0)
-  83.55 frame # 50 shows 3 (diff 0.0)
-  84.55 frame # 51 shows 3 (diff 0.0)
-  85.57 frame # 52 shows 3 (diff 0.0)
-  86.57 frame # 53 shows 3 (diff 0.0)
-  87.57 frame # 54 shows 3 (diff 0.0)
-  88.57 frame # 55 shows 3 (diff 0.0)
-  89.59 frame # 56 shows 3 (diff 0.0)
-  90.59 frame # 57 shows 3 (diff 0.0)
-  91.59 frame # 58 shows 3 (diff 0.0)
-  92.61 frame # 59 shows 3 (diff 0.0)
-  93.60 frame # 60 shows 3 (diff 0.0)
-  94.61 frame # 61 shows 3 (diff 0.0)
-  95.61 frame # 62 shows 3 (diff 0.0)
+# 2026-12-10T12:22:28-05:00 browser rounds, local server on 8081, google-adk 2.16.0, google-genai 3.9.0; client built from git c2bdf61^ (the client before the fix: sends 'scan' in the same tick as its burst), SCAN_STIMULUS= (bare word); stand-in camera (scripts/browser_standin.js) holds 1 finger 12 s, then poses each target 0.7 s before 'scan'; frames labelled by pixel diff against the hand images
+# page-recorded match frames, shown->reported (round 2 opened no socket -- the stand-in read the finished screen -- so it is not scored):
+1:1->1 1:4->1 1:5->5 1:3->3 3:1->1 3:3->1 3:5->5 3:4->5
+# 8 scans; the first target of each round is the held hand (1). Of the 6 scans after a pose change, 3 reported the hand shown before (4->1, 3->1, 4->5).
+# scan text vs the two burst frames that follow it (ms after the text):
+scan at 24.20: burst frames +13 ms and +130 ms
+scan at 31.90: burst frames +12 ms and +129 ms
+scan at 39.60: burst frames +14 ms and +146 ms
+scan at 47.30: burst frames +14 ms and +130 ms
+scan at 134.71: burst frames +23 ms and +139 ms
+scan at 142.41: burst frames +21 ms and +139 ms
+scan at 150.11: burst frames +23 ms and +125 ms
+scan at 157.81: burst frames +21 ms and +138 ms
+range: scan sent 12 to 146 ms ahead of its burst frames
+# per-frame labels: 4 distinct saved frames labelled by pixel diff, matched to the wire by the trace's sha1 prefix; 136 frames on the wire, 0 unlabelled
+  11.02 frame shows 1
+  12.03 frame shows 1
+  13.03 frame shows 1
+  14.03 frame shows 1
+  15.03 frame shows 1
+  16.05 frame shows 1
+  17.05 frame shows 1
+  18.05 frame shows 1
+  19.05 frame shows 1
+  20.07 frame shows 1
+  21.07 frame shows 1
+  22.07 frame shows 1
+  23.08 frame shows 1
+  24.08 frame shows 1
+  24.20 >>> SCAN text sent
+  24.22 frame shows 1
+  24.33 frame shows 1
+  24.58 <<< report_digit({'count': 1})
+  26.10 frame shows 1
+  27.10 frame shows 1
+  28.10 frame shows 1
+  29.10 frame shows 1
+  30.12 frame shows 1
+  31.12 frame shows 1
+  31.90 >>> SCAN text sent
+  31.92 frame shows 4
+  32.03 frame shows 4
+  32.30 <<< report_digit({'count': 1})
+  33.12 frame shows 4
+  34.14 frame shows 4
+  35.13 frame shows 4
+  36.15 frame shows 4
+  37.15 frame shows 4
+  38.15 frame shows 4
+  39.15 frame shows 5
+  39.60 >>> SCAN text sent
+  39.62 frame shows 5
+  39.75 frame shows 5
+  40.17 <<< report_digit({'count': 5})
+  41.17 frame shows 5
+  42.17 frame shows 5
+  43.18 frame shows 5
+  44.18 frame shows 5
+  45.18 frame shows 5
+  46.20 frame shows 5
+  47.20 frame shows 3
+  47.30 >>> SCAN text sent
+  47.32 frame shows 3
+  47.44 frame shows 3
+  48.10 <<< report_digit({'count': 3})
+  49.20 frame shows 3
+  50.22 frame shows 3
+  51.22 frame shows 3
+  52.22 frame shows 3
+  53.23 frame shows 3
+  54.23 frame shows 3
+  55.23 frame shows 3
+  56.25 frame shows 3
+  57.27 frame shows 3
+  58.29 frame shows 3
+  59.62 frame shows 3
+  61.26 frame shows 3
+  61.42 frame shows 3
+  62.44 frame shows 3
+  63.46 frame shows 3
+  64.29 frame shows 3
+  65.65 frame shows 3
+  66.77 frame shows 3
+  67.78 frame shows 3
+  68.34 frame shows 3
+  69.36 frame shows 3
+  70.44 frame shows 3
+  71.57 frame shows 3
+  72.32 frame shows 1
+  73.33 frame shows 1
+  74.33 frame shows 1
+ 121.79 frame shows 1
+ 122.53 frame shows 1
+ 123.59 frame shows 1
+ 124.53 frame shows 1
+ 125.55 frame shows 1
+ 126.55 frame shows 1
+ 127.55 frame shows 1
+ 128.55 frame shows 1
+ 129.57 frame shows 1
+ 130.57 frame shows 1
+ 131.57 frame shows 1
+ 132.59 frame shows 1
+ 133.58 frame shows 1
+ 134.59 frame shows 1
+ 134.71 >>> SCAN text sent
+ 134.74 frame shows 1
+ 134.85 frame shows 1
+ 135.14 <<< report_digit({'count': 1})
+ 136.60 frame shows 1
+ 137.60 frame shows 1
+ 138.60 frame shows 1
+ 139.62 frame shows 1
+ 140.62 frame shows 1
+ 141.62 frame shows 1
+ 142.41 >>> SCAN text sent
+ 142.43 frame shows 3
+ 142.55 frame shows 3
+ 142.81 <<< report_digit({'count': 1})
+ 143.63 frame shows 3
+ 144.63 frame shows 3
+ 145.64 frame shows 3
+ 146.65 frame shows 3
+ 147.65 frame shows 3
+ 148.65 frame shows 3
+ 149.67 frame shows 5
+ 150.11 >>> SCAN text sent
+ 150.14 frame shows 5
+ 150.24 frame shows 5
+ 150.67 <<< report_digit({'count': 5})
+ 151.67 frame shows 5
+ 152.69 frame shows 5
+ 153.69 frame shows 5
+ 154.69 frame shows 5
+ 155.70 frame shows 5
+ 156.70 frame shows 5
+ 157.70 frame shows 4
+ 157.81 >>> SCAN text sent
+ 157.84 frame shows 4
+ 157.95 frame shows 4
+ 158.40 <<< report_digit({'count': 5})
+ 159.72 frame shows 4
+ 160.72 frame shows 4
+ 161.72 frame shows 4
+ 162.73 frame shows 4
+ 163.73 frame shows 4
+ 164.73 frame shows 4
+ 165.75 frame shows 4
+ 166.75 frame shows 4
+ 167.75 frame shows 4
+ 168.75 frame shows 4
+ 169.77 frame shows 4
+ 170.82 frame shows 4
+ 172.04 frame shows 4
+ 173.57 frame shows 4
+ 174.78 frame shows 4
+ 175.69 frame shows 4
+ 176.71 frame shows 4
+ 177.72 frame shows 4
+ 178.80 frame shows 4
+ 179.81 frame shows 4
+ 179.84 frame shows 4
+ 180.86 frame shows 4
+ 181.87 frame shows 4
+ 183.83 frame shows 4
+ 184.83 frame shows 4
+ 185.01 frame shows 4

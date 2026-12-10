@@ -1,4 +1,4 @@
-# 2026-12-09T15:48:01-05:00 google-adk 2.16.1 from the GitHub tag v2.16.1 (not on PyPI at this time), pip install --no-deps --target <scratch>, used via PYTHONPATH; google-genai 3.8.0
+# 2026-12-10T12:18:34-05:00 google-adk 2.16.1 from the GitHub tag v2.16.1 (PyPI latest is still 2.16.0), pip install --no-deps --target <scratch>, used via PYTHONPATH; google-genai 3.9.0
 google-adk 2.16.1 from /tmp/claude-1000/s/298056587346/scratchpad/adk-2161/google/adk
 gemini-4-live True
 models/gemini-4-live True

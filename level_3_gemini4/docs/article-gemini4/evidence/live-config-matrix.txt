@@ -1,4 +1,4 @@
-# live_config_matrix.py 2026-12-09 14:53  google-genai 3.8.0  api_version v1beta
+# live_config_matrix.py 2026-12-10 12:18  google-genai 3.9.0  api_version v1beta
 setting                            gemini-3.1-flash-live-preview                | gemini-4-live                               
 AUDIO response modality            accepted: model replied                      | accepted: model replied                     
 TEXT response modality             REFUSED: 1007 None. The requested combination of response modalities (TEXT) is not supported by the model. models/gemini-3.1-flash-live-preview | REFUSED: 1007 None. The requested combination of response modalities (TEXT) is not supported by the model. models/gemini-4-live accepts the fol

@@ -1,6 +1,6 @@
-# 2026-12-09T16:15:27-05:00 installed by ./scripts/install_deps.sh --dev (unpinned, --upgrade); google-adk 2.16.0, google-genai 3.8.0
+# 2026-12-10T12:17:46-05:00 installed by ./scripts/install_deps.sh --dev (unpinned, --upgrade); google-adk 2.16.0, google-genai 3.9.0
 google-adk==2.16.0
-google-genai==3.8.0
+google-genai==3.9.0
 fastapi==0.166.0
 uvicorn==0.56.0
 websockets==17.4
