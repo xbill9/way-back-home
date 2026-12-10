@@ -1,49 +1,49 @@
-# 2026-12-10T12:39:20-05:00 label=first-scan-gap-0.5 rounds=1 scan: --prime 1:12 --digits 4,2 --hold 7 --stimulus-delay 0.5 --sessions 12 env: SCAN_STIMULUS=
+# 2026-12-10T14:43:22-05:00 label=first-scan-gap-0.5 rounds=1 scan: --prime 1:12 --digits 4,2 --hold 7 --stimulus-delay 0.5 --sessions 12 env: SCAN_STIMULUS=
 # google-adk==2.16.0 imported from /home/xbill/.pyenv/versions/3.14.7/lib/python3.14/site-packages/google/adk
 # google-genai==3.9.0
-# fastapi==0.166.0
+# fastapi==0.167.0
 # uvicorn==0.56.0
-# websockets==17.4
-  custom#1            digit 4: OK       reported=4 latency=0.51s  speech="four digits."
-  custom#1            digit 2: OK       reported=2 latency=0.7s   speech="two digits."
-  custom#2            digit 4: WRONG    reported=1 latency=0.35s  speech="one digit."
-  custom#2            digit 2: OK       reported=2 latency=0.61s  speech="two digits."
-  custom#3            digit 4: WRONG    reported=1 latency=0.69s  speech="one digit."
-  custom#3            digit 2: OK       reported=2 latency=0.33s  speech="two digits."
-  custom#4            digit 4: OK       reported=4 latency=0.56s  speech="four digits."
-  custom#4            digit 2: OK       reported=2 latency=0.78s  speech="two digits."
-  custom#5            digit 4: OK       reported=4 latency=0.4s   speech="four digits."
-  custom#5            digit 2: OK       reported=2 latency=0.76s  speech="two digits."
-  custom#6            digit 4: OK       reported=4 latency=0.37s  speech="four digits."
-  custom#6            digit 2: OK       reported=2 latency=0.55s  speech="two digits."
-  custom#7            digit 4: OK       reported=4 latency=0.47s  speech="four digits."
-  custom#7            digit 2: OK       reported=2 latency=0.61s  speech="two digits."
-  custom#8            digit 4: OK       reported=4 latency=0.55s  speech="four digits."
-  custom#8            digit 2: OK       reported=2 latency=0.45s  speech="two digits."
-  custom#9            digit 4: WRONG    reported=1 latency=0.72s  speech="four digits."
-  custom#9            digit 2: OK       reported=2 latency=1.38s  speech="two digits."
-  custom#10           digit 4: OK       reported=4 latency=0.55s  speech="four digits."
-  custom#10           digit 2: OK       reported=2 latency=0.53s  speech="two digits."
-  custom#11           digit 4: OK       reported=4 latency=0.38s  speech="four digits."
-  custom#11           digit 2: OK       reported=2 latency=0.35s  speech="two digits."
-  custom#12           digit 4: OK       reported=4 latency=0.64s  speech="four digits."
-  custom#12           digit 2: OK       reported=2 latency=0.59s  speech="two digits."
+# websockets==15.0.1
+  custom#1            digit 4: WRONG    reported=1 latency=0.39s  speech="ready. one digit."
+  custom#1            digit 2: OK       reported=2 latency=0.37s  speech="two digits."
+  custom#2            digit 4: OK       reported=4 latency=0.38s  speech="four digits."
+  custom#2            digit 2: OK       reported=2 latency=0.65s  speech="two digits."
+  custom#3            digit 4: OK       reported=4 latency=0.37s  speech="four digits."
+  custom#3            digit 2: OK       reported=2 latency=0.34s  speech="two digits."
+  custom#4            digit 4: OK       reported=4 latency=0.61s  speech="four digits."
+  custom#4            digit 2: OK       reported=2 latency=0.62s  speech="two digits."
+  custom#5            digit 4: OK       reported=4 latency=0.36s  speech="four digits."
+  custom#5            digit 2: OK       reported=2 latency=0.65s  speech="two digits."
+  custom#6            digit 4: WRONG    reported=1 latency=0.38s  speech="one digit."
+  custom#6            digit 2: OK       reported=2 latency=0.48s  speech="two digits."
+  custom#7            digit 4: WRONG    reported=1 latency=0.47s  speech="one digit."
+  custom#7            digit 2: OK       reported=2 latency=0.38s  speech="two digits."
+  custom#8            digit 4: OK       reported=4 latency=0.39s  speech="four digits."
+  custom#8            digit 2: OK       reported=2 latency=0.4s   speech="two digits."
+  custom#9            digit 4: OK       reported=4 latency=0.58s  speech="four digits."
+  custom#9            digit 2: OK       reported=2 latency=0.42s  speech="two digits."
+  custom#10           digit 4: WRONG    reported=1 latency=0.32s  speech="one digit."
+  custom#10           digit 2: OK       reported=2 latency=0.63s  speech="two digits."
+  custom#11           digit 4: WRONG    reported=1 latency=0.39s  speech="one digit."
+  custom#11           digit 2: OK       reported=2 latency=0.55s  speech="two digits."
+  custom#12           digit 4: OK       reported=4 latency=0.35s  speech="four digits."
+  custom#12           digit 2: OK       reported=2 latency=0.43s  speech="two digits."
 
 condition               hits     p50    p90         up      down  outcome
 --------------------------------------------------------------------------------------
-custom#1             2/2 ##########   0.70s  0.70s   229.8kb   51.7kb  clean
-custom#2             1/2 #####.....   0.61s  0.61s   229.8kb   55.4kb  1 wrong
-custom#3             1/2 #####.....   0.69s  0.69s   229.8kb   51.8kb  1 wrong
-custom#4             2/2 ##########   0.78s  0.78s   229.8kb   51.7kb  clean
-custom#5             2/2 ##########   0.76s  0.76s   229.8kb   52.7kb  clean
-custom#6             2/2 ##########   0.55s  0.55s   229.8kb   52.1kb  clean
-custom#7             2/2 ##########   0.61s  0.61s   229.8kb   51.1kb  clean
-custom#8             2/2 ##########   0.55s  0.55s   229.8kb   50.7kb  clean
-custom#9             1/2 #####.....   1.38s  1.38s   229.8kb   35.9kb  1 wrong
-custom#10            2/2 ##########   0.55s  0.55s   229.8kb   51.7kb  clean
-custom#11            2/2 ##########   0.38s  0.38s   229.8kb   54.2kb  clean
-custom#12            2/2 ##########   0.64s  0.64s   229.8kb   52.6kb  clean
+custom#1             1/2 #####.....   0.39s  0.39s   229.8kb  279.8kb  1 wrong
+custom#2             2/2 ##########   0.65s  0.65s   229.8kb   55.8kb  clean
+custom#3             2/2 ##########   0.37s  0.37s   229.8kb   52.8kb  clean
+custom#4             2/2 ##########   0.62s  0.62s   229.8kb   52.2kb  clean
+custom#5             2/2 ##########   0.65s  0.65s   229.8kb   50.7kb  clean
+custom#6             1/2 #####.....   0.48s  0.48s   229.8kb   46.2kb  1 wrong
+custom#7             1/2 #####.....   0.47s  0.47s   229.8kb   56.2kb  1 wrong
+custom#8             2/2 ##########   0.40s  0.40s   229.8kb   53.3kb  clean
+custom#9             2/2 ##########   0.58s  0.58s   229.8kb   60.1kb  clean
+custom#10            1/2 #####.....   0.63s  0.63s   229.8kb   34.6kb  1 wrong
+custom#11            1/2 #####.....   0.55s  0.55s   229.8kb   50.7kb  1 wrong
+custom#12            2/2 ##########   0.43s  0.43s   229.8kb   51.9kb  clean
 
-mean uplink 229.8 kbit/s, downlink 51.0 kbit/s; video frame 15472 bytes at 1.0 FPS
-first scan of a session: 9/12 correct (3 reported the primed pose); later scans: 12/12
+mean uplink 229.8 kbit/s, downlink 70.4 kbit/s; video frame 15472 bytes at 1.0 FPS
+first scan of a session: 7/12 correct (5 reported the primed pose); later scans: 12/12
 wrote docs/article-gemini4/evidence/first-scan-gap-0.5.json

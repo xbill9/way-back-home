@@ -1,4 +1,4 @@
-# 2026-12-10T14:08:26-05:00 teardown after the google-genai 3.9.0 Cloud Run runs
+# 2026-12-10T14:08:26-05:00 teardown after the google-genai 3.9.0, fastapi 0.167.0 (image build, cloud-run-deploy-3.txt) Cloud Run runs
 $ gcloud run services delete biometric-scout-gemini4 --project aisprint-491218 --region us-central1 --quiet
 Deleted service [biometric-scout-gemini4].
 $ gcloud container images delete gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:4024311976bc6595e63bd9006bdc36a7c1446363cf3475905c0765dbd63143cf --force-delete-tags --quiet

@@ -1,4 +1,4 @@
-# 2026-12-10T13:34:49-05:00 deploy on google-genai 3.9.0, client SCAN_SETTLE_MS=500 (fresh service after the 3.8.0 one was deleted)
+# 2026-12-10T13:34:49-05:00 deploy on google-genai 3.9.0, fastapi 0.167.0 (image build, cloud-run-deploy-3.txt), client SCAN_SETTLE_MS=500 (fresh service after the 3.8.0 one was deleted)
 build:  + fastapi==0.167.0
 build:  + google-adk==2.16.0
 build:  + google-genai==3.9.0

@@ -1,4 +1,4 @@
-# 2026-12-10T14:08:00-05:00 revision biometric-scout-gemini4-00001-5p2 (google-genai 3.9.0) log since 2026-12-10T18:33Z: 2513 entries; severities:
+# 2026-12-10T14:08:00-05:00 revision biometric-scout-gemini4-00001-5p2 (google-genai 3.9.0, fastapi 0.167.0 (image build, cloud-run-deploy-3.txt)) log since 2026-12-10T18:33Z: 2513 entries; severities:
    2485 
      18 INFO
       1 NOTICE

@@ -1,23 +1,23 @@
-# 2026-12-10T13:09:31-05:00 label=final-local rounds=2 scan: defaults env: 
+# 2026-12-10T15:13:30-05:00 label=final-local rounds=2 scan: defaults env: 
 # google-adk==2.16.0 imported from /home/xbill/.pyenv/versions/3.14.7/lib/python3.14/site-packages/google/adk
 # google-genai==3.9.0
-# fastapi==0.166.0
+# fastapi==0.167.0
 # uvicorn==0.56.0
-# websockets==17.4
-  custom              digit 1: OK       reported=1 latency=0.41s  speech="one digit."
-  custom              digit 2: OK       reported=2 latency=0.64s  speech="two digits."
-  custom              digit 3: OK       reported=3 latency=0.6s   speech="three digits."
-  custom              digit 4: OK       reported=4 latency=0.42s  speech="four digits."
-  custom              digit 5: OK       reported=5 latency=0.42s  speech="five digits."
-  custom              digit 1: OK       reported=1 latency=0.64s  speech="one digit."
-  custom              digit 2: OK       reported=2 latency=0.64s  speech="two digits."
-  custom              digit 3: OK       reported=3 latency=0.73s  speech="three digits."
+# websockets==15.0.1
+  custom              digit 1: OK       reported=1 latency=0.36s  speech="one digit."
+  custom              digit 2: OK       reported=2 latency=0.62s  speech="two digits."
+  custom              digit 3: OK       reported=3 latency=0.54s  speech="three digits."
   custom              digit 4: OK       reported=4 latency=0.61s  speech="four digits."
-  custom              digit 5: OK       reported=5 latency=0.78s  speech="five digits."
+  custom              digit 5: OK       reported=5 latency=0.51s  speech=""
+  custom              digit 1: OK       reported=1 latency=0.7s   speech="five digits. one digit."
+  custom              digit 2: OK       reported=2 latency=0.66s  speech=""
+  custom              digit 3: OK       reported=3 latency=0.44s  speech="two digits. three digits."
+  custom              digit 4: OK       reported=4 latency=0.66s  speech=""
+  custom              digit 5: OK       reported=5 latency=0.73s  speech="four digits. five digits."
 
 condition               hits     p50    p90         up      down  outcome
 --------------------------------------------------------------------------------------
-custom               10/10 ##########   0.64s  0.78s   129.4kb   33.7kb  clean
+custom               10/10 ##########   0.62s  0.73s   129.4kb   88.1kb  clean
 
-mean uplink 129.4 kbit/s, downlink 33.7 kbit/s; video frame 16183 bytes at 1.0 FPS
+mean uplink 129.4 kbit/s, downlink 88.1 kbit/s; video frame 16183 bytes at 1.0 FPS
 wrote docs/article-gemini4/evidence/final-local.json

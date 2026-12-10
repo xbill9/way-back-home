@@ -1,23 +1,23 @@
-# 2026-12-10T12:37:42-05:00 label=gap-1.0 rounds=2 scan: --stimulus-delay 1.0 env: SCAN_STIMULUS=
+# 2026-12-10T14:41:46-05:00 label=gap-1.0 rounds=2 scan: --stimulus-delay 1.0 env: SCAN_STIMULUS=
 # google-adk==2.16.0 imported from /home/xbill/.pyenv/versions/3.14.7/lib/python3.14/site-packages/google/adk
 # google-genai==3.9.0
-# fastapi==0.166.0
+# fastapi==0.167.0
 # uvicorn==0.56.0
-# websockets==17.4
-  custom              digit 1: OK       reported=1 latency=0.99s  speech="one digit."
-  custom              digit 2: OK       reported=2 latency=0.61s  speech="two digits."
-  custom              digit 3: OK       reported=3 latency=0.56s  speech="three digits."
+# websockets==15.0.1
+  custom              digit 1: OK       reported=1 latency=0.53s  speech=""
+  custom              digit 2: OK       reported=2 latency=0.39s  speech="one digit."
+  custom              digit 3: OK       reported=3 latency=0.78s  speech="two digits. three digits."
   custom              digit 4: OK       reported=4 latency=0.64s  speech="four digits."
-  custom              digit 5: OK       reported=5 latency=0.62s  speech="five digits."
+  custom              digit 5: OK       reported=5 latency=0.72s  speech="five digits."
   custom              digit 1: OK       reported=1 latency=0.6s   speech="one digit."
-  custom              digit 2: OK       reported=2 latency=0.6s   speech="two digits."
-  custom              digit 3: OK       reported=3 latency=0.66s  speech="three digits."
-  custom              digit 4: OK       reported=4 latency=0.69s  speech="four digits."
-  custom              digit 5: OK       reported=5 latency=0.74s  speech="five digits."
+  custom              digit 2: OK       reported=2 latency=0.49s  speech="two digits."
+  custom              digit 3: OK       reported=3 latency=0.73s  speech="three digits."
+  custom              digit 4: OK       reported=4 latency=0.75s  speech="four digits."
+  custom              digit 5: OK       reported=5 latency=0.5s   speech="five digits."
 
 condition               hits     p50    p90         up      down  outcome
 --------------------------------------------------------------------------------------
-custom               10/10 ##########   0.64s  0.99s   129.4kb   35.8kb  clean
+custom               10/10 ##########   0.64s  0.78s   129.4kb   69.8kb  clean
 
-mean uplink 129.4 kbit/s, downlink 35.8 kbit/s; video frame 16183 bytes at 1.0 FPS
+mean uplink 129.4 kbit/s, downlink 69.8 kbit/s; video frame 16183 bytes at 1.0 FPS
 wrote docs/article-gemini4/evidence/gap-1.0.json

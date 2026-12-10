@@ -1,276 +1,382 @@
-{"dir": "session", "event": "open", "force_video": null, "force_text": null, "t": 10.46}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "Initialize now. Say exactly \"Ready.\" and nothing else.", "t": 10.461}
-{"dir": "in", "out_text": "Ready.", "audio_b64_chars": 4, "t": 10.932}
-{"dir": "in", "audio_b64_chars": 4, "t": 10.934}
-{"dir": "in", "audio_b64_chars": 10240, "t": 10.938}
-{"dir": "in", "audio_b64_chars": 12800, "t": 10.953}
-{"dir": "in", "audio_b64_chars": 15360, "t": 10.99}
-{"dir": "in", "audio_b64_chars": 7680, "t": 11.005}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 11.018}
-{"dir": "in", "generationComplete": true, "t": 11.652}
-{"dir": "in", "prompt_tokens": 867, "by_modality": {"TEXT": 792}, "turnComplete": true, "t": 11.655}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 12.033}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 13.032}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 14.034}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 15.034}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 16.052}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 17.047}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 18.05}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 19.051}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 20.067}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 21.066}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 22.069}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 23.083}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 24.083}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "scan", "t": 24.203}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 24.216}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 24.333}
-{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 1}}], "t": 24.58}
-{"dir": "in", "generationComplete": true, "t": 24.583}
-{"dir": "in", "prompt_tokens": 1191, "by_modality": {"TEXT": 795, "AUDIO": 24, "IMAGE": 266}, "turnComplete": true, "t": 24.583}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "1 is recorded. Stop calling report_digit and say the confirmation now.", "t": 24.584}
-{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 24.584}
-{"dir": "in", "out_text": "One ", "audio_b64_chars": 7680, "t": 25.153}
-{"dir": "in", "audio_b64_chars": 12800, "t": 25.158}
-{"dir": "in", "audio_b64_chars": 17920, "t": 25.169}
-{"dir": "in", "audio_b64_chars": 12800, "t": 25.171}
-{"dir": "in", "audio_b64_chars": 15360, "t": 25.173}
-{"dir": "in", "audio_b64_chars": 7680, "t": 25.189}
-{"dir": "in", "out_text": "digit.", "t": 25.308}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 26.101}
-{"dir": "in", "generationComplete": true, "t": 26.307}
-{"dir": "in", "prompt_tokens": 1236, "by_modality": {"TEXT": 818, "AUDIO": 24, "IMAGE": 266}, "turnComplete": true, "t": 26.309}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 27.1}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 28.099}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 29.103}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 30.117}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 31.118}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "scan", "t": 31.904}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 31.916}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 32.033}
-{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 1}}], "t": 32.297}
-{"dir": "in", "generationComplete": true, "t": 32.299}
-{"dir": "in", "prompt_tokens": 1300, "by_modality": {"TEXT": 830, "AUDIO": 53, "IMAGE": 266}, "turnComplete": true, "t": 32.299}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "1 is recorded. Stop calling report_digit and say the confirmation now.", "t": 32.299}
-{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 32.3}
-{"dir": "in", "out_text": "Four ", "audio_b64_chars": 2560, "t": 32.742}
-{"dir": "in", "audio_b64_chars": 10240, "t": 32.744}
-{"dir": "in", "audio_b64_chars": 15360, "t": 32.761}
-{"dir": "in", "audio_b64_chars": 12800, "t": 32.811}
-{"dir": "in", "audio_b64_chars": 17920, "t": 32.847}
-{"dir": "in", "audio_b64_chars": 7680, "t": 32.881}
-{"dir": "in", "out_text": "digits.", "audio_b64_chars": 5120, "t": 32.917}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 33.117}
-{"dir": "in", "generationComplete": true, "t": 33.863}
-{"dir": "in", "prompt_tokens": 1457, "by_modality": {"TEXT": 860, "AUDIO": 53, "IMAGE": 329}, "turnComplete": true, "t": 33.864}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 34.14}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 35.133}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 36.151}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 37.149}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 38.151}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 39.152}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "scan", "t": 39.605}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 39.619}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 39.751}
-{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 5}}], "t": 40.171}
-{"dir": "in", "generationComplete": true, "t": 40.172}
-{"dir": "in", "prompt_tokens": 1795, "by_modality": {"TEXT": 865, "AUDIO": 85, "IMAGE": 595}, "turnComplete": true, "t": 40.172}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "5 is recorded. Stop calling report_digit and say the confirmation now.", "t": 40.172}
-{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 40.173}
-{"dir": "in", "out_text": "Five ", "audio_b64_chars": 7680, "t": 40.79}
-{"dir": "in", "audio_b64_chars": 7680, "t": 40.792}
-{"dir": "in", "audio_b64_chars": 10240, "t": 40.794}
-{"dir": "in", "audio_b64_chars": 7680, "t": 40.803}
-{"dir": "in", "audio_b64_chars": 17920, "t": 40.864}
-{"dir": "in", "audio_b64_chars": 7680, "t": 40.875}
-{"dir": "in", "out_text": "digits.", "audio_b64_chars": 7680, "t": 40.937}
-{"dir": "in", "audio_b64_chars": 2560, "t": 40.939}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 41.167}
-{"dir": "in", "generationComplete": true, "t": 41.867}
-{"dir": "in", "prompt_tokens": 1840, "by_modality": {"TEXT": 888, "AUDIO": 85, "IMAGE": 595}, "turnComplete": true, "t": 41.868}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 42.169}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 43.184}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 44.183}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 45.184}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 46.201}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 47.202}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "scan", "t": 47.305}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 47.319}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 47.435}
-{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 3}}], "t": 48.1}
-{"dir": "in", "generationComplete": true, "t": 48.101}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "3 is recorded. Stop calling report_digit and say the confirmation now.", "t": 48.101}
-{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 48.102}
-{"dir": "in", "prompt_tokens": 1909, "by_modality": {"TEXT": 900, "AUDIO": 117, "IMAGE": 595}, "turnComplete": true, "t": 48.102}
-{"dir": "in", "out_text": "Three ", "audio_b64_chars": 12800, "t": 48.831}
-{"dir": "in", "audio_b64_chars": 12800, "t": 48.833}
-{"dir": "in", "audio_b64_chars": 20480, "t": 48.835}
-{"dir": "in", "audio_b64_chars": 10240, "t": 48.838}
-{"dir": "in", "audio_b64_chars": 17920, "t": 48.84}
-{"dir": "in", "out_text": "digits.", "audio_b64_chars": 7680, "t": 48.99}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 49.2}
-{"dir": "in", "generationComplete": true, "t": 50.109}
-{"dir": "in", "prompt_tokens": 2038, "by_modality": {"TEXT": 923, "AUDIO": 117, "IMAGE": 658}, "turnComplete": true, "t": 50.111}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 50.216}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 51.217}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 52.22}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 53.235}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 54.234}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 55.235}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 56.251}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 57.272}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 58.286}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 59.624}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 61.264}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 61.423}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 62.441}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 63.464}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 64.286}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 65.652}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 66.769}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 67.785}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 68.34}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 69.358}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 70.435}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 71.569}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 72.32}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 73.335}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 74.333}
-{"dir": "session", "event": "open", "force_video": null, "force_text": null, "t": 121.793}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "Initialize now. Say exactly \"Ready.\" and nothing else.", "t": 121.794}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 121.794}
-{"dir": "in", "out_text": "Ready.", "audio_b64_chars": 15360, "t": 122.263}
-{"dir": "in", "audio_b64_chars": 10240, "t": 122.272}
-{"dir": "in", "audio_b64_chars": 10240, "t": 122.291}
-{"dir": "in", "audio_b64_chars": 15360, "t": 122.328}
-{"dir": "in", "audio_b64_chars": 7680, "t": 122.34}
-{"dir": "in", "audio_b64_chars": 2560, "t": 122.341}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 122.535}
-{"dir": "in", "generationComplete": true, "t": 123.216}
-{"dir": "in", "prompt_tokens": 867, "by_modality": {"TEXT": 792}, "turnComplete": true, "t": 123.217}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 123.587}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 124.534}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 125.551}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 126.552}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 127.552}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 128.553}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 129.567}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 130.568}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 131.569}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 132.586}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 133.584}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 134.585}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "scan", "t": 134.713}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 134.736}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 134.852}
-{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 1}}], "t": 135.144}
-{"dir": "in", "generationComplete": true, "t": 135.145}
-{"dir": "in", "prompt_tokens": 1192, "by_modality": {"TEXT": 795, "AUDIO": 24, "IMAGE": 266}, "turnComplete": true, "t": 135.145}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "1 is recorded. Stop calling report_digit and say the confirmation now.", "t": 135.147}
-{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 135.147}
-{"dir": "in", "out_text": "One ", "audio_b64_chars": 12800, "t": 135.592}
-{"dir": "in", "audio_b64_chars": 15360, "t": 135.594}
-{"dir": "in", "audio_b64_chars": 12800, "t": 135.617}
-{"dir": "in", "audio_b64_chars": 20480, "t": 135.641}
-{"dir": "in", "audio_b64_chars": 7680, "t": 135.655}
-{"dir": "in", "audio_b64_chars": 7680, "t": 135.673}
-{"dir": "in", "out_text": "digit.", "audio_b64_chars": 5120, "t": 135.791}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 136.602}
-{"dir": "in", "generationComplete": true, "t": 136.875}
-{"dir": "in", "prompt_tokens": 1237, "by_modality": {"TEXT": 818, "AUDIO": 24, "IMAGE": 266}, "turnComplete": true, "t": 136.877}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 137.602}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 138.602}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 139.619}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 140.618}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 141.619}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "scan", "t": 142.413}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 142.434}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 142.552}
-{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 1}}], "t": 142.808}
-{"dir": "in", "generationComplete": true, "t": 142.809}
-{"dir": "in", "prompt_tokens": 1306, "by_modality": {"TEXT": 830, "AUDIO": 56, "IMAGE": 266}, "turnComplete": true, "t": 142.809}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "1 is recorded. Stop calling report_digit and say the confirmation now.", "t": 142.81}
-{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 142.811}
-{"dir": "in", "out_text": "Three ", "audio_b64_chars": 4, "t": 143.433}
-{"dir": "in", "audio_b64_chars": 5120, "t": 143.435}
-{"dir": "in", "audio_b64_chars": 17920, "t": 143.436}
-{"dir": "in", "audio_b64_chars": 10240, "t": 143.439}
-{"dir": "in", "audio_b64_chars": 10240, "t": 143.44}
-{"dir": "in", "audio_b64_chars": 15360, "t": 143.442}
-{"dir": "in", "out_text": "digits.", "audio_b64_chars": 10240, "t": 143.447}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 143.634}
-{"dir": "in", "generationComplete": true, "t": 144.506}
-{"dir": "in", "prompt_tokens": 1434, "by_modality": {"TEXT": 853, "AUDIO": 56, "IMAGE": 329}, "turnComplete": true, "t": 144.507}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 144.635}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 145.644}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 146.651}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 147.652}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 148.652}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 149.669}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "scan", "t": 150.113}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 150.136}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 150.238}
-{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 5}}], "t": 150.669}
-{"dir": "in", "generationComplete": true, "t": 150.67}
-{"dir": "in", "prompt_tokens": 1789, "by_modality": {"TEXT": 865, "AUDIO": 88, "IMAGE": 595}, "turnComplete": true, "t": 150.67}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "5 is recorded. Stop calling report_digit and say the confirmation now.", "t": 150.671}
-{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 150.671}
-{"dir": "in", "out_text": "Five ", "audio_b64_chars": 5120, "t": 151.302}
-{"dir": "in", "audio_b64_chars": 7680, "t": 151.304}
-{"dir": "in", "audio_b64_chars": 10240, "t": 151.305}
-{"dir": "in", "audio_b64_chars": 12800, "t": 151.306}
-{"dir": "in", "audio_b64_chars": 15360, "t": 151.308}
-{"dir": "in", "audio_b64_chars": 7680, "t": 151.311}
-{"dir": "in", "out_text": "digits.", "audio_b64_chars": 12800, "t": 151.378}
-{"dir": "in", "audio_b64_chars": 2560, "t": 151.422}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 151.669}
-{"dir": "in", "generationComplete": true, "t": 152.463}
-{"dir": "in", "prompt_tokens": 1844, "by_modality": {"TEXT": 892, "AUDIO": 88, "IMAGE": 595}, "turnComplete": true, "t": 152.464}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 152.685}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 153.685}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 154.686}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 155.701}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 156.701}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 157.702}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "scan", "t": 157.814}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 157.835}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 157.952}
-{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 5}}], "t": 158.395}
-{"dir": "in", "generationComplete": true, "t": 158.396}
-{"dir": "in", "prompt_tokens": 1898, "by_modality": {"TEXT": 897, "AUDIO": 123, "IMAGE": 595}, "turnComplete": true, "t": 158.396}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "5 is recorded. Stop calling report_digit and say the confirmation now.", "t": 158.397}
-{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 158.397}
-{"dir": "in", "out_text": "Four ", "audio_b64_chars": 20480, "t": 158.844}
-{"dir": "in", "audio_b64_chars": 15360, "t": 158.846}
-{"dir": "in", "audio_b64_chars": 15360, "t": 158.869}
-{"dir": "in", "audio_b64_chars": 15360, "t": 158.905}
-{"dir": "in", "out_text": "digits.", "audio_b64_chars": 15360, "t": 158.988}
-{"dir": "in", "audio_b64_chars": 2560, "t": 159.126}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 159.717}
-{"dir": "in", "generationComplete": true, "t": 160.163}
-{"dir": "in", "prompt_tokens": 2027, "by_modality": {"TEXT": 920, "AUDIO": 123, "IMAGE": 658}, "turnComplete": true, "t": 160.164}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 160.717}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 161.72}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 162.734}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 163.734}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 164.734}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 165.752}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 166.752}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 167.752}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 168.755}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 169.767}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 170.818}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 172.036}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 173.57}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 174.781}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 175.695}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 176.708}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 177.721}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 178.803}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 179.809}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 179.844}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 180.856}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 181.87}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 183.828}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 184.832}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 185.009}
+{"dir": "session", "event": "open", "force_video": null, "force_text": null, "t": 4.534}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "Initialize now. Say exactly \"Ready.\" and nothing else.", "t": 4.535}
+{"dir": "in", "out_text": "Ready.", "audio_b64_chars": 4, "t": 5.008}
+{"dir": "in", "audio_b64_chars": 4, "t": 5.01}
+{"dir": "in", "audio_b64_chars": 7680, "t": 5.013}
+{"dir": "in", "audio_b64_chars": 12800, "t": 5.049}
+{"dir": "in", "audio_b64_chars": 15360, "t": 5.081}
+{"dir": "in", "audio_b64_chars": 12800, "t": 5.113}
+{"dir": "in", "audio_b64_chars": 7680, "t": 5.127}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 5.169}
+{"dir": "in", "generationComplete": true, "t": 5.884}
+{"dir": "in", "prompt_tokens": 867, "by_modality": {"TEXT": 792}, "turnComplete": true, "t": 5.885}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 6.203}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 7.183}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 8.218}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 9.27}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 10.287}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 11.201}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 12.234}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 13.286}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 14.251}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 15.219}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 16.22}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 17.268}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "6f139efb9b78", "t": 18.32}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "scan", "t": 18.326}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "6f139efb9b78", "t": 18.334}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "6f139efb9b78", "t": 18.47}
+{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 1}}], "t": 18.828}
+{"dir": "in", "generationComplete": true, "t": 18.832}
+{"dir": "in", "prompt_tokens": 1195, "by_modality": {"TEXT": 795, "AUDIO": 28, "IMAGE": 266}, "turnComplete": true, "t": 18.832}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "1 is recorded. Stop calling report_digit and say the confirmation now.", "t": 18.833}
+{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 18.833}
+{"dir": "in", "out_text": "One ", "audio_b64_chars": 10240, "t": 19.484}
+{"dir": "in", "audio_b64_chars": 12800, "t": 19.49}
+{"dir": "in", "audio_b64_chars": 10240, "t": 19.496}
+{"dir": "in", "audio_b64_chars": 7680, "t": 19.498}
+{"dir": "in", "audio_b64_chars": 7680, "t": 19.5}
+{"dir": "in", "audio_b64_chars": 7680, "t": 19.502}
+{"dir": "in", "audio_b64_chars": 7680, "t": 19.513}
+{"dir": "in", "audio_b64_chars": 10240, "t": 19.53}
+{"dir": "in", "out_text": "digit.", "audio_b64_chars": 7680, "t": 19.641}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "6f139efb9b78", "t": 20.252}
+{"dir": "in", "generationComplete": true, "t": 20.76}
+{"dir": "in", "prompt_tokens": 1351, "by_modality": {"TEXT": 825, "AUDIO": 28, "IMAGE": 329}, "turnComplete": true, "t": 20.761}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "6f139efb9b78", "t": 21.251}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "6f139efb9b78", "t": 22.318}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "6f139efb9b78", "t": 23.304}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "6f139efb9b78", "t": 24.269}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "6f139efb9b78", "t": 25.285}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "scan", "t": 26.034}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 26.052}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 26.186}
+{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 2}}], "t": 26.36}
+{"dir": "in", "generationComplete": true, "t": 26.362}
+{"dir": "in", "prompt_tokens": 1402, "by_modality": {"TEXT": 830, "AUDIO": 60, "IMAGE": 329}, "turnComplete": true, "t": 26.362}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "2 is recorded. Stop calling report_digit and say the confirmation now.", "t": 26.363}
+{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 26.364}
+{"dir": "in", "out_text": "Two ", "audio_b64_chars": 10240, "t": 26.772}
+{"dir": "in", "audio_b64_chars": 20480, "t": 26.775}
+{"dir": "in", "audio_b64_chars": 15360, "t": 26.816}
+{"dir": "in", "audio_b64_chars": 15360, "t": 26.85}
+{"dir": "in", "audio_b64_chars": 10240, "t": 26.898}
+{"dir": "in", "out_text": "digits.", "audio_b64_chars": 10240, "t": 27.008}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 27.268}
+{"dir": "in", "generationComplete": true, "t": 28.05}
+{"dir": "in", "prompt_tokens": 1733, "by_modality": {"TEXT": 853, "AUDIO": 60, "IMAGE": 595}, "turnComplete": true, "t": 28.051}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 28.301}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 29.302}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 30.296}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 31.3}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 32.369}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 33.386}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "scan", "t": 33.734}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 33.77}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 33.887}
+{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 1}}], "t": 34.343}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "1 is recorded. Stop calling report_digit and say the confirmation now.", "t": 34.345}
+{"dir": "in", "generationComplete": true, "t": 34.346}
+{"dir": "in", "prompt_tokens": 1886, "by_modality": {"TEXT": 865, "AUDIO": 92, "IMAGE": 658}, "turnComplete": true, "t": 34.346}
+{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 34.347}
+{"dir": "in", "out_text": "One ", "audio_b64_chars": 4, "t": 34.735}
+{"dir": "in", "audio_b64_chars": 7680, "t": 34.737}
+{"dir": "in", "audio_b64_chars": 10240, "t": 34.738}
+{"dir": "in", "audio_b64_chars": 15360, "t": 34.741}
+{"dir": "in", "audio_b64_chars": 17920, "t": 34.775}
+{"dir": "in", "audio_b64_chars": 12800, "t": 34.814}
+{"dir": "in", "out_text": "digit.", "audio_b64_chars": 7680, "t": 34.897}
+{"dir": "in", "audio_b64_chars": 10240, "t": 34.899}
+{"dir": "in", "audio_b64_chars": 2560, "t": 35.015}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 35.318}
+{"dir": "in", "generationComplete": true, "t": 36.054}
+{"dir": "in", "prompt_tokens": 1941, "by_modality": {"TEXT": 892, "AUDIO": 92, "IMAGE": 658}, "turnComplete": true, "t": 36.054}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 36.335}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 37.353}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 38.368}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 39.37}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 40.385}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 41.369}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "scan", "t": 41.435}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 41.485}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 41.619}
+{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 4}}], "t": 41.939}
+{"dir": "in", "generationComplete": true, "t": 41.94}
+{"dir": "in", "prompt_tokens": 1997, "by_modality": {"TEXT": 897, "AUDIO": 129, "IMAGE": 658}, "turnComplete": true, "t": 41.94}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "4 is recorded. Stop calling report_digit and say the confirmation now.", "t": 41.941}
+{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 41.941}
+{"dir": "in", "out_text": "Three ", "audio_b64_chars": 4, "t": 42.575}
+{"dir": "in", "audio_b64_chars": 5760, "t": 42.576}
+{"dir": "in", "audio_b64_chars": 7680, "t": 42.577}
+{"dir": "in", "audio_b64_chars": 10240, "t": 42.579}
+{"dir": "in", "audio_b64_chars": 7680, "t": 42.58}
+{"dir": "in", "audio_b64_chars": 15360, "t": 42.583}
+{"dir": "in", "audio_b64_chars": 12800, "t": 42.594}
+{"dir": "in", "out_text": "digits.", "audio_b64_chars": 10240, "t": 42.595}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 43.4}
+{"dir": "in", "generationComplete": true, "t": 43.666}
+{"dir": "in", "prompt_tokens": 2355, "by_modality": {"TEXT": 927, "AUDIO": 129, "IMAGE": 924}, "turnComplete": true, "t": 43.667}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 44.367}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 45.37}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 46.485}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 47.401}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 48.734}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 50.389}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 50.862}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 51.875}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 52.889}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 54.001}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 55.114}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d6eb8778dc0d", "t": 56.125}
+{"dir": "session", "event": "open", "force_video": null, "force_text": null, "t": 56.726}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "Initialize now. Say exactly \"Ready.\" and nothing else.", "t": 56.727}
+{"dir": "in", "out_text": "Ready.", "audio_b64_chars": 7680, "t": 57.18}
+{"dir": "in", "audio_b64_chars": 20480, "t": 57.202}
+{"dir": "in", "audio_b64_chars": 10240, "t": 57.216}
+{"dir": "in", "audio_b64_chars": 15360, "t": 57.248}
+{"dir": "in", "audio_b64_chars": 7680, "t": 57.261}
+{"dir": "in", "audio_b64_chars": 2560, "t": 57.276}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 57.469}
+{"dir": "in", "generationComplete": true, "t": 58.175}
+{"dir": "in", "prompt_tokens": 867, "by_modality": {"TEXT": 792}, "turnComplete": true, "t": 58.176}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 58.519}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 59.483}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 60.517}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 61.569}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 62.52}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 63.554}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 64.568}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 65.553}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 66.568}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 67.603}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 68.585}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 69.535}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 70.604}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "scan", "t": 70.632}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 70.638}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 70.768}
+{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 1}}], "t": 71.156}
+{"dir": "in", "generationComplete": true, "t": 71.158}
+{"dir": "in", "prompt_tokens": 1193, "by_modality": {"TEXT": 795, "AUDIO": 25, "IMAGE": 266}, "turnComplete": true, "t": 71.158}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "1 is recorded. Stop calling report_digit and say the confirmation now.", "t": 71.16}
+{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 71.16}
+{"dir": "in", "out_text": "One ", "audio_b64_chars": 4, "t": 71.642}
+{"dir": "in", "audio_b64_chars": 11520, "t": 71.645}
+{"dir": "in", "audio_b64_chars": 7680, "t": 71.648}
+{"dir": "in", "audio_b64_chars": 10240, "t": 71.652}
+{"dir": "in", "audio_b64_chars": 15360, "t": 71.676}
+{"dir": "in", "audio_b64_chars": 12800, "t": 71.708}
+{"dir": "in", "audio_b64_chars": 2560, "t": 71.71}
+{"dir": "in", "out_text": "digit.", "t": 71.726}
+{"dir": "in", "generationComplete": true, "t": 72.583}
+{"dir": "in", "prompt_tokens": 1238, "by_modality": {"TEXT": 818, "AUDIO": 25, "IMAGE": 266}, "turnComplete": true, "t": 72.583}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 72.619}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 73.551}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 74.556}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 75.568}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 76.654}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 77.568}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "scan", "t": 78.339}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 78.352}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 78.469}
+{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 1}}], "t": 78.766}
+{"dir": "in", "generationComplete": true, "t": 78.767}
+{"dir": "in", "prompt_tokens": 1302, "by_modality": {"TEXT": 830, "AUDIO": 54, "IMAGE": 266}, "turnComplete": true, "t": 78.767}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "1 is recorded. Stop calling report_digit and say the confirmation now.", "t": 78.768}
+{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 78.768}
+{"dir": "in", "out_text": "Five ", "audio_b64_chars": 4, "t": 79.294}
+{"dir": "in", "audio_b64_chars": 9600, "t": 79.297}
+{"dir": "in", "audio_b64_chars": 10240, "t": 79.3}
+{"dir": "in", "audio_b64_chars": 12800, "t": 79.316}
+{"dir": "in", "audio_b64_chars": 10240, "t": 79.334}
+{"dir": "in", "audio_b64_chars": 17920, "t": 79.384}
+{"dir": "in", "out_text": "digits.", "audio_b64_chars": 7680, "t": 79.432}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 79.588}
+{"dir": "in", "generationComplete": true, "t": 80.373}
+{"dir": "in", "prompt_tokens": 1459, "by_modality": {"TEXT": 860, "AUDIO": 54, "IMAGE": 329}, "turnComplete": true, "t": 80.4}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 80.601}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 81.596}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 82.655}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 83.603}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 84.637}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 85.608}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "scan", "t": 86.039}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 86.052}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 86.187}
+{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 4}}], "t": 86.392}
+{"dir": "in", "generationComplete": true, "t": 86.393}
+{"dir": "in", "prompt_tokens": 1795, "by_modality": {"TEXT": 865, "AUDIO": 85, "IMAGE": 595}, "turnComplete": true, "t": 86.394}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "4 is recorded. Stop calling report_digit and say the confirmation now.", "t": 86.395}
+{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 86.395}
+{"dir": "in", "out_text": "Four ", "audio_b64_chars": 10240, "t": 86.883}
+{"dir": "in", "audio_b64_chars": 17920, "t": 86.888}
+{"dir": "in", "audio_b64_chars": 17920, "t": 86.91}
+{"dir": "in", "audio_b64_chars": 10240, "t": 86.942}
+{"dir": "in", "audio_b64_chars": 15360, "t": 86.976}
+{"dir": "in", "audio_b64_chars": 5120, "t": 87.0}
+{"dir": "in", "out_text": "digits.", "t": 87.08}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 87.636}
+{"dir": "in", "generationComplete": true, "t": 88.08}
+{"dir": "in", "prompt_tokens": 1850, "by_modality": {"TEXT": 892, "AUDIO": 85, "IMAGE": 595}, "turnComplete": true, "t": 88.081}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 88.636}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 89.654}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 90.67}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 91.669}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 92.668}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "6f139efb9b78", "t": 93.696}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "scan", "t": 93.74}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "6f139efb9b78", "t": 93.803}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "6f139efb9b78", "t": 93.868}
+{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 4}}], "t": 94.2}
+{"dir": "in", "generationComplete": true, "t": 94.201}
+{"dir": "in", "prompt_tokens": 1897, "by_modality": {"TEXT": 897, "AUDIO": 115, "IMAGE": 595}, "turnComplete": true, "t": 94.201}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "4 is recorded. Stop calling report_digit and say the confirmation now.", "t": 94.202}
+{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 94.202}
+{"dir": "in", "out_text": "Two ", "audio_b64_chars": 11520, "t": 94.831}
+{"dir": "in", "audio_b64_chars": 12800, "t": 94.835}
+{"dir": "in", "audio_b64_chars": 7680, "t": 94.837}
+{"dir": "in", "audio_b64_chars": 20480, "t": 94.844}
+{"dir": "in", "audio_b64_chars": 5120, "t": 94.853}
+{"dir": "in", "out_text": "digits.", "t": 94.853}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "6f139efb9b78", "t": 95.655}
+{"dir": "in", "generationComplete": true, "t": 95.729}
+{"dir": "in", "prompt_tokens": 2025, "by_modality": {"TEXT": 920, "AUDIO": 115, "IMAGE": 658}, "turnComplete": true, "t": 95.731}
+{"dir": "session", "event": "open", "force_video": null, "force_text": null, "t": 97.037}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "Initialize now. Say exactly \"Ready.\" and nothing else.", "t": 97.038}
+{"dir": "in", "out_text": "Ready.", "audio_b64_chars": 15360, "t": 97.582}
+{"dir": "in", "audio_b64_chars": 7680, "t": 97.586}
+{"dir": "in", "audio_b64_chars": 7680, "t": 97.591}
+{"dir": "in", "audio_b64_chars": 15360, "t": 97.612}
+{"dir": "in", "audio_b64_chars": 15360, "t": 97.66}
+{"dir": "in", "audio_b64_chars": 5120, "t": 97.674}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 97.785}
+{"dir": "in", "generationComplete": true, "t": 98.626}
+{"dir": "in", "prompt_tokens": 867, "by_modality": {"TEXT": 792}, "turnComplete": true, "t": 98.628}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 98.837}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 99.869}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 100.8}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 101.802}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 102.803}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 103.818}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 104.817}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 105.817}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 106.834}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 107.836}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 108.835}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 109.836}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 110.851}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "scan", "t": 110.939}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 110.952}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 111.07}
+{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 1}}], "t": 111.517}
+{"dir": "in", "generationComplete": true, "t": 111.518}
+{"dir": "in", "prompt_tokens": 1193, "by_modality": {"TEXT": 795, "AUDIO": 26, "IMAGE": 266}, "turnComplete": true, "t": 111.518}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "1 is recorded. Stop calling report_digit and say the confirmation now.", "t": 111.519}
+{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 111.519}
+{"dir": "in", "out_text": "One ", "audio_b64_chars": 10240, "t": 111.986}
+{"dir": "in", "audio_b64_chars": 10240, "t": 111.988}
+{"dir": "in", "audio_b64_chars": 15360, "t": 112.026}
+{"dir": "in", "audio_b64_chars": 15360, "t": 112.058}
+{"dir": "in", "audio_b64_chars": 20480, "t": 112.109}
+{"dir": "in", "out_text": "digit.", "audio_b64_chars": 10240, "t": 112.161}
+{"dir": "in", "audio_b64_chars": 7680, "t": 112.265}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 112.853}
+{"dir": "in", "generationComplete": true, "t": 113.384}
+{"dir": "in", "prompt_tokens": 1349, "by_modality": {"TEXT": 825, "AUDIO": 26, "IMAGE": 329}, "turnComplete": true, "t": 113.385}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 113.868}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 114.869}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 115.869}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 116.885}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "fc479408424d", "t": 117.885}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "scan", "t": 118.646}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 118.652}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 118.771}
+{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 4}}], "t": 119.045}
+{"dir": "in", "generationComplete": true, "t": 119.045}
+{"dir": "in", "prompt_tokens": 1403, "by_modality": {"TEXT": 830, "AUDIO": 61, "IMAGE": 329}, "turnComplete": true, "t": 119.046}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "4 is recorded. Stop calling report_digit and say the confirmation now.", "t": 119.046}
+{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 119.047}
+{"dir": "in", "out_text": "Four ", "audio_b64_chars": 7680, "t": 119.514}
+{"dir": "in", "audio_b64_chars": 7680, "t": 119.517}
+{"dir": "in", "audio_b64_chars": 20480, "t": 119.566}
+{"dir": "in", "audio_b64_chars": 15360, "t": 119.588}
+{"dir": "in", "audio_b64_chars": 7680, "t": 119.601}
+{"dir": "in", "audio_b64_chars": 7680, "t": 119.617}
+{"dir": "in", "out_text": "digits.", "audio_b64_chars": 10240, "t": 119.676}
+{"dir": "in", "audio_b64_chars": 2560, "t": 119.714}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 119.887}
+{"dir": "in", "generationComplete": true, "t": 120.754}
+{"dir": "in", "prompt_tokens": 1734, "by_modality": {"TEXT": 853, "AUDIO": 61, "IMAGE": 595}, "turnComplete": true, "t": 120.755}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 120.903}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 121.906}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 122.921}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 123.917}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "b5d3e2c842c9", "t": 124.919}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "6f139efb9b78", "t": 125.92}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "scan", "t": 126.347}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "6f139efb9b78", "t": 126.37}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "6f139efb9b78", "t": 126.487}
+{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 2}}], "t": 126.974}
+{"dir": "in", "generationComplete": true, "t": 126.976}
+{"dir": "in", "prompt_tokens": 1888, "by_modality": {"TEXT": 865, "AUDIO": 95, "IMAGE": 658}, "turnComplete": true, "t": 126.976}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "2 is recorded. Stop calling report_digit and say the confirmation now.", "t": 126.977}
+{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 126.978}
+{"dir": "in", "out_text": "Two ", "audio_b64_chars": 15360, "t": 127.548}
+{"dir": "in", "audio_b64_chars": 12800, "t": 127.551}
+{"dir": "in", "audio_b64_chars": 17920, "t": 127.561}
+{"dir": "in", "audio_b64_chars": 12800, "t": 127.563}
+{"dir": "in", "audio_b64_chars": 12800, "t": 127.565}
+{"dir": "in", "out_text": "digits.", "audio_b64_chars": 7680, "t": 127.664}
+{"dir": "in", "audio_b64_chars": 12800, "t": 127.787}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "6f139efb9b78", "t": 127.921}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "6f139efb9b78", "t": 128.934}
+{"dir": "in", "generationComplete": true, "t": 128.989}
+{"dir": "in", "prompt_tokens": 1933, "by_modality": {"TEXT": 888, "AUDIO": 95, "IMAGE": 658}, "turnComplete": true, "t": 128.99}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "6f139efb9b78", "t": 129.935}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "6f139efb9b78", "t": 130.945}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "6f139efb9b78", "t": 131.952}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "6f139efb9b78", "t": 132.954}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 133.963}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "scan", "t": 134.047}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 134.073}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 134.186}
+{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 1}}], "t": 134.559}
+{"dir": "in", "generationComplete": true, "t": 134.56}
+{"dir": "in", "prompt_tokens": 2006, "by_modality": {"TEXT": 900, "AUDIO": 131, "IMAGE": 658}, "turnComplete": true, "t": 134.561}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "1 is recorded. Stop calling report_digit and say the confirmation now.", "t": 134.562}
+{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 134.563}
+{"dir": "in", "out_text": "Five ", "audio_b64_chars": 4, "t": 135.052}
+{"dir": "in", "audio_b64_chars": 11520, "t": 135.054}
+{"dir": "in", "audio_b64_chars": 7680, "t": 135.055}
+{"dir": "in", "audio_b64_chars": 12800, "t": 135.07}
+{"dir": "in", "audio_b64_chars": 10240, "t": 135.087}
+{"dir": "in", "audio_b64_chars": 15360, "t": 135.139}
+{"dir": "in", "out_text": "digits.", "audio_b64_chars": 10240, "t": 135.21}
+{"dir": "in", "audio_b64_chars": 10240, "t": 135.212}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 135.973}
+{"dir": "in", "generationComplete": true, "t": 136.271}
+{"dir": "in", "prompt_tokens": 2364, "by_modality": {"TEXT": 930, "AUDIO": 131, "IMAGE": 924}, "turnComplete": true, "t": 136.272}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 136.972}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 137.985}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 138.995}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 139.985}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 141.018}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 142.318}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 143.169}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 144.105}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 145.685}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 146.034}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 147.023}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 148.275}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 149.042}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 150.222}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 151.051}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 152.069}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 153.053}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 154.101}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 155.132}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 156.087}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 157.724}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 159.726}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 161.724}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "5f3893298470", "t": 163.721}

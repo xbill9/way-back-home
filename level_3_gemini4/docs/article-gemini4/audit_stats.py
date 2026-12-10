@@ -12,13 +12,14 @@ import pathlib
 import statistics
 import sys
 
+import fastapi
 import google.adk
 import google.genai
 from scipy.stats import binomtest, fisher_exact
 
 E = pathlib.Path(sys.argv[1])
 OUT = pathlib.Path(sys.argv[2])
-ENV = f"google-adk {google.adk.__version__}, google-genai {google.genai.__version__}"
+ENV = f"google-adk {google.adk.__version__}, google-genai {google.genai.__version__}, fastapi {fastapi.__version__}"
 SRC = "devto-gemini4-live-adk216.md"
 
 
@@ -107,9 +108,9 @@ rec(
 
 # 3. True medians and slowest scans
 for name, med, mx in [
-    ("patched", 0.67, 0.92),
-    ("stock", 0.38, 0.51),
-    ("gemini-3.1-flash-live", 0.59, 0.72),
+    ("patched", 0.64, 0.78),
+    ("stock", 0.34, 0.44),
+    ("gemini-3.1-flash-live", 0.56, 0.68),
 ]:
     lat = latencies(results(name))
     rec(
@@ -122,14 +123,14 @@ for name, med, mx in [
 lat = latencies(results("thinking-high"))
 rec(
     "latency_thinking_high",
-    "HIGH thinking: median 2.40 s",
-    2.40,
+    "HIGH thinking: median 2.28 s",
+    2.28,
     round(statistics.median(lat), 2),
     f"true median of {len(lat)} latencies in thinking-high.json",
 )
 
 # 4. One call per scan, and BLOCKING repeats
-for name, total in [("patched", 10), ("blocking", 22), ("gemini-3.1-flash-live", 10)]:
+for name, total in [("patched", 10), ("blocking", 25), ("gemini-3.1-flash-live", 10)]:
     rec(
         f"calls_{name}",
         f"{name}: {total} tool calls for 10 scans",
@@ -149,7 +150,7 @@ rec(
 )
 
 # 6. Frame-to-scan gap
-for gap, k in [("0.05", 0), ("0.2", 10), ("0.4", 10), ("0.7", 10), ("1.0", 10)]:
+for gap, k in [("0.05", 2), ("0.2", 10), ("0.4", 10), ("0.7", 10), ("1.0", 10)]:
     h = hits(results(f"gap-{gap}"))
     rec(f"gap_{gap}", f"gap {gap} s: {k}/10", k, sum(h), f"gap-{gap}.json")
 prev = [
@@ -159,8 +160,8 @@ prev = [
 ]
 rec(
     "gap_0.05_previous",
-    "at 0.05 s, 7 misses reported the previous hand",
-    7,
+    "at 0.05 s, 6 misses reported the previous hand",
+    6,
     len(prev),
     "digits run 1..5 then 1..5, so the previous hand is expected-1 (5 before 1)",
 )
@@ -182,15 +183,15 @@ plain_miss = sum(r["outcome"] != "hit" for r in plain_first)
 new_miss = sum(r["outcome"] != "hit" for r in new_first)
 rec(
     "first_scan_plain",
-    "bare 'scan' after a held hand: 17/24 first scans",
-    {"k": 17, "n": 24},
+    "bare 'scan' after a held hand: 18/24 first scans",
+    {"k": 18, "n": 24},
     {"k": len(plain_first) - plain_miss, "n": len(plain_first)},
     "first-scan-gap-0.5.json + first-scan-gap-2.0.json",
 )
 rec(
     "first_scan_plain_primed",
-    "every first-scan miss named the held hand (7 of 7)",
-    7,
+    "every first-scan miss named the held hand (6 of 6)",
+    6,
     sum(r["outcome"] == "wrong" and r["reported"] == 1 for r in plain_first),
     "primed digit is 1",
 )
@@ -210,8 +211,8 @@ rec(
 )
 rec(
     "fisher_first_scan",
-    "36/36 against 17/24, two-sided Fisher p = 0.0009",
-    0.0009,
+    "36/36 against 18/24, two-sided Fisher p = 0.0027",
+    0.0027,
     round(
         fisher_exact(
             [

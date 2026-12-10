@@ -1,23 +1,23 @@
-# 2026-12-10T12:19:06-05:00 label=stock rounds=2 scan: defaults env: SCAN_STIMULUS= ADK_PATCHES=0
+# 2026-12-10T14:23:19-05:00 label=stock rounds=2 scan: defaults env: SCAN_STIMULUS= ADK_PATCHES=0
 # google-adk==2.16.0 imported from /home/xbill/.pyenv/versions/3.14.7/lib/python3.14/site-packages/google/adk
 # google-genai==3.9.0
-# fastapi==0.166.0
+# fastapi==0.167.0
 # uvicorn==0.56.0
 # websockets==17.4
-  custom              digit 1: WRONG    reported=0 latency=0.35s  speech=""
-  custom              digit 2: WRONG    reported=5 latency=0.33s  speech="five digits."
-  custom              digit 3: WRONG    reported=0 latency=0.4s   speech=""
+  custom              digit 1: WRONG    reported=0 latency=0.34s  speech=""
+  custom              digit 2: WRONG    reported=0 latency=0.33s  speech=""
+  custom              digit 3: WRONG    reported=0 latency=0.31s  speech=""
+  custom              digit 4: WRONG    reported=0 latency=0.35s  speech=""
+  custom              digit 5: WRONG    reported=0 latency=0.34s  speech=""
+  custom              digit 1: WRONG    reported=0 latency=0.44s  speech=""
+  custom              digit 2: WRONG    reported=3 latency=0.33s  speech="three digits."
+  custom              digit 3: WRONG    reported=0 latency=0.35s  speech=""
   custom              digit 4: WRONG    reported=0 latency=0.36s  speech=""
-  custom              digit 5: WRONG    reported=0 latency=0.45s  speech=""
-  custom              digit 1: WRONG    reported=0 latency=0.51s  speech=""
-  custom              digit 2: WRONG    reported=0 latency=0.36s  speech=""
-  custom              digit 3: WRONG    reported=0 latency=0.42s  speech=""
-  custom              digit 4: WRONG    reported=0 latency=0.42s  speech=""
-  custom              digit 5: WRONG    reported=0 latency=0.32s  speech=""
+  custom              digit 5: WRONG    reported=0 latency=0.33s  speech=""
 
 condition               hits     p50    p90         up      down  outcome
 --------------------------------------------------------------------------------------
-custom               0/10 ..........   0.40s  0.51s   129.4kb    6.4kb  10 wrong
+custom               0/10 ..........   0.34s  0.44s   129.4kb    7.4kb  10 wrong
 
-mean uplink 129.4 kbit/s, downlink 6.4 kbit/s; video frame 16183 bytes at 1.0 FPS
+mean uplink 129.4 kbit/s, downlink 7.4 kbit/s; video frame 16183 bytes at 1.0 FPS
 wrote docs/article-gemini4/evidence/stock.json

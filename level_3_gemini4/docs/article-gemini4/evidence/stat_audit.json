@@ -1,5 +1,5 @@
 {
-  "env": "google-adk 2.16.0, google-genai 3.9.0",
+  "env": "google-adk 2.16.0, google-genai 3.9.0, fastapi 0.167.0",
   "claims": [
     {
       "id": "acc_patched",
@@ -93,15 +93,15 @@
     },
     {
       "id": "latency_patched",
-      "statement": "patched: median 0.67 s, slowest 0.92 s",
+      "statement": "patched: median 0.64 s, slowest 0.78 s",
       "paper_value": {
-        "median": 0.67,
-        "max": 0.92
+        "median": 0.64,
+        "max": 0.78
       },
       "paper_source": "devto-gemini4-live-adk216.md",
       "computed": {
-        "median": 0.67,
-        "max": 0.92
+        "median": 0.64,
+        "max": 0.78
       },
       "verdict": "VERIFIED",
       "reason": "true median of 10 latencies in patched.json",
@@ -109,15 +109,15 @@
     },
     {
       "id": "latency_stock",
-      "statement": "stock: median 0.38 s, slowest 0.51 s",
+      "statement": "stock: median 0.34 s, slowest 0.44 s",
       "paper_value": {
-        "median": 0.38,
-        "max": 0.51
+        "median": 0.34,
+        "max": 0.44
       },
       "paper_source": "devto-gemini4-live-adk216.md",
       "computed": {
-        "median": 0.38,
-        "max": 0.51
+        "median": 0.34,
+        "max": 0.44
       },
       "verdict": "VERIFIED",
       "reason": "true median of 10 latencies in stock.json",
@@ -125,15 +125,15 @@
     },
     {
       "id": "latency_gemini-3.1-flash-live",
-      "statement": "gemini-3.1-flash-live: median 0.59 s, slowest 0.72 s",
+      "statement": "gemini-3.1-flash-live: median 0.56 s, slowest 0.68 s",
       "paper_value": {
-        "median": 0.59,
-        "max": 0.72
+        "median": 0.56,
+        "max": 0.68
       },
       "paper_source": "devto-gemini4-live-adk216.md",
       "computed": {
-        "median": 0.59,
-        "max": 0.72
+        "median": 0.56,
+        "max": 0.68
       },
       "verdict": "VERIFIED",
       "reason": "true median of 10 latencies in gemini-3.1-flash-live.json",
@@ -141,10 +141,10 @@
     },
     {
       "id": "latency_thinking_high",
-      "statement": "HIGH thinking: median 2.40 s",
-      "paper_value": 2.4,
+      "statement": "HIGH thinking: median 2.28 s",
+      "paper_value": 2.28,
       "paper_source": "devto-gemini4-live-adk216.md",
-      "computed": 2.4,
+      "computed": 2.28,
       "verdict": "VERIFIED",
       "reason": "true median of 5 latencies in thinking-high.json",
       "conclusion": "HOLDS"
@@ -161,10 +161,10 @@
     },
     {
       "id": "calls_blocking",
-      "statement": "blocking: 22 tool calls for 10 scans",
-      "paper_value": 22,
+      "statement": "blocking: 25 tool calls for 10 scans",
+      "paper_value": 25,
       "paper_source": "devto-gemini4-live-adk216.md",
-      "computed": 22,
+      "computed": 25,
       "verdict": "VERIFIED",
       "reason": "blocking.json",
       "conclusion": "HOLDS"
@@ -197,10 +197,10 @@
     },
     {
       "id": "gap_0.05",
-      "statement": "gap 0.05 s: 0/10",
-      "paper_value": 0,
+      "statement": "gap 0.05 s: 2/10",
+      "paper_value": 2,
       "paper_source": "devto-gemini4-live-adk216.md",
-      "computed": 0,
+      "computed": 2,
       "verdict": "VERIFIED",
       "reason": "gap-0.05.json",
       "conclusion": "HOLDS"
@@ -247,24 +247,24 @@
     },
     {
       "id": "gap_0.05_previous",
-      "statement": "at 0.05 s, 7 misses reported the previous hand",
-      "paper_value": 7,
+      "statement": "at 0.05 s, 6 misses reported the previous hand",
+      "paper_value": 6,
       "paper_source": "devto-gemini4-live-adk216.md",
-      "computed": 7,
+      "computed": 6,
       "verdict": "VERIFIED",
       "reason": "digits run 1..5 then 1..5, so the previous hand is expected-1 (5 before 1)",
       "conclusion": "HOLDS"
     },
     {
       "id": "first_scan_plain",
-      "statement": "bare 'scan' after a held hand: 17/24 first scans",
+      "statement": "bare 'scan' after a held hand: 18/24 first scans",
       "paper_value": {
-        "k": 17,
+        "k": 18,
         "n": 24
       },
       "paper_source": "devto-gemini4-live-adk216.md",
       "computed": {
-        "k": 17,
+        "k": 18,
         "n": 24
       },
       "verdict": "VERIFIED",
@@ -273,10 +273,10 @@
     },
     {
       "id": "first_scan_plain_primed",
-      "statement": "every first-scan miss named the held hand (7 of 7)",
-      "paper_value": 7,
+      "statement": "every first-scan miss named the held hand (6 of 6)",
+      "paper_value": 6,
       "paper_source": "devto-gemini4-live-adk216.md",
-      "computed": 7,
+      "computed": 6,
       "verdict": "VERIFIED",
       "reason": "primed digit is 1",
       "conclusion": "HOLDS"
@@ -315,10 +315,10 @@
     },
     {
       "id": "fisher_first_scan",
-      "statement": "36/36 against 17/24, two-sided Fisher p = 0.0009",
-      "paper_value": 0.0009,
+      "statement": "36/36 against 18/24, two-sided Fisher p = 0.0027",
+      "paper_value": 0.0027,
       "paper_source": "devto-gemini4-live-adk216.md",
-      "computed": 0.0009,
+      "computed": 0.0027,
       "verdict": "VERIFIED",
       "reason": "independent sessions, misses vs hits",
       "conclusion": "HOLDS"

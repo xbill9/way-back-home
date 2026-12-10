@@ -1,4 +1,4 @@
-# 2026-12-10T13:34:58-05:00 revision biometric-scout-gemini4-00001-5p2 (google-adk 2.16.0, google-genai 3.9.0; client SCAN_SETTLE_MS=500): --rounds 2
+# 2026-12-10T13:34:58-05:00 revision biometric-scout-gemini4-00001-5p2 (google-adk 2.16.0, google-genai 3.9.0, fastapi 0.167.0 (image build, cloud-run-deploy-3.txt); client SCAN_SETTLE_MS=500): --rounds 2
   custom              digit 1: OK       reported=1 latency=0.52s  speech="one digit."
   custom              digit 2: OK       reported=2 latency=0.45s  speech="two digits."
   custom              digit 3: OK       reported=3 latency=0.44s  speech="three digits."

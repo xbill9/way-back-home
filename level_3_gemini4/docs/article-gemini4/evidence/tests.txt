@@ -1,5 +1,5 @@
-# 2026-12-10 google-adk 2.16.0, google-genai 3.9.0
+# 2026-12-10 google-adk 2.16.0, google-genai 3.9.0, fastapi 0.167.0
 $ python3 -m pytest -q
-77 passed, 13 warnings, 15 subtests passed in 0.69s
+77 passed, 13 warnings, 15 subtests passed in 1.10s
 $ python3 -W error::DeprecationWarning -m pytest -q -p no:langsmith_plugin -p no:asyncio
-77 passed, 15 subtests passed in 0.77s
+77 passed, 15 subtests passed in 1.43s

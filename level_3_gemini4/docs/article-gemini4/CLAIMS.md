@@ -6,4 +6,5 @@ statistic into `evidence/stat_audit.json`.
 
 ## ENV
 - google-genai 3.9.0
+- fastapi 0.167.0
 - google-adk 2.16.0, 2.16.1, 2.6.3

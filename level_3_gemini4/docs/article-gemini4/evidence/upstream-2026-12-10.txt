@@ -21,3 +21,9 @@ v2.16.1 2026-12-09T18:38:31Z
 2cd85304c7 fix(tools): reload rotated mTLS client certs in GoogleApiToolset
 7296be4605 fix(tools): reload mTLS cert and service account token on 401
 cac3311a4e chore(release/candidate): release 2.16.1 (#8578)
+
+# 2026-12-10T14:36:15-05:00 why 2.16.1 is not on PyPI (gh api, pypi.org JSON)
+release-publish.yml run for release/v2.16.1: 2026-12-09T19:18:20Z, jobs release-checks + publish both success
+publish job: twine upload --skip-existing to https://us-python.pkg.dev/oss-exit-gate-prod/adk-python--pypi (google_adk-2.16.1 wheel + sdist uploaded)
+pypi.org/pypi/google-adk/2.16.1/json: 404; simple index 2.16.x: ['2.16.0']
+earlier releases, publish run -> PyPI upload: 2.15.0 23:44 -> 00:30 (+46 min), 2.15.1 01:40 -> 01:45, 2.16.0 22:52 -> 23:00

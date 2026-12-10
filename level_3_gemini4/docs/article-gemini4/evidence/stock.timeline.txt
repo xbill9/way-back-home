@@ -1,21 +1,21 @@
-# 2026-12-10T13:32:54-05:00 python3 scripts/wire_timeline.py docs/article-gemini4/evidence/stock.wire.jsonl --scans-only  (run: stock.txt, google-adk 2.16.0, google-genai 3.9.0)
-    9.04  out  SCAN #1 via client_content turn_complete=True; frames since last scan: 1 1 1 1 1
-    9.38  in   TOOL report_digit({"count": 0})  (IMAGE tokens in the last usage report: 0)
-   18.05  out  SCAN #2 via client_content turn_complete=True; frames since last scan: 1 1 1 1 2 2 2 2 2
-   18.37  in   TOOL report_digit({"count": 5})  (IMAGE tokens in the last usage report: 0)
-   27.05  out  SCAN #3 via client_content turn_complete=True; frames since last scan: 2 2 2 2 3 3 3 3 3
-   27.44  in   TOOL report_digit({"count": 0})  (IMAGE tokens in the last usage report: 0)
-   36.05  out  SCAN #4 via client_content turn_complete=True; frames since last scan: 3 3 3 3 4 4 4 4 4
-   36.41  in   TOOL report_digit({"count": 0})  (IMAGE tokens in the last usage report: 0)
-   45.05  out  SCAN #5 via client_content turn_complete=True; frames since last scan: 4 4 4 4 5 5 5 5 5
-   45.50  in   TOOL report_digit({"count": 0})  (IMAGE tokens in the last usage report: 0)
-   54.05  out  SCAN #6 via client_content turn_complete=True; frames since last scan: 5 5 5 5 1 1 1 1 1
-   54.56  in   TOOL report_digit({"count": 0})  (IMAGE tokens in the last usage report: 0)
-   63.05  out  SCAN #7 via client_content turn_complete=True; frames since last scan: 1 1 1 1 2 2 2 2 2
-   63.41  in   TOOL report_digit({"count": 0})  (IMAGE tokens in the last usage report: 0)
-   72.05  out  SCAN #8 via client_content turn_complete=True; frames since last scan: 2 2 2 2 3 3 3 3 3
-   72.47  in   TOOL report_digit({"count": 0})  (IMAGE tokens in the last usage report: 0)
-   81.06  out  SCAN #9 via client_content turn_complete=True; frames since last scan: 3 3 3 3 4 4 4 4 4
-   81.47  in   TOOL report_digit({"count": 0})  (IMAGE tokens in the last usage report: 0)
-   90.07  out  SCAN #10 via client_content turn_complete=True; frames since last scan: 4 4 4 4 5 5 5 5 5
-   90.38  in   TOOL report_digit({"count": 0})  (IMAGE tokens in the last usage report: 0)
+# 2026-12-10T15:37:42-05:00 python3 scripts/wire_timeline.py docs/article-gemini4/evidence/stock.wire.jsonl --scans-only  (run: stock.txt, google-adk 2.16.0, google-genai 3.9.0, fastapi 0.167.0)
+    9.72  out  SCAN #1 via client_content turn_complete=True; frames since last scan: 1 1 1 1 1
+   10.04  in   TOOL report_digit({"count": 0})  (IMAGE tokens in the last usage report: 0)
+   18.72  out  SCAN #2 via client_content turn_complete=True; frames since last scan: 1 1 1 1 2 2 2 2 2
+   19.04  in   TOOL report_digit({"count": 0})  (IMAGE tokens in the last usage report: 0)
+   27.71  out  SCAN #3 via client_content turn_complete=True; frames since last scan: 2 2 2 2 3 3 3 3 3
+   28.02  in   TOOL report_digit({"count": 0})  (IMAGE tokens in the last usage report: 0)
+   36.72  out  SCAN #4 via client_content turn_complete=True; frames since last scan: 3 3 3 3 4 4 4 4 4
+   37.06  in   TOOL report_digit({"count": 0})  (IMAGE tokens in the last usage report: 0)
+   45.72  out  SCAN #5 via client_content turn_complete=True; frames since last scan: 4 4 4 4 5 5 5 5 5
+   46.04  in   TOOL report_digit({"count": 0})  (IMAGE tokens in the last usage report: 0)
+   54.72  out  SCAN #6 via client_content turn_complete=True; frames since last scan: 5 5 5 5 1 1 1 1 1
+   55.16  in   TOOL report_digit({"count": 0})  (IMAGE tokens in the last usage report: 0)
+   63.72  out  SCAN #7 via client_content turn_complete=True; frames since last scan: 1 1 1 1 2 2 2 2 2
+   64.04  in   TOOL report_digit({"count": 3})  (IMAGE tokens in the last usage report: 0)
+   72.72  out  SCAN #8 via client_content turn_complete=True; frames since last scan: 2 2 2 2 3 3 3 3 3
+   73.06  in   TOOL report_digit({"count": 0})  (IMAGE tokens in the last usage report: 0)
+   81.72  out  SCAN #9 via client_content turn_complete=True; frames since last scan: 3 3 3 3 4 4 4 4 4
+   82.08  in   TOOL report_digit({"count": 0})  (IMAGE tokens in the last usage report: 0)
+   90.72  out  SCAN #10 via client_content turn_complete=True; frames since last scan: 4 4 4 4 5 5 5 5 5
+   91.06  in   TOOL report_digit({"count": 0})  (IMAGE tokens in the last usage report: 0)
