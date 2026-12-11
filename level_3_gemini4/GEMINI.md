@@ -182,11 +182,10 @@ Config fields, measured with one connect each on 2026-12-05:
 | tools, `BLOCKING` and `NON_BLOCKING` | accepted |
 | `speech_config` voice `Charon` | accepted |
 
-ADK (still at 2.16.0) selects the 3.x Live wire path by the `gemini-3.` prefix.
-`biometric_agent/adk_patches.py` rebinds that check to accept `gemini-4*-live`
-(Live Translate excluded), which replaced the earlier `Gemini4LiveGemini`
-subclass and also covers the affective-dialog/proactivity stripping in
-`flows/llm_flows/basic.py` that the subclass never reached.
+ADK selects the 3.x Live wire path by model name. ADK 2.16.0 required the
+`gemini-3.` prefix, and `biometric_agent/adk_patches.py` rebound the check to
+accept `gemini-4*-live`. ADK 2.16.1 accepts every Gemini 3.0-or-later Live name
+itself, so the patch was deleted on 2026-12-11; ADK 2.16.1 or later is required.
 
 ## Live audio EAP: walkie-talkie and clever-chatter (history)
 

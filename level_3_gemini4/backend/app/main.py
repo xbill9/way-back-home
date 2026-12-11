@@ -341,8 +341,8 @@ def send_text_stimulus(live_request_queue: LiveRequestQueue, text: str) -> None:
     """Send a text turn to the model.
 
     LiveRequestQueue.send_realtime() only accepts types.Blob; text has to go
-    through send_content(). For Gemini 3.x Live -- which includes Gemini 4
-    Live, via biometric_agent.adk_patches -- ADK routes a single-part text Content to
+    through send_content(). For Gemini 3.0-or-later Live -- Gemini 4
+    Live included, from ADK 2.16.1 -- ADK routes a single-part text Content to
     send_realtime_input(text=...) internally.
 
     That routing decides how the stimulus behaves. Realtime text respects VAD:
@@ -827,7 +827,7 @@ async def websocket_endpoint(
             # arrive after it. Nothing here reads turn_complete -- every event
             # is handled as it comes -- so the only requirement is that ADK
             # hands the call over immediately instead of buffering it until the
-            # next turn boundary. That is what biometric_agent.adk_patches guarantees.
+            # next turn boundary. ADK 2.16.1 does that for every Gemini 3.0-or-later Live model.
             #
             # The `interaction_status` field the EAP announced as the
             # definitive idle signal cannot be surfaced here yet: ADK rebuilds

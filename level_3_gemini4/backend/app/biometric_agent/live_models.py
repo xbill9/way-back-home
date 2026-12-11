@@ -17,9 +17,11 @@ Measured against the real endpoint on 2026-12-05 with a `~/gemini.key` key:
 
 That is walkie-talkie's rule set plus thinking, which walkie-talkie refused.
 
-ADK (2.16.0) decides how to speak the Live protocol from the model *name*:
-`_is_gemini_3_x_live()` means "starts with `gemini-3.` and contains `-live`",
-which `gemini-4-live` fails. `adk_patches` (imported below) fixes the check.
+ADK decides how to speak the Live protocol from the model *name*. On 2.16.0
+`_is_gemini_3_x_live()` meant "starts with `gemini-3.` and contains `-live`",
+which `gemini-4-live` fails, and a monkey patch (`adk_patches.py`) widened it.
+ADK 2.16.1 accepts every Gemini 3.0-or-later Live name itself, so the patch is
+gone; test_live_models.py fails on an ADK that still rejects `gemini-4-live`.
 """
 
 from __future__ import annotations
@@ -30,10 +32,7 @@ import sys
 from google.adk.models.google_llm import Gemini
 from google.genai import types
 
-from . import (
-    adk_patches,  # noqa: F401  -- applies the ADK patches on import
-    wire_trace,  # noqa: F401  -- diagnostic, inert unless WIRE_TRACE is set
-)
+from . import wire_trace  # noqa: F401  -- diagnostic, inert unless WIRE_TRACE is set
 
 GEMINI_4_LIVE = "models/gemini-4-live"
 DEFAULT_MODEL_ID = GEMINI_4_LIVE
@@ -115,9 +114,9 @@ def build_live_model(model_id: str) -> str | Gemini:
     """The value to hand to `Agent(model=...)`.
 
     Gemini 4 Live ids get a plain `Gemini` instance, because ADK's registry
-    does not resolve the `models/`-prefixed id (2.16.0: "Model
+    does not resolve the `models/`-prefixed id (2.16.0 and 2.16.1: "Model
     models/gemini-4-live not found"). Everything else stays a string, resolved
-    by ADK's registry as before. The wire behaviour comes from `adk_patches`.
+    by ADK's registry as before.
     """
     model_id = normalize_model_id(model_id)
     if is_gemini_4_live(model_id):
