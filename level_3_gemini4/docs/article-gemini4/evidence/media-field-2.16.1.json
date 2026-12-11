@@ -1,0 +1,141 @@
+[
+  {
+    "label": "custom",
+    "fps": 1.0,
+    "seconds": 90.0,
+    "trials": 10,
+    "hits": 0,
+    "wrong": 10,
+    "refused": 0,
+    "silent": 0,
+    "p50": 0.32,
+    "p90": 0.5,
+    "up_kbps": 129.4,
+    "video_kbps": 129.4,
+    "audio_kbps": 0.0,
+    "down_kbps": 3.5,
+    "avg_frame_bytes": 16183,
+    "results": [
+      {
+        "outcome": "wrong",
+        "reported": 0,
+        "latency": 0.28,
+        "calls": 1,
+        "speech": "",
+        "condition": "custom",
+        "round": 1,
+        "trial": 1,
+        "expected": 1,
+        "frames": 9
+      },
+      {
+        "outcome": "wrong",
+        "reported": 0,
+        "latency": 0.48,
+        "calls": 1,
+        "speech": "",
+        "condition": "custom",
+        "round": 1,
+        "trial": 2,
+        "expected": 2,
+        "frames": 9
+      },
+      {
+        "outcome": "wrong",
+        "reported": 0,
+        "latency": 0.37,
+        "calls": 1,
+        "speech": "",
+        "condition": "custom",
+        "round": 1,
+        "trial": 3,
+        "expected": 3,
+        "frames": 9
+      },
+      {
+        "outcome": "wrong",
+        "reported": 0,
+        "latency": 0.32,
+        "calls": 1,
+        "speech": "",
+        "condition": "custom",
+        "round": 1,
+        "trial": 4,
+        "expected": 4,
+        "frames": 9
+      },
+      {
+        "outcome": "wrong",
+        "reported": 0,
+        "latency": 0.3,
+        "calls": 1,
+        "speech": "",
+        "condition": "custom",
+        "round": 1,
+        "trial": 5,
+        "expected": 5,
+        "frames": 9
+      },
+      {
+        "outcome": "wrong",
+        "reported": 0,
+        "latency": 0.27,
+        "calls": 1,
+        "speech": "",
+        "condition": "custom",
+        "round": 2,
+        "trial": 6,
+        "expected": 1,
+        "frames": 9
+      },
+      {
+        "outcome": "wrong",
+        "reported": 0,
+        "latency": 0.31,
+        "calls": 1,
+        "speech": "",
+        "condition": "custom",
+        "round": 2,
+        "trial": 7,
+        "expected": 2,
+        "frames": 9
+      },
+      {
+        "outcome": "wrong",
+        "reported": 0,
+        "latency": 0.5,
+        "calls": 1,
+        "speech": "",
+        "condition": "custom",
+        "round": 2,
+        "trial": 8,
+        "expected": 3,
+        "frames": 9
+      },
+      {
+        "outcome": "wrong",
+        "reported": 0,
+        "latency": 0.37,
+        "calls": 1,
+        "speech": "",
+        "condition": "custom",
+        "round": 2,
+        "trial": 9,
+        "expected": 4,
+        "frames": 9
+      },
+      {
+        "outcome": "wrong",
+        "reported": 0,
+        "latency": 0.3,
+        "calls": 1,
+        "speech": "",
+        "condition": "custom",
+        "round": 2,
+        "trial": 10,
+        "expected": 5,
+        "frames": 9
+      }
+    ]
+  }
+]

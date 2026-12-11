@@ -1,23 +1,23 @@
-# 2026-12-10T14:31:19-05:00 label=blocking rounds=2 scan: defaults env: SCAN_STIMULUS= SCHEDULING=BLOCKING
-# google-adk==2.16.0 imported from /home/xbill/.pyenv/versions/3.14.7/lib/python3.14/site-packages/google/adk
+# 2026-12-11T12:18:49-05:00 label=blocking rounds=2 scan: defaults env: SCAN_STIMULUS= SCHEDULING=BLOCKING
+# google-adk==2.16.1 imported from /home/xbill/.pyenv/versions/3.14.7/lib/python3.14/site-packages/google/adk
 # google-genai==3.9.0
 # fastapi==0.167.0
 # uvicorn==0.56.0
-# websockets==15.0.1
-  custom              digit 1: OK       reported=1 latency=0.63s  speech="one digit."
-  custom              digit 2: OK       reported=2 latency=0.39s  speech="two digits."
-  custom              digit 3: OK       reported=3 latency=0.56s  speech="three digits."
-  custom              digit 4: OK       reported=4 latency=0.43s  speech="four digits."
-  custom              digit 5: OK       reported=5 latency=0.67s  speech="five digits."
-  custom              digit 1: OK       reported=1 latency=0.66s  speech="one digit."
-  custom              digit 2: OK       reported=2 latency=0.71s  speech="two digits."
-  custom              digit 3: OK       reported=3 latency=0.45s  speech="three digits."
-  custom              digit 4: OK       reported=4 latency=0.67s  speech="four digits. fourdigits."
-  custom              digit 5: OK       reported=5 latency=0.67s  speech="five digits."
+# websockets==17.4
+  custom              digit 1: OK       reported=1 latency=0.67s  speech="one digit."
+  custom              digit 2: OK       reported=2 latency=0.76s  speech="two digits."
+  custom              digit 3: OK       reported=3 latency=0.61s  speech="three digits."
+  custom              digit 4: OK       reported=4 latency=0.56s  speech="four digits."
+  custom              digit 5: OK       reported=5 latency=0.65s  speech="five digits."
+  custom              digit 1: OK       reported=1 latency=0.42s  speech="one digit."
+  custom              digit 2: OK       reported=2 latency=0.63s  speech="two digits."
+  custom              digit 3: OK       reported=3 latency=0.72s  speech=""
+  custom              digit 4: OK       reported=4 latency=0.7s   speech="three digits. four digits."
+  custom              digit 5: OK       reported=5 latency=0.68s  speech="five digits."
 
 condition               hits     p50    p90         up      down  outcome
 --------------------------------------------------------------------------------------
-custom               10/10 ##########   0.66s  0.71s   129.4kb   40.7kb  clean
+custom               10/10 ##########   0.67s  0.76s   129.4kb   65.2kb  clean
 
-mean uplink 129.4 kbit/s, downlink 40.7 kbit/s; video frame 16183 bytes at 1.0 FPS
+mean uplink 129.4 kbit/s, downlink 65.2 kbit/s; video frame 16183 bytes at 1.0 FPS
 wrote docs/article-gemini4/evidence/blocking.json

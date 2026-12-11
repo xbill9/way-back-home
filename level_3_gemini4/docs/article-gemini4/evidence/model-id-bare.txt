@@ -1,0 +1,21 @@
+# 2026-12-11T13:02:31-05:00 model id test 'bare' (copy of the backend at 94cf930 with live_models.py: bare gemini-4-live string handed to Agent)
+# agent model='gemini-4-live'; google-adk==2.16.1 google-genai==3.9.0 fastapi==0.167.0 websockets==17.4
+  custom              digit 1: OK       reported=1 latency=0.4s   speech="one digit."
+  custom              digit 2: OK       reported=2 latency=0.41s  speech="two digits."
+  custom              digit 3: OK       reported=3 latency=0.53s  speech="three digits."
+  custom              digit 4: OK       reported=4 latency=0.68s  speech="four digits."
+  custom              digit 5: OK       reported=5 latency=0.7s   speech=""
+  custom              digit 1: OK       reported=1 latency=0.65s  speech="five  one digit."
+  custom              digit 2: OK       reported=2 latency=0.68s  speech="two digits."
+  custom              digit 3: OK       reported=3 latency=0.67s  speech="three digits."
+  custom              digit 4: OK       reported=4 latency=0.67s  speech="four digits."
+  custom              digit 5: OK       reported=5 latency=0.72s  speech="five digits."
+
+condition               hits     p50    p90         up      down  outcome
+--------------------------------------------------------------------------------------
+custom               10/10 ##########   0.67s  0.72s   129.4kb   32.8kb  clean
+
+mean uplink 129.4 kbit/s, downlink 32.8 kbit/s; video frame 16183 bytes at 1.0 FPS
+wrote /home/xbill/way-back-home/level_3_gemini4/docs/article-gemini4/evidence/model-id-bare.json
+# setup message model field: 
+# IMAGE tokens at end: "IMAGE": 1645

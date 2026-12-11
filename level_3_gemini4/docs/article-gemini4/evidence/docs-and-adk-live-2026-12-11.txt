@@ -1,0 +1,20 @@
+# 2026-12-11T12:59:37-05:00 documentation read for the mediaChunks and ADK-approaches sections (summaries; short quotes marked)
+aistudio.google.com/api-reference/live, BidiGenerateContentRealtimeInput.mediaChunks: Blob list, 'Inlined bytes data for media input'; only the first chunk is used; quote: "DEPRECATED: Use one of `audio`, `video`, or `text` instead." audio/video/text are the realtime input streams; none of them deprecated.
+docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/live-api, BidiGenerateContentRealtimeInput: media_chunks[] listed with no deprecation note.
+aistudio.google.com/docs/live-api/capabilities, Sending video: example uses send_realtime_input(video=types.Blob(...)), max 1 frame per second.
+aistudio.google.com/docs/models/gemini-4-live: migration from gemini-3.8-live is changing the model string to gemini-4-live; new: Proactive Video (proactive_video=True in proactivity config), send_context_update for mid-session instruction/tool updates.
+adk.dev/live/models: native audio models table lists Gemini 2.5 Flash Live, Gemini 3.1 Flash Live, Gemini 3.8 Live, Gemini 3.8 Live Extended Thinking; gemini-4-live not listed.
+adk.dev/live/architectures: two voice architectures under Runner.run_live(): speech-to-speech (native audio Live model, video input supported) and Cascade (CascadeLive: STT + text LLM + TTS, video input not supported, Python experimental).
+adk.dev/live: compares raw google-genai Live API (manual tool execution, reconnection, events) with ADK (automatic tool execution, session resumption, LiveRequestQueue + run_live()).
+adk.dev/live/configuration: StreamingMode.BIDI is not read by run_live(); calling run_live() selects the Live API.
+# google-genai 3.9.0 source
+LiveSendRealtimeInputParameters.media: 'Realtime input to send to the session.' (no deprecation); docstring example of send_realtime_input uses media= for an image and for audio
+ProactivityConfig fields: ['proactive_audio', 'proactive_video']
+# ADK source, 2.16.0 (PyPI wheel, --target build) vs 2.16.1 (PyPI, installed)
+2.16.0 flows/llm_flows/basic.py:  llm_request.live_connect_config.proactivity = (  None if is_gemini_3_x else run_config.proactivity  ) 
+2.16.1 flows/llm_flows/basic.py lines 163-175: proactivity passed as-is for non-3.x; for _is_gemini_4_or_newer_live models proactive_audio is set to None and the rest kept; other 3.x models get None
+2.16.0 has _is_gemini_4_or_newer_live: 0 occurrences; 2.16.1: 1
+2.16.1 models/gemini_llm_connection.py GeminiLlmConnection.send_context_update(system_instruction, tools): raises RuntimeError unless _is_gemini_3_x_live, then calls google-genai's session.send_context_update; calls to a connection's send_context_update elsewhere in google/adk: 0 (LiveRequestQueue has no method for it)
+2.16.1 google.adk.live exports: ['AgentSpokenOutput', 'AudioChunk', 'CascadeLive', 'EgressEvent', 'GeminiSTT', 'GeminiTTS', 'IngressEvent', 'LiveEgress', 'LiveIngress', 'LiveRequest', 'LiveRequestQueue', 'PartialTranscript', 'UserSpeechStarted', 'UserTurnFinished', 'annotations', 'live_request_queue']
+2.16.1 cli/api_server.py: @app.websocket("/run_live") present: 1
+2.16.1 LlmAgent.DEFAULT_LIVE_MODEL: gemini-live-2.5-flash-native-audio

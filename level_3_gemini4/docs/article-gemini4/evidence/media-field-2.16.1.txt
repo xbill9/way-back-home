@@ -1,0 +1,23 @@
+# 2026-12-11T13:28:51-05:00 label=media-field-2.16.1 rounds=2 scan: defaults env: SCAN_STIMULUS= WIRE_FORCE_VIDEO=media
+# google-adk==2.16.1 imported from /home/xbill/.pyenv/versions/3.14.7/lib/python3.14/site-packages/google/adk
+# google-genai==3.9.0
+# fastapi==0.167.0
+# uvicorn==0.56.0
+# websockets==17.4
+  custom              digit 1: WRONG    reported=0 latency=0.28s  speech=""
+  custom              digit 2: WRONG    reported=0 latency=0.48s  speech=""
+  custom              digit 3: WRONG    reported=0 latency=0.37s  speech=""
+  custom              digit 4: WRONG    reported=0 latency=0.32s  speech=""
+  custom              digit 5: WRONG    reported=0 latency=0.3s   speech=""
+  custom              digit 1: WRONG    reported=0 latency=0.27s  speech=""
+  custom              digit 2: WRONG    reported=0 latency=0.31s  speech=""
+  custom              digit 3: WRONG    reported=0 latency=0.5s   speech=""
+  custom              digit 4: WRONG    reported=0 latency=0.37s  speech=""
+  custom              digit 5: WRONG    reported=0 latency=0.3s   speech=""
+
+condition               hits     p50    p90         up      down  outcome
+--------------------------------------------------------------------------------------
+custom               0/10 ..........   0.32s  0.50s   129.4kb    3.5kb  10 wrong
+
+mean uplink 129.4 kbit/s, downlink 3.5 kbit/s; video frame 16183 bytes at 1.0 FPS
+wrote docs/article-gemini4/evidence/media-field-2.16.1.json

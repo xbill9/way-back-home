@@ -1,38 +1,38 @@
-# 2026-12-10T13:36:33-05:00 revision biometric-scout-gemini4-00001-5p2 (google-adk 2.16.0, google-genai 3.9.0, fastapi 0.167.0 (image build, cloud-run-deploy-3.txt); client SCAN_SETTLE_MS=500): --lang es-ES --prime 1:12 --digits 4,2,5,3 --hold 7 --stimulus-delay 0.5 --sessions 6
-  custom#1            digit 4: OK       reported=4 latency=0.41s  speech="cuatro dígitos."
-  custom#1            digit 2: OK       reported=2 latency=0.65s  speech="dos dígitos."
-  custom#1            digit 5: OK       reported=5 latency=0.96s  speech="cinco dígitos."
-  custom#1            digit 3: OK       reported=3 latency=0.63s  speech="tres dígitos."
-  custom#2            digit 4: WRONG    reported=1 latency=0.48s  speech="un dígito."
-  custom#2            digit 2: OK       reported=2 latency=0.67s  speech="dos dígitos."
+# 2026-12-11T13:42:18-05:00 revision biometric-scout-gemini4-00003-7kt (git 74e640d, google-adk 2.16.1, google-genai 3.9.0, fastapi 0.167.0, uvicorn 0.56.0, websockets 17.4 (image build, cloud-run-deploy-4.txt); client SCAN_SETTLE_MS=500): --lang es-ES --prime 1:12 --digits 4,2,5,3 --hold 7 --stimulus-delay 0.5 --sessions 6
+  custom#1            digit 4: OK       reported=4 latency=0.39s  speech="cuatro dígitos."
+  custom#1            digit 2: OK       reported=2 latency=0.63s  speech="dos dígitos."
+  custom#1            digit 5: OK       reported=5 latency=0.53s  speech="cinco dígitos."
+  custom#1            digit 3: OK       reported=3 latency=0.56s  speech="tres dígitos."
+  custom#2            digit 4: OK       reported=4 latency=0.42s  speech="cuatro dígitos."
+  custom#2            digit 2: OK       reported=2 latency=0.62s  speech="dos dígitos."
   custom#2            digit 5: OK       reported=5 latency=0.63s  speech="cinco dígitos."
-  custom#2            digit 3: OK       reported=3 latency=0.79s  speech="tres dígitos."
-  custom#3            digit 4: OK       reported=4 latency=1.12s  speech="cuatro dígitos."
-  custom#3            digit 2: OK       reported=2 latency=0.37s  speech="dos dígitos."
-  custom#3            digit 5: OK       reported=5 latency=0.54s  speech="cinco dígitos."
-  custom#3            digit 3: OK       reported=3 latency=0.47s  speech="tres dígitos."
-  custom#4            digit 4: OK       reported=4 latency=0.37s  speech="cuatro dígitos."
-  custom#4            digit 2: OK       reported=2 latency=0.46s  speech="dos dígitos."
-  custom#4            digit 5: OK       reported=5 latency=0.64s  speech="cinco dígitos."
-  custom#4            digit 3: OK       reported=3 latency=0.62s  speech="tres dígitos."
-  custom#5            digit 4: OK       reported=4 latency=0.45s  speech="cuatro dígitos."
-  custom#5            digit 2: OK       reported=2 latency=0.63s  speech="dos dígitos."
-  custom#5            digit 5: OK       reported=5 latency=0.68s  speech="cinco dígitos."
-  custom#5            digit 3: OK       reported=3 latency=0.66s  speech="tres dígitos."
-  custom#6            digit 4: OK       reported=4 latency=0.42s  speech="cuatro dígitos."
-  custom#6            digit 2: OK       reported=2 latency=0.69s  speech="dos dígitos."
-  custom#6            digit 5: OK       reported=5 latency=0.64s  speech="cinco dígitos."
-  custom#6            digit 3: OK       reported=3 latency=0.52s  speech="tres dígitos."
+  custom#2            digit 3: OK       reported=3 latency=0.44s  speech="tres dígitos."
+  custom#3            digit 4: OK       reported=4 latency=0.67s  speech="cuatro dígitos."
+  custom#3            digit 2: OK       reported=2 latency=0.58s  speech="dos dígitos."
+  custom#3            digit 5: OK       reported=5 latency=0.68s  speech="cinco dígitos."
+  custom#3            digit 3: OK       reported=3 latency=0.58s  speech="tres dígitos."
+  custom#4            digit 4: OK       reported=4 latency=0.64s  speech="cuatro dígitos."
+  custom#4            digit 2: OK       reported=2 latency=0.67s  speech="dos dígitos."
+  custom#4            digit 5: OK       reported=5 latency=0.59s  speech="cinco dígitos."
+  custom#4            digit 3: OK       reported=3 latency=0.58s  speech="tres dígitos."
+  custom#5            digit 4: OK       reported=4 latency=0.48s  speech="cuatro dígitos."
+  custom#5            digit 2: OK       reported=2 latency=0.42s  speech="dos dígitos."
+  custom#5            digit 5: OK       reported=5 latency=0.63s  speech="cinco dígitos."
+  custom#5            digit 3: OK       reported=3 latency=0.61s  speech="tres dígitos."
+  custom#6            digit 4: OK       reported=4 latency=0.35s  speech="cuatro dígitos."
+  custom#6            digit 2: OK       reported=2 latency=0.55s  speech="dos dígitos."
+  custom#6            digit 5: OK       reported=5 latency=0.56s  speech="cinco dígitos."
+  custom#6            digit 3: OK       reported=3 latency=0.7s   speech="tres dígitos."
 
 condition               hits     p50    p90         up      down  outcome
 --------------------------------------------------------------------------------------
-custom#1             4/4 ##########   0.65s  0.96s   183.2kb   48.2kb  clean
-custom#2             3/4 ########..   0.67s  0.79s   183.2kb   50.5kb  1 wrong
-custom#3             4/4 ##########   0.54s  1.12s   183.2kb   51.2kb  clean
-custom#4             4/4 ##########   0.62s  0.64s   183.2kb   48.2kb  clean
-custom#5             4/4 ##########   0.66s  0.68s   183.2kb   51.6kb  clean
-custom#6             4/4 ##########   0.64s  0.69s   183.2kb   48.9kb  clean
+custom#1             4/4 ##########   0.56s  0.63s   183.2kb   52.0kb  clean
+custom#2             4/4 ##########   0.62s  0.63s   183.2kb   45.1kb  clean
+custom#3             4/4 ##########   0.67s  0.68s   183.2kb   48.2kb  clean
+custom#4             4/4 ##########   0.64s  0.67s   183.2kb   48.2kb  clean
+custom#5             4/4 ##########   0.61s  0.63s   183.2kb   52.9kb  clean
+custom#6             4/4 ##########   0.56s  0.70s   183.2kb   48.6kb  clean
 
-mean uplink 183.2 kbit/s, downlink 49.8 kbit/s; video frame 16034 bytes at 1.0 FPS
-first scan of a session: 5/6 correct (1 reported the primed pose); later scans: 18/18
+mean uplink 183.2 kbit/s, downlink 49.2 kbit/s; video frame 16034 bytes at 1.0 FPS
+first scan of a session: 6/6 correct (0 reported the primed pose); later scans: 18/18
 wrote docs/article-gemini4/evidence/cloud-run-3-es-primed.json

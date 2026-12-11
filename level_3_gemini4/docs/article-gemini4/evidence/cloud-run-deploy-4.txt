@@ -1,0 +1,10 @@
+# 2026-12-11T13:40:36-05:00 deploy of 74e640d (bare gemini-4-live, no ADK patch) on google-adk 2.16.1 (PyPI), client SCAN_SETTLE_MS=500
+build:  + fastapi==0.167.0
+build:  + google-adk==2.16.1
+build:  + google-genai==3.9.0
+build:  + uvicorn==0.56.0
+build:  + websockets==17.4
+build: 828ef9f4-1901-4ef4-8ca5-8f23e18bc9f8  2026-12-11T18:39:13+00:00  52S       gs://aisprint-491218_cloudbuild/source/1797014352.531891-53617b94db034d589ad16ac1714fc1e5.tgz  gcr.io/aisprint-491218/biometric-scout-gemini4 (+1 more)  SUCCESS
+deploy: Service [biometric-scout-gemini4] revision [biometric-scout-gemini4-00003-7kt] has been deployed and is serving 100 percent of traffic.
+deploy: Service URL: https://biometric-scout-gemini4-289270257791.us-central1.run.app
+deploy: WARNING: deployed with an open WebSocket origin policy.

@@ -8,18 +8,18 @@
     "wrong": 0,
     "refused": 0,
     "silent": 0,
-    "p50": 0.72,
-    "p90": 1.46,
+    "p50": 0.66,
+    "p90": 0.9,
     "up_kbps": 129.4,
     "video_kbps": 129.4,
     "audio_kbps": 0.0,
-    "down_kbps": 31.3,
+    "down_kbps": 34.3,
     "avg_frame_bytes": 16183,
     "results": [
       {
         "outcome": "hit",
         "reported": 1,
-        "latency": 0.52,
+        "latency": 0.62,
         "calls": 1,
         "speech": "one digit.",
         "condition": "custom",
@@ -31,7 +31,7 @@
       {
         "outcome": "hit",
         "reported": 2,
-        "latency": 0.45,
+        "latency": 0.68,
         "calls": 1,
         "speech": "two digits.",
         "condition": "custom",
@@ -43,7 +43,7 @@
       {
         "outcome": "hit",
         "reported": 3,
-        "latency": 0.44,
+        "latency": 0.66,
         "calls": 1,
         "speech": "three digits.",
         "condition": "custom",
@@ -55,7 +55,7 @@
       {
         "outcome": "hit",
         "reported": 4,
-        "latency": 0.75,
+        "latency": 0.9,
         "calls": 1,
         "speech": "four digits.",
         "condition": "custom",
@@ -67,7 +67,7 @@
       {
         "outcome": "hit",
         "reported": 5,
-        "latency": 0.72,
+        "latency": 0.6,
         "calls": 1,
         "speech": "five digits.",
         "condition": "custom",
@@ -79,7 +79,7 @@
       {
         "outcome": "hit",
         "reported": 1,
-        "latency": 0.73,
+        "latency": 0.59,
         "calls": 1,
         "speech": "one digit.",
         "condition": "custom",
@@ -103,7 +103,7 @@
       {
         "outcome": "hit",
         "reported": 3,
-        "latency": 0.73,
+        "latency": 0.68,
         "calls": 1,
         "speech": "three digits.",
         "condition": "custom",
@@ -115,7 +115,7 @@
       {
         "outcome": "hit",
         "reported": 4,
-        "latency": 0.7,
+        "latency": 0.46,
         "calls": 1,
         "speech": "four digits.",
         "condition": "custom",
@@ -127,7 +127,7 @@
       {
         "outcome": "hit",
         "reported": 5,
-        "latency": 1.46,
+        "latency": 0.5,
         "calls": 1,
         "speech": "five digits.",
         "condition": "custom",

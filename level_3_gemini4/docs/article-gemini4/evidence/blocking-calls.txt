@@ -1,3 +1,3 @@
-# computed from blocking.json (SCHEDULING=BLOCKING; google-adk 2.16.0, google-genai 3.9.0, fastapi 0.167.0)
-calls per scan: [1, 2, 3, 2, 3, 3, 3, 2, 3, 3]
-total calls: 25 for 10 scans; spoken confirmations: 10
+# computed from blocking.json (SCHEDULING=BLOCKING; google-adk 2.16.1, google-genai 3.9.0, fastapi 0.167.0, websockets 17.4)
+calls per scan: [1, 1, 1, 2, 3, 2, 1, 1, 2, 3]
+total calls: 17 for 10 scans; spoken confirmations: 9

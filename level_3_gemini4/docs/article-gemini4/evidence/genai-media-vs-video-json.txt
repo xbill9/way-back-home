@@ -1,0 +1,5 @@
+# 2026-12-11T12:52:52-05:00 google-genai 3.9.0: the JSON AsyncSession.send_realtime_input writes to the socket (fake socket, no network)
+send_realtime_input(media=blob)  # ADK 2.16.0 for gemini-4-live
+  {"realtime_input": {"mediaChunks": [{"data": "_9hqcGVnYnl0ZXM=", "mime_type": "image/jpeg"}]}}
+send_realtime_input(video=blob)  # ADK 2.16.1
+  {"realtime_input": {"video": {"data": "_9hqcGVnYnl0ZXM=", "mime_type": "image/jpeg"}}}

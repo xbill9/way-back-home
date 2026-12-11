@@ -2,10 +2,11 @@
 
     python3 audit_stats.py evidence evidence/stat_audit.json
 
-Reads the scan records in evidence/ (all google-adk 2.16.0 / google-genai 3.9.0
-unless the run's header says otherwise) and writes one audit record per claim.
+Reads the scan records in evidence/ (google-adk 2.16.1 / google-genai 3.9.0 /
+websockets 17.4; the 2.16.0 runs say so in their header) and writes one audit record per claim.
 """
 
+import itertools
 import json
 import math
 import pathlib
@@ -15,11 +16,13 @@ import sys
 import fastapi
 import google.adk
 import google.genai
+import uvicorn
+import websockets
 from scipy.stats import binomtest, fisher_exact
 
 E = pathlib.Path(sys.argv[1])
 OUT = pathlib.Path(sys.argv[2])
-ENV = f"google-adk {google.adk.__version__}, google-genai {google.genai.__version__}, fastapi {fastapi.__version__}"
+ENV = f"google-adk {google.adk.__version__}, google-genai {google.genai.__version__}, fastapi {fastapi.__version__}, uvicorn {uvicorn.__version__}, websockets {websockets.__version__}"
 SRC = "devto-gemini4-live-adk216.md"
 
 
@@ -67,9 +70,16 @@ def rec(id, statement, paper_value, computed, reason, conclusion="HOLDS"):
 
 # 1. Accuracy with Wilson intervals
 for name, label, k_paper in [
-    ("patched", "Gemini 4 Live patched", 10),
-    ("stock", "Gemini 4 Live on stock ADK 2.16.0", 0),
+    ("plain-2.16.1", "Gemini 4 Live on ADK 2.16.1", 10),
+    ("stock", "Gemini 4 Live on ADK 2.16.0", 2),
     ("gemini-3.1-flash-live", "Gemini 3.1 Flash Live", 10),
+    ("media-field-2.16.1", "ADK 2.16.1 with frames forced to mediaChunks", 0),
+    ("stock-video-field", "ADK 2.16.0 with frames forced to video", 10),
+    ("stock-realtime-text", "ADK 2.16.0 with text forced to realtime", 1),
+    ("stock-both", "ADK 2.16.0 with both forced", 10),
+    ("patched", "ADK 2.16.0 with the check rebound", 10),
+    ("model-id-bare", "bare gemini-4-live", 10),
+    ("model-id-pref", "Gemini(models/gemini-4-live)", 10),
 ]:
     h = hits(results(name))
     rec(
@@ -80,37 +90,54 @@ for name, label, k_paper in [
         f"{name}.json",
     )
 rec(
+    "stock_reported_one",
+    "ADK 2.16.0: one finger reported on 9 calls, 1 scan with no call",
+    [9, 1],
+    [
+        sum(r["reported"] == 1 for r in results("stock")),
+        sum(r["reported"] is None for r in results("stock")),
+    ],
+    "stock.json",
+)
+rec(
+    "media_2161_zero",
+    "ADK 2.16.1, frames in mediaChunks: zero fingers on all 10 calls",
+    10,
+    sum(r["reported"] == 0 for r in results("media-field-2.16.1")),
+    "media-field-2.16.1.json",
+)
+rec(
     "wilson_10_of_10",
     "10/10 has a 95% Wilson interval of 72.2% to 100%",
     [72.2, 100.0],
-    wilson(sum(hits(results("patched"))), 10),
-    "Wilson score interval on patched.json",
+    wilson(sum(hits(results("plain-2.16.1"))), 10),
+    "Wilson score interval on plain-2.16.1.json",
 )
 rec(
-    "wilson_0_of_10",
-    "0/10 has a 95% Wilson interval of 0% to 27.8%",
-    [0.0, 27.8],
+    "wilson_2_of_10",
+    "2/10 has a 95% Wilson interval of 5.7% to 51.0%",
+    [5.7, 51.0],
     wilson(sum(hits(results("stock"))), 10),
     "Wilson score interval on stock.json",
 )
 
-# 2. Patched against stock, same ten scans in the same order: exact McNemar
-a, b = hits(results("patched")), hits(results("stock"))
+# 2. ADK 2.16.1 against 2.16.0, same ten scans in the same order: exact McNemar
+a, b = hits(results("plain-2.16.1")), hits(results("stock"))
 only_a = sum(x and not y for x, y in zip(a, b, strict=True))
 only_b = sum(y and not x for x, y in zip(a, b, strict=True))
 rec(
-    "mcnemar_patch",
-    "the patch result is clear (exact McNemar p = 0.002)",
-    0.002,
+    "mcnemar_adk",
+    "the ADK 2.16.1 result is clear (exact McNemar p = 0.0078)",
+    0.0078,
     round(binomtest(only_a, only_a + only_b, 0.5).pvalue, 4),
-    f"paired by scan: {only_a} right only patched, {only_b} right only stock",
+    f"paired by scan: {only_a} right only on 2.16.1, {only_b} right only on 2.16.0",
 )
 
 # 3. True medians and slowest scans
 for name, med, mx in [
-    ("patched", 0.64, 0.78),
-    ("stock", 0.34, 0.44),
-    ("gemini-3.1-flash-live", 0.56, 0.68),
+    ("plain-2.16.1", 0.62, 0.77),
+    ("stock", 0.30, 0.48),
+    ("gemini-3.1-flash-live", 0.66, 0.69),
 ]:
     lat = latencies(results(name))
     rec(
@@ -122,15 +149,22 @@ for name, med, mx in [
     )
 lat = latencies(results("thinking-high"))
 rec(
-    "latency_thinking_high",
-    "HIGH thinking: median 2.28 s",
-    2.28,
-    round(statistics.median(lat), 2),
+    "thinking_high",
+    "HIGH thinking: 4/5, median 3.38 s",
+    {"k": 4, "median": 3.38},
+    {
+        "k": sum(hits(results("thinking-high"))),
+        "median": round(statistics.median(lat), 2),
+    },
     f"true median of {len(lat)} latencies in thinking-high.json",
 )
 
 # 4. One call per scan, and BLOCKING repeats
-for name, total in [("patched", 10), ("blocking", 25), ("gemini-3.1-flash-live", 10)]:
+for name, total in [
+    ("plain-2.16.1", 10),
+    ("blocking", 17),
+    ("gemini-3.1-flash-live", 10),
+]:
     rec(
         f"calls_{name}",
         f"{name}: {total} tool calls for 10 scans",
@@ -138,32 +172,54 @@ for name, total in [("patched", 10), ("blocking", 25), ("gemini-3.1-flash-live",
         sum(r["calls"] for r in results(name)),
         f"{name}.json",
     )
-
-# 5. ADK 2.16.1 with the patch off
-h = hits(results("adk-2.16.1-no-patch-1")) + hits(results("adk-2.16.1-no-patch-2"))
 rec(
-    "adk_2161",
-    "ADK 2.16.1, patch off: 20/20",
-    {"k": 20, "n": 20},
+    "blocking_spoken",
+    "BLOCKING: one of ten scans got no spoken reply",
+    1,
+    sum(not r["speech"] for r in results("blocking")),
+    "blocking.json",
+)
+
+# 5. Final code, local, three sessions
+h = list(
+    itertools.chain.from_iterable(
+        hits(results(n))
+        for n in ("final-local", "adk-2.16.1-no-patch-1", "adk-2.16.1-no-patch-2")
+    )
+)
+rec(
+    "final_local",
+    "final commit, local: 30/30 over three sessions",
+    {"k": 30, "n": 30},
     {"k": sum(h), "n": len(h)},
-    "adk-2.16.1-no-patch-{1,2}.json",
+    "final-local.json + adk-2.16.1-no-patch-{1,2}.json",
 )
 
 # 6. Frame-to-scan gap
-for gap, k in [("0.05", 2), ("0.2", 10), ("0.4", 10), ("0.7", 10), ("1.0", 10)]:
+for gap, k in [("0.05", 0), ("0.2", 10), ("0.4", 10), ("0.7", 10), ("1.0", 10)]:
     h = hits(results(f"gap-{gap}"))
     rec(f"gap_{gap}", f"gap {gap} s: {k}/10", k, sum(h), f"gap-{gap}.json")
-prev = [
-    r
-    for r in results("gap-0.05")
-    if r["outcome"] == "wrong" and r["reported"] == (r["expected"] - 2) % 5 + 1
-]
+WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5}
+g = results("gap-0.05")
+tool_prev = sum(
+    r["outcome"] == "wrong" and r["reported"] == p["expected"]
+    for p, r in itertools.pairwise(g)
+)
+said_prev = sum(
+    r["outcome"] == "silent" and WORDS.get(r["speech"].split(" ")[0]) == p["expected"]
+    for p, r in itertools.pairwise(g)
+)
 rec(
     "gap_0.05_previous",
-    "at 0.05 s, 6 misses reported the previous hand",
-    6,
-    len(prev),
-    "digits run 1..5 then 1..5, so the previous hand is expected-1 (5 before 1)",
+    "at 0.05 s: 6 wrong, 4 with no call; after the first, 5 named the hand before through the tool and 4 out loud",
+    [6, 4, 5, 4],
+    [
+        sum(r["outcome"] == "wrong" for r in g),
+        sum(r["outcome"] == "silent" for r in g),
+        tool_prev,
+        said_prev,
+    ],
+    "previous hand = the prior trial's expected digit in the same session",
 )
 
 
@@ -183,15 +239,15 @@ plain_miss = sum(r["outcome"] != "hit" for r in plain_first)
 new_miss = sum(r["outcome"] != "hit" for r in new_first)
 rec(
     "first_scan_plain",
-    "bare 'scan' after a held hand: 18/24 first scans",
-    {"k": 18, "n": 24},
+    "bare 'scan' after a held hand: 13/24 first scans",
+    {"k": 13, "n": 24},
     {"k": len(plain_first) - plain_miss, "n": len(plain_first)},
     "first-scan-gap-0.5.json + first-scan-gap-2.0.json",
 )
 rec(
     "first_scan_plain_primed",
-    "every first-scan miss named the held hand (6 of 6)",
-    6,
+    "every first-scan miss named the held hand (11 of 11)",
+    11,
     sum(r["outcome"] == "wrong" and r["reported"] == 1 for r in plain_first),
     "primed digit is 1",
 )
@@ -211,8 +267,8 @@ rec(
 )
 rec(
     "fisher_first_scan",
-    "36/36 against 18/24, two-sided Fisher p = 0.0027",
-    0.0027,
+    "36/36 against 13/24, two-sided Fisher p = 0.000007",
+    0.000007,
     round(
         fisher_exact(
             [
@@ -220,12 +276,12 @@ rec(
                 [new_miss, len(new_first) - new_miss],
             ]
         )[1],
-        4,
+        6,
     ),
     "independent sessions, misses vs hits",
 )
 
-# 8. Cloud Run, revision 00001-5p2 on google-genai 3.9.0 (client SCAN_SETTLE_MS=500)
+# 8. Cloud Run, revision 00003-7kt (ADK 2.16.1, client SCAN_SETTLE_MS=500)
 h = hits(results("cloud-run-3-scan"))
 rec(
     "cloud_run_scan",
@@ -237,56 +293,50 @@ rec(
 cf, cl = first_and_later(["cloud-run-3-es-primed"])
 rec(
     "cloud_run_es_primed",
-    "Cloud Run, Spanish, primed: 5/6 first, 18/18 later",
-    [5, 18],
+    "Cloud Run, Spanish, primed: 6/6 first, 18/18 later",
+    [6, 18],
     [sum(hits(cf)), sum(hits(cl))],
     "cloud-run-3-es-primed.json",
 )
-
-# 9. Wait after the burst, on Cloud Run
 gaps = {}
 for g in ("0.2", "0.5"):
     f, later = first_and_later([f"cloud-run-2-gap-{g}"])
-    gaps[g] = (sum(hits(f)), len(f), sum(hits(later)), len(later))
-    gaps[g + "_prev"] = sum(
-        r["outcome"] == "wrong" and r["reported"] == p
-        for s in json.loads((E / f"cloud-run-2-gap-{g}.json").read_text())
-        for p, r in zip(
-            [1] + [x["expected"] for x in s["results"]], s["results"], strict=False
-        )
-    )
+    gaps[g] = sum(hits(f)) + sum(hits(later))
 rec(
     "cloud_run_gap",
-    "Cloud Run later scans: 33/36 at 0.2 s, 36/36 at 0.5 s; first scans 12/12 each",
-    [12, 33, 12, 36],
-    [gaps["0.2"][0], gaps["0.2"][2], gaps["0.5"][0], gaps["0.5"][2]],
+    "Cloud Run: 48/48 at 0.2 s and 48/48 at 0.5 s",
+    [48, 48],
+    [gaps["0.2"], gaps["0.5"]],
     "cloud-run-2-gap-{0.2,0.5}.json",
 )
-rec(
-    "cloud_run_gap_misses",
-    "on Cloud Run 0.2 s missed 3 of 36 later scans, 0.5 s none",
-    [3, 0],
-    [gaps["0.2"][3] - gaps["0.2"][2], gaps["0.5"][3] - gaps["0.5"][2]],
-    "cloud-run-2-gap-{0.2,0.5}.json",
-)
-rec(
-    "cloud_run_gap_previous",
-    "two misses at 0.2 s reported the hand before; the third made no call",
-    2,
-    gaps["0.2_prev"],
-    "previous hand = primed 1, then the session's prior expected digit",
-)
-
 cr_first = sum(
     sum(hits(first_and_later([n])[0]))
     for n in ("cloud-run-3-es-primed", "cloud-run-2-gap-0.2", "cloud-run-2-gap-0.5")
 )
 rec(
     "cloud_run_first_scans",
-    "on Cloud Run 29 of 30 scripted first scans after a held hand were right",
-    [29, 30],
+    "on Cloud Run 30 of 30 scripted first scans after a held hand were right",
+    [30, 30],
     [cr_first, 30],
     "cloud-run-3-es-primed + cloud-run-2-gap-{0.2,0.5}: 6 + 12 + 12 sessions",
+)
+allcr = list(
+    itertools.chain.from_iterable(
+        hits(results(n))
+        for n in (
+            "cloud-run-3-scan",
+            "cloud-run-3-es-primed",
+            "cloud-run-2-gap-0.2",
+            "cloud-run-2-gap-0.5",
+        )
+    )
+)
+rec(
+    "cloud_run_all",
+    "130 of 130 scripted scans on Cloud Run",
+    {"k": 130, "n": 130},
+    {"k": sum(allcr), "n": len(allcr)},
+    "all four cloud-run scan files",
 )
 
 # 10. Other languages

@@ -1,9 +1,14 @@
-# 2026-12-10T12:18:34-05:00 google-adk 2.16.1 from the GitHub tag v2.16.1 (PyPI latest is still 2.16.0), pip install --no-deps --target <scratch>, used via PYTHONPATH; google-genai 3.9.0
-google-adk 2.16.1 from /tmp/claude-1000/s/298056587346/scratchpad/adk-2161/google/adk
+# 2026-12-11T13:41:53-05:00 google-adk 2.16.1 from PyPI, installed by ./scripts/install_deps.sh; google-genai 3.9.0, websockets 17.4; no patch module in the backend
 gemini-4-live True
 models/gemini-4-live True
 gemini-3.1-flash-live-preview True
 gemini-4-live-translate False
-adk_patches.needed(): False | check left as ADK shipped it: True
-build_live_model(models/gemini-4-live): Gemini
+LLMRegistry.resolve(gemini-4-live): Gemini
 LLMRegistry.resolve(models/gemini-4-live): ValueError Model models/gemini-4-live not found.
+
+Provider-style models (e.g., "provider/model-name") require the litellm package.
+Install it with: pip install google-adk[extensions]
+
+Supported providers include: openai, groq, anthropic, and 100+ others.
+See https://docs.litellm.ai/docs/providers for a full list.
+root_agent.model: 'gemini-4-live'

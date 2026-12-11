@@ -1,9 +1,9 @@
 {
-  "env": "google-adk 2.16.0, google-genai 3.9.0, fastapi 0.167.0",
+  "env": "google-adk 2.16.1, google-genai 3.9.0, fastapi 0.167.0, uvicorn 0.56.0, websockets 17.4",
   "claims": [
     {
-      "id": "acc_patched",
-      "statement": "Gemini 4 Live patched: 10/10 correct",
+      "id": "acc_plain-2.16.1",
+      "statement": "Gemini 4 Live on ADK 2.16.1: 10/10 correct",
       "paper_value": {
         "k": 10,
         "n": 10
@@ -14,19 +14,19 @@
         "n": 10
       },
       "verdict": "VERIFIED",
-      "reason": "patched.json",
+      "reason": "plain-2.16.1.json",
       "conclusion": "HOLDS"
     },
     {
       "id": "acc_stock",
-      "statement": "Gemini 4 Live on stock ADK 2.16.0: 0/10 correct",
+      "statement": "Gemini 4 Live on ADK 2.16.0: 2/10 correct",
       "paper_value": {
-        "k": 0,
+        "k": 2,
         "n": 10
       },
       "paper_source": "devto-gemini4-live-adk216.md",
       "computed": {
-        "k": 0,
+        "k": 2,
         "n": 10
       },
       "verdict": "VERIFIED",
@@ -50,6 +50,144 @@
       "conclusion": "HOLDS"
     },
     {
+      "id": "acc_media-field-2.16.1",
+      "statement": "ADK 2.16.1 with frames forced to mediaChunks: 0/10 correct",
+      "paper_value": {
+        "k": 0,
+        "n": 10
+      },
+      "paper_source": "devto-gemini4-live-adk216.md",
+      "computed": {
+        "k": 0,
+        "n": 10
+      },
+      "verdict": "VERIFIED",
+      "reason": "media-field-2.16.1.json",
+      "conclusion": "HOLDS"
+    },
+    {
+      "id": "acc_stock-video-field",
+      "statement": "ADK 2.16.0 with frames forced to video: 10/10 correct",
+      "paper_value": {
+        "k": 10,
+        "n": 10
+      },
+      "paper_source": "devto-gemini4-live-adk216.md",
+      "computed": {
+        "k": 10,
+        "n": 10
+      },
+      "verdict": "VERIFIED",
+      "reason": "stock-video-field.json",
+      "conclusion": "HOLDS"
+    },
+    {
+      "id": "acc_stock-realtime-text",
+      "statement": "ADK 2.16.0 with text forced to realtime: 1/10 correct",
+      "paper_value": {
+        "k": 1,
+        "n": 10
+      },
+      "paper_source": "devto-gemini4-live-adk216.md",
+      "computed": {
+        "k": 1,
+        "n": 10
+      },
+      "verdict": "VERIFIED",
+      "reason": "stock-realtime-text.json",
+      "conclusion": "HOLDS"
+    },
+    {
+      "id": "acc_stock-both",
+      "statement": "ADK 2.16.0 with both forced: 10/10 correct",
+      "paper_value": {
+        "k": 10,
+        "n": 10
+      },
+      "paper_source": "devto-gemini4-live-adk216.md",
+      "computed": {
+        "k": 10,
+        "n": 10
+      },
+      "verdict": "VERIFIED",
+      "reason": "stock-both.json",
+      "conclusion": "HOLDS"
+    },
+    {
+      "id": "acc_patched",
+      "statement": "ADK 2.16.0 with the check rebound: 10/10 correct",
+      "paper_value": {
+        "k": 10,
+        "n": 10
+      },
+      "paper_source": "devto-gemini4-live-adk216.md",
+      "computed": {
+        "k": 10,
+        "n": 10
+      },
+      "verdict": "VERIFIED",
+      "reason": "patched.json",
+      "conclusion": "HOLDS"
+    },
+    {
+      "id": "acc_model-id-bare",
+      "statement": "bare gemini-4-live: 10/10 correct",
+      "paper_value": {
+        "k": 10,
+        "n": 10
+      },
+      "paper_source": "devto-gemini4-live-adk216.md",
+      "computed": {
+        "k": 10,
+        "n": 10
+      },
+      "verdict": "VERIFIED",
+      "reason": "model-id-bare.json",
+      "conclusion": "HOLDS"
+    },
+    {
+      "id": "acc_model-id-pref",
+      "statement": "Gemini(models/gemini-4-live): 10/10 correct",
+      "paper_value": {
+        "k": 10,
+        "n": 10
+      },
+      "paper_source": "devto-gemini4-live-adk216.md",
+      "computed": {
+        "k": 10,
+        "n": 10
+      },
+      "verdict": "VERIFIED",
+      "reason": "model-id-pref.json",
+      "conclusion": "HOLDS"
+    },
+    {
+      "id": "stock_reported_one",
+      "statement": "ADK 2.16.0: one finger reported on 9 calls, 1 scan with no call",
+      "paper_value": [
+        9,
+        1
+      ],
+      "paper_source": "devto-gemini4-live-adk216.md",
+      "computed": [
+        9,
+        1
+      ],
+      "verdict": "VERIFIED",
+      "reason": "stock.json",
+      "conclusion": "HOLDS"
+    },
+    {
+      "id": "media_2161_zero",
+      "statement": "ADK 2.16.1, frames in mediaChunks: zero fingers on all 10 calls",
+      "paper_value": 10,
+      "paper_source": "devto-gemini4-live-adk216.md",
+      "computed": 10,
+      "verdict": "VERIFIED",
+      "reason": "media-field-2.16.1.json",
+      "conclusion": "HOLDS"
+    },
+    {
       "id": "wilson_10_of_10",
       "statement": "10/10 has a 95% Wilson interval of 72.2% to 100%",
       "paper_value": [
@@ -62,109 +200,115 @@
         100.0
       ],
       "verdict": "VERIFIED",
-      "reason": "Wilson score interval on patched.json",
+      "reason": "Wilson score interval on plain-2.16.1.json",
       "conclusion": "HOLDS"
     },
     {
-      "id": "wilson_0_of_10",
-      "statement": "0/10 has a 95% Wilson interval of 0% to 27.8%",
+      "id": "wilson_2_of_10",
+      "statement": "2/10 has a 95% Wilson interval of 5.7% to 51.0%",
       "paper_value": [
-        0.0,
-        27.8
+        5.7,
+        51.0
       ],
       "paper_source": "devto-gemini4-live-adk216.md",
       "computed": [
-        0.0,
-        27.8
+        5.7,
+        51.0
       ],
       "verdict": "VERIFIED",
       "reason": "Wilson score interval on stock.json",
       "conclusion": "HOLDS"
     },
     {
-      "id": "mcnemar_patch",
-      "statement": "the patch result is clear (exact McNemar p = 0.002)",
-      "paper_value": 0.002,
+      "id": "mcnemar_adk",
+      "statement": "the ADK 2.16.1 result is clear (exact McNemar p = 0.0078)",
+      "paper_value": 0.0078,
       "paper_source": "devto-gemini4-live-adk216.md",
-      "computed": 0.002,
+      "computed": 0.0078,
       "verdict": "VERIFIED",
-      "reason": "paired by scan: 10 right only patched, 0 right only stock",
+      "reason": "paired by scan: 8 right only on 2.16.1, 0 right only on 2.16.0",
       "conclusion": "HOLDS"
     },
     {
-      "id": "latency_patched",
-      "statement": "patched: median 0.64 s, slowest 0.78 s",
+      "id": "latency_plain-2.16.1",
+      "statement": "plain-2.16.1: median 0.62 s, slowest 0.77 s",
       "paper_value": {
-        "median": 0.64,
-        "max": 0.78
+        "median": 0.62,
+        "max": 0.77
       },
       "paper_source": "devto-gemini4-live-adk216.md",
       "computed": {
-        "median": 0.64,
-        "max": 0.78
+        "median": 0.62,
+        "max": 0.77
       },
       "verdict": "VERIFIED",
-      "reason": "true median of 10 latencies in patched.json",
+      "reason": "true median of 10 latencies in plain-2.16.1.json",
       "conclusion": "HOLDS"
     },
     {
       "id": "latency_stock",
-      "statement": "stock: median 0.34 s, slowest 0.44 s",
+      "statement": "stock: median 0.30 s, slowest 0.48 s",
       "paper_value": {
-        "median": 0.34,
-        "max": 0.44
+        "median": 0.3,
+        "max": 0.48
       },
       "paper_source": "devto-gemini4-live-adk216.md",
       "computed": {
-        "median": 0.34,
-        "max": 0.44
+        "median": 0.3,
+        "max": 0.48
       },
       "verdict": "VERIFIED",
-      "reason": "true median of 10 latencies in stock.json",
+      "reason": "true median of 9 latencies in stock.json",
       "conclusion": "HOLDS"
     },
     {
       "id": "latency_gemini-3.1-flash-live",
-      "statement": "gemini-3.1-flash-live: median 0.56 s, slowest 0.68 s",
+      "statement": "gemini-3.1-flash-live: median 0.66 s, slowest 0.69 s",
       "paper_value": {
-        "median": 0.56,
-        "max": 0.68
+        "median": 0.66,
+        "max": 0.69
       },
       "paper_source": "devto-gemini4-live-adk216.md",
       "computed": {
-        "median": 0.56,
-        "max": 0.68
+        "median": 0.66,
+        "max": 0.69
       },
       "verdict": "VERIFIED",
       "reason": "true median of 10 latencies in gemini-3.1-flash-live.json",
       "conclusion": "HOLDS"
     },
     {
-      "id": "latency_thinking_high",
-      "statement": "HIGH thinking: median 2.28 s",
-      "paper_value": 2.28,
+      "id": "thinking_high",
+      "statement": "HIGH thinking: 4/5, median 3.38 s",
+      "paper_value": {
+        "k": 4,
+        "median": 3.38
+      },
       "paper_source": "devto-gemini4-live-adk216.md",
-      "computed": 2.28,
+      "computed": {
+        "k": 4,
+        "median": 3.38
+      },
       "verdict": "VERIFIED",
-      "reason": "true median of 5 latencies in thinking-high.json",
+      "reason": "true median of 4 latencies in thinking-high.json",
       "conclusion": "HOLDS"
     },
     {
-      "id": "calls_patched",
-      "statement": "patched: 10 tool calls for 10 scans",
+      "id": "calls_plain-2.16.1",
+      "statement": "plain-2.16.1: 10 tool calls for 10 scans",
       "paper_value": 10,
       "paper_source": "devto-gemini4-live-adk216.md",
       "computed": 10,
       "verdict": "VERIFIED",
-      "reason": "patched.json",
+      "reason": "plain-2.16.1.json",
       "conclusion": "HOLDS"
     },
     {
       "id": "calls_blocking",
-      "statement": "blocking: 25 tool calls for 10 scans",
-      "paper_value": 25,
+      "statement": "blocking: 17 tool calls for 10 scans",
+      "paper_value": 17,
       "paper_source": "devto-gemini4-live-adk216.md",
-      "computed": 25,
+      "computed": 17,
       "verdict": "VERIFIED",
       "reason": "blocking.json",
       "conclusion": "HOLDS"
@@ -180,27 +324,37 @@
       "conclusion": "HOLDS"
     },
     {
-      "id": "adk_2161",
-      "statement": "ADK 2.16.1, patch off: 20/20",
+      "id": "blocking_spoken",
+      "statement": "BLOCKING: one of ten scans got no spoken reply",
+      "paper_value": 1,
+      "paper_source": "devto-gemini4-live-adk216.md",
+      "computed": 1,
+      "verdict": "VERIFIED",
+      "reason": "blocking.json",
+      "conclusion": "HOLDS"
+    },
+    {
+      "id": "final_local",
+      "statement": "final commit, local: 30/30 over three sessions",
       "paper_value": {
-        "k": 20,
-        "n": 20
+        "k": 30,
+        "n": 30
       },
       "paper_source": "devto-gemini4-live-adk216.md",
       "computed": {
-        "k": 20,
-        "n": 20
+        "k": 30,
+        "n": 30
       },
       "verdict": "VERIFIED",
-      "reason": "adk-2.16.1-no-patch-{1,2}.json",
+      "reason": "final-local.json + adk-2.16.1-no-patch-{1,2}.json",
       "conclusion": "HOLDS"
     },
     {
       "id": "gap_0.05",
-      "statement": "gap 0.05 s: 2/10",
-      "paper_value": 2,
+      "statement": "gap 0.05 s: 0/10",
+      "paper_value": 0,
       "paper_source": "devto-gemini4-live-adk216.md",
-      "computed": 2,
+      "computed": 0,
       "verdict": "VERIFIED",
       "reason": "gap-0.05.json",
       "conclusion": "HOLDS"
@@ -247,24 +401,34 @@
     },
     {
       "id": "gap_0.05_previous",
-      "statement": "at 0.05 s, 6 misses reported the previous hand",
-      "paper_value": 6,
+      "statement": "at 0.05 s: 6 wrong, 4 with no call; after the first, 5 named the hand before through the tool and 4 out loud",
+      "paper_value": [
+        6,
+        4,
+        5,
+        4
+      ],
       "paper_source": "devto-gemini4-live-adk216.md",
-      "computed": 6,
+      "computed": [
+        6,
+        4,
+        5,
+        4
+      ],
       "verdict": "VERIFIED",
-      "reason": "digits run 1..5 then 1..5, so the previous hand is expected-1 (5 before 1)",
+      "reason": "previous hand = the prior trial's expected digit in the same session",
       "conclusion": "HOLDS"
     },
     {
       "id": "first_scan_plain",
-      "statement": "bare 'scan' after a held hand: 18/24 first scans",
+      "statement": "bare 'scan' after a held hand: 13/24 first scans",
       "paper_value": {
-        "k": 18,
+        "k": 13,
         "n": 24
       },
       "paper_source": "devto-gemini4-live-adk216.md",
       "computed": {
-        "k": 18,
+        "k": 13,
         "n": 24
       },
       "verdict": "VERIFIED",
@@ -273,10 +437,10 @@
     },
     {
       "id": "first_scan_plain_primed",
-      "statement": "every first-scan miss named the held hand (6 of 6)",
-      "paper_value": 6,
+      "statement": "every first-scan miss named the held hand (11 of 11)",
+      "paper_value": 11,
       "paper_source": "devto-gemini4-live-adk216.md",
-      "computed": 6,
+      "computed": 11,
       "verdict": "VERIFIED",
       "reason": "primed digit is 1",
       "conclusion": "HOLDS"
@@ -315,10 +479,10 @@
     },
     {
       "id": "fisher_first_scan",
-      "statement": "36/36 against 18/24, two-sided Fisher p = 0.0027",
-      "paper_value": 0.0027,
+      "statement": "36/36 against 13/24, two-sided Fisher p = 0.000007",
+      "paper_value": 7e-06,
       "paper_source": "devto-gemini4-live-adk216.md",
-      "computed": 0.0027,
+      "computed": 7e-06,
       "verdict": "VERIFIED",
       "reason": "independent sessions, misses vs hits",
       "conclusion": "HOLDS"
@@ -341,14 +505,14 @@
     },
     {
       "id": "cloud_run_es_primed",
-      "statement": "Cloud Run, Spanish, primed: 5/6 first, 18/18 later",
+      "statement": "Cloud Run, Spanish, primed: 6/6 first, 18/18 later",
       "paper_value": [
-        5,
+        6,
         18
       ],
       "paper_source": "devto-gemini4-live-adk216.md",
       "computed": [
-        5,
+        6,
         18
       ],
       "verdict": "VERIFIED",
@@ -357,64 +521,50 @@
     },
     {
       "id": "cloud_run_gap",
-      "statement": "Cloud Run later scans: 33/36 at 0.2 s, 36/36 at 0.5 s; first scans 12/12 each",
+      "statement": "Cloud Run: 48/48 at 0.2 s and 48/48 at 0.5 s",
       "paper_value": [
-        12,
-        33,
-        12,
-        36
+        48,
+        48
       ],
       "paper_source": "devto-gemini4-live-adk216.md",
       "computed": [
-        12,
-        33,
-        12,
-        36
+        48,
+        48
       ],
       "verdict": "VERIFIED",
       "reason": "cloud-run-2-gap-{0.2,0.5}.json",
-      "conclusion": "HOLDS"
-    },
-    {
-      "id": "cloud_run_gap_misses",
-      "statement": "on Cloud Run 0.2 s missed 3 of 36 later scans, 0.5 s none",
-      "paper_value": [
-        3,
-        0
-      ],
-      "paper_source": "devto-gemini4-live-adk216.md",
-      "computed": [
-        3,
-        0
-      ],
-      "verdict": "VERIFIED",
-      "reason": "cloud-run-2-gap-{0.2,0.5}.json",
-      "conclusion": "HOLDS"
-    },
-    {
-      "id": "cloud_run_gap_previous",
-      "statement": "two misses at 0.2 s reported the hand before; the third made no call",
-      "paper_value": 2,
-      "paper_source": "devto-gemini4-live-adk216.md",
-      "computed": 2,
-      "verdict": "VERIFIED",
-      "reason": "previous hand = primed 1, then the session's prior expected digit",
       "conclusion": "HOLDS"
     },
     {
       "id": "cloud_run_first_scans",
-      "statement": "on Cloud Run 29 of 30 scripted first scans after a held hand were right",
+      "statement": "on Cloud Run 30 of 30 scripted first scans after a held hand were right",
       "paper_value": [
-        29,
+        30,
         30
       ],
       "paper_source": "devto-gemini4-live-adk216.md",
       "computed": [
-        29,
+        30,
         30
       ],
       "verdict": "VERIFIED",
       "reason": "cloud-run-3-es-primed + cloud-run-2-gap-{0.2,0.5}: 6 + 12 + 12 sessions",
+      "conclusion": "HOLDS"
+    },
+    {
+      "id": "cloud_run_all",
+      "statement": "130 of 130 scripted scans on Cloud Run",
+      "paper_value": {
+        "k": 130,
+        "n": 130
+      },
+      "paper_source": "devto-gemini4-live-adk216.md",
+      "computed": {
+        "k": 130,
+        "n": 130
+      },
+      "verdict": "VERIFIED",
+      "reason": "all four cloud-run scan files",
       "conclusion": "HOLDS"
     },
     {

@@ -1,7 +1,8 @@
-# 2026-12-10T14:08:00-05:00 revision biometric-scout-gemini4-00001-5p2 (google-genai 3.9.0, fastapi 0.167.0 (image build, cloud-run-deploy-3.txt)) log since 2026-12-10T18:33Z: 2513 entries; severities:
-   2485 
-     18 INFO
-      1 NOTICE
-      9 WARNING
-# all 9 WARNING entries: 404 GET /config.json (BiometricLock's optional progress hook, one per completed round; no config.json is deployed)
-# lines matching \berror\b|traceback|\b1007\b|\b1011\b as whole words: 0 (3 substring hits of 1011 are inside session UUIDs and a call id)
+# 2026-12-11T14:12:28-05:00 gcloud logging read, revision biometric-scout-gemini4-00003-7kt, project aisprint-491218
+entries: 2516
+severity count: 2495 
+severity count: 12 INFO
+severity count: 9 WARNING
+ERROR or above: 0
+WARNING entries:
+      9 WARNING	https://biometric-scout-gemini4-289270257791.us-central1.run.app/config.json	404

@@ -1,23 +1,23 @@
-# 2026-12-10T14:28:07-05:00 label=stock-both rounds=2 scan: defaults env: SCAN_STIMULUS= ADK_PATCHES=0 WIRE_FORCE_VIDEO=video WIRE_FORCE_TEXT=realtime
-# google-adk==2.16.0 imported from /home/xbill/.pyenv/versions/3.14.7/lib/python3.14/site-packages/google/adk
+# 2026-12-11T12:11:18-05:00 label=stock-both rounds=2 scan: defaults env: PYTHONPATH=/tmp/claude-1000/s/298056587346/scratchpad/adk-2160 SCAN_STIMULUS= ADK_PATCHES=0 WIRE_FORCE_VIDEO=video WIRE_FORCE_TEXT=realtime
+# google-adk==2.16.0 imported from /tmp/claude-1000/s/298056587346/scratchpad/adk-2160/google/adk
 # google-genai==3.9.0
 # fastapi==0.167.0
 # uvicorn==0.56.0
 # websockets==17.4
-  custom              digit 1: OK       reported=1 latency=0.47s  speech="one digit."
-  custom              digit 2: OK       reported=2 latency=0.67s  speech="two digits."
-  custom              digit 3: OK       reported=3 latency=0.51s  speech="three digits."
-  custom              digit 4: OK       reported=4 latency=0.66s  speech="four digits."
-  custom              digit 5: OK       reported=5 latency=0.51s  speech="five digits."
-  custom              digit 1: OK       reported=1 latency=0.66s  speech="one digit."
-  custom              digit 2: OK       reported=2 latency=0.66s  speech="two digits."
-  custom              digit 3: OK       reported=3 latency=0.67s  speech="three digits."
-  custom              digit 4: OK       reported=4 latency=0.58s  speech="four digits."
-  custom              digit 5: OK       reported=5 latency=0.61s  speech="five digits."
+  custom              digit 1: OK       reported=1 latency=0.45s  speech="one digit."
+  custom              digit 2: OK       reported=2 latency=0.71s  speech="two digits."
+  custom              digit 3: OK       reported=3 latency=0.65s  speech="three digits."
+  custom              digit 4: OK       reported=4 latency=0.61s  speech="four digits."
+  custom              digit 5: OK       reported=5 latency=0.76s  speech="five digits."
+  custom              digit 1: OK       reported=1 latency=0.75s  speech="one digit."
+  custom              digit 2: OK       reported=2 latency=0.65s  speech="two digits."
+  custom              digit 3: OK       reported=3 latency=0.72s  speech="three digits."
+  custom              digit 4: OK       reported=4 latency=0.57s  speech="four digits."
+  custom              digit 5: OK       reported=5 latency=0.69s  speech="five digits."
 
 condition               hits     p50    p90         up      down  outcome
 --------------------------------------------------------------------------------------
-custom               10/10 ##########   0.66s  0.67s   129.4kb   31.5kb  clean
+custom               10/10 ##########   0.69s  0.76s   129.4kb   36.8kb  clean
 
-mean uplink 129.4 kbit/s, downlink 31.5 kbit/s; video frame 16183 bytes at 1.0 FPS
+mean uplink 129.4 kbit/s, downlink 36.8 kbit/s; video frame 16183 bytes at 1.0 FPS
 wrote docs/article-gemini4/evidence/stock-both.json

@@ -1,18 +1,18 @@
-# 2026-12-10T13:34:58-05:00 revision biometric-scout-gemini4-00001-5p2 (google-adk 2.16.0, google-genai 3.9.0, fastapi 0.167.0 (image build, cloud-run-deploy-3.txt); client SCAN_SETTLE_MS=500): --rounds 2
-  custom              digit 1: OK       reported=1 latency=0.52s  speech="one digit."
-  custom              digit 2: OK       reported=2 latency=0.45s  speech="two digits."
-  custom              digit 3: OK       reported=3 latency=0.44s  speech="three digits."
-  custom              digit 4: OK       reported=4 latency=0.75s  speech="four digits."
-  custom              digit 5: OK       reported=5 latency=0.72s  speech="five digits."
-  custom              digit 1: OK       reported=1 latency=0.73s  speech="one digit."
+# 2026-12-11T13:40:43-05:00 revision biometric-scout-gemini4-00003-7kt (git 74e640d, google-adk 2.16.1, google-genai 3.9.0, fastapi 0.167.0, uvicorn 0.56.0, websockets 17.4 (image build, cloud-run-deploy-4.txt); client SCAN_SETTLE_MS=500): --rounds 2
+  custom              digit 1: OK       reported=1 latency=0.62s  speech="one digit."
+  custom              digit 2: OK       reported=2 latency=0.68s  speech="two digits."
+  custom              digit 3: OK       reported=3 latency=0.66s  speech="three digits."
+  custom              digit 4: OK       reported=4 latency=0.9s   speech="four digits."
+  custom              digit 5: OK       reported=5 latency=0.6s   speech="five digits."
+  custom              digit 1: OK       reported=1 latency=0.59s  speech="one digit."
   custom              digit 2: OK       reported=2 latency=0.71s  speech="two digits."
-  custom              digit 3: OK       reported=3 latency=0.73s  speech="three digits."
-  custom              digit 4: OK       reported=4 latency=0.7s   speech="four digits."
-  custom              digit 5: OK       reported=5 latency=1.46s  speech="five digits."
+  custom              digit 3: OK       reported=3 latency=0.68s  speech="three digits."
+  custom              digit 4: OK       reported=4 latency=0.46s  speech="four digits."
+  custom              digit 5: OK       reported=5 latency=0.5s   speech="five digits."
 
 condition               hits     p50    p90         up      down  outcome
 --------------------------------------------------------------------------------------
-custom               10/10 ##########   0.72s  1.46s   129.4kb   31.3kb  clean
+custom               10/10 ##########   0.66s  0.90s   129.4kb   34.3kb  clean
 
-mean uplink 129.4 kbit/s, downlink 31.3 kbit/s; video frame 16183 bytes at 1.0 FPS
+mean uplink 129.4 kbit/s, downlink 34.3 kbit/s; video frame 16183 bytes at 1.0 FPS
 wrote docs/article-gemini4/evidence/cloud-run-3-scan.json

@@ -1,0 +1,3 @@
+# 2026-12-11T13:05:52-05:00 google-genai 3.9.0: live.connect() sets setup.model to t.t_model(client, model) (live.py line 1024, 1068)
+model='gemini-4-live'          -> setup.model='models/gemini-4-live'
+model='models/gemini-4-live'   -> setup.model='models/gemini-4-live'

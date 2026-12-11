@@ -1,6 +1,6 @@
 # Unpinned on purpose: this project runs the latest release of everything.
 # scripts/install_deps.sh installs with --upgrade, so a run never downgrades.
-# If a new release breaks something, monkey patch it (adk_patches.py); never pin back.
+# If a new release breaks something, monkey patch it in one module of our code; never pin back.
 google-adk
 google-genai
 fastapi

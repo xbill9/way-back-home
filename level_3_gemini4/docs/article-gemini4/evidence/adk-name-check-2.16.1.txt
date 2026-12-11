@@ -1,0 +1,10 @@
+# 2026-12-11T12:07:41-05:00 google-adk 2.16.1 from /home/xbill/.pyenv/versions/3.14.7/lib/python3.14/site-packages/google/adk, google-genai 3.9.0, websockets 17.4; adk_patches NOT imported
+model                                  _is_gemini_3_x_live  LLMRegistry.resolve
+gemini-2.5-flash-native-audio-latest   False                ok
+gemini-3.1-flash-live-preview          True                 ok
+gemini-3.5-live-translate-preview      False                ok
+gemini-3.8-live                        True                 ok
+gemini-3.8-live-extended-thinking      True                 ok
+gemini-4-live                          True                 ok
+models/gemini-4-live                   True                 ValueError: Model models/gemini-4-live not found.
+gemini-4-live-translate                False                ok
