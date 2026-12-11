@@ -4,7 +4,7 @@ published: false
 series: ADK
 description: "Gemini 4 Live against the Live previews, and ADK 2.16.1 against the releases before it, measured on one camera-and-voice agent: the model id, the frame field, proactive audio, tool scheduling and thinking."
 tags: python, googleadk, gemini, geminilive
-cover_image: https://raw.githubusercontent.com/xbill9/way-back-home/main/level_3_gemini4/docs/article-gemini4/devto-cover.d81e006d.jpg
+cover_image: https://raw.githubusercontent.com/xbill9/way-back-home/main/level_3_gemini4/docs/article-gemini4/devto-cover.2a2b05f3.jpg
 ---
 
 Gemini 4 Live is a single Live endpoint, `gemini-4-live`. The previews came as a family of names: Gemini 2.5 Flash Native Audio, Gemini 3.1 Flash Live Preview, and Gemini 3.8 Live beside a separate Extended Thinking model, both of which Gemini 4 Live replaces. It keeps the token limits of Gemini 3.1 Flash Live and its refusals of `TEXT` output and affective dialog. Three things change for an agent: proactive audio is always on and an explicit `proactive_audio=False` closes the session, thinking above `MINIMAL` refuses tool response scheduling, and a `BLOCKING` tool result makes the model call the tool again. It also holds 1,645 image tokens for 90 camera frames where Gemini 3.1 Flash Live holds 10,710, and answers a scan in a median 0.62 s against 0.66 s.
