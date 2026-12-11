@@ -1,15 +1,17 @@
 ---
-title: "Do I Need a Monkey Patch for Gemini 4 Live?"
+title: "Gemini 4 Live Models and ADK Agents: What Changed?"
 published: false
 series: ADK
-description: "Not on ADK 2.16.1: Gemini 4 Live runs on plain ADK as the bare string gemini-4-live. On ADK 2.16.0 it gets its camera frames in mediaChunks, a field it accepts and never shows the model."
+description: "Gemini 4 Live against the Live previews, and ADK 2.16.1 against the releases before it, measured on one camera-and-voice agent: the model id, the frame field, proactive audio, tool scheduling and thinking."
 tags: python, googleadk, gemini, geminilive
 cover_image: https://raw.githubusercontent.com/xbill9/way-back-home/main/level_3_gemini4/docs/article-gemini4/devto-cover.d81e006d.jpg
 ---
 
-Not on ADK 2.16.1. The agent takes `Agent(model="gemini-4-live")`, ADK sends the camera frames in the field Gemini 4 Live reads, and the scanner scores 10 of 10 with no workaround in the code. On ADK 2.16.0 the same agent sends its frames in `mediaChunks`, which Gemini 4 Live accepts without an error and never puts in front of the model: it reported one finger on every scan.
+Gemini 4 Live is a single Live endpoint, `gemini-4-live`. The previews came as a family of names: Gemini 2.5 Flash Native Audio, Gemini 3.1 Flash Live Preview, and Gemini 3.8 Live beside a separate Extended Thinking model, both of which Gemini 4 Live replaces. It keeps the token limits of Gemini 3.1 Flash Live and its refusals of `TEXT` output and affective dialog. Three things change for an agent: proactive audio is always on and an explicit `proactive_audio=False` closes the session, thinking above `MINIMAL` refuses tool response scheduling, and a `BLOCKING` tool result makes the model call the tool again. It also holds 1,645 image tokens for 90 camera frames where Gemini 3.1 Flash Live holds 10,710, and answers a scan in a median 0.62 s against 0.66 s.
 
-This article covers what changed in the ADK biometric scanner demo between Gemini 3.1 Flash Live on ADK 2.6.3 and Gemini 4 Live on ADK 2.16.1: the gotchas, what `mediaChunks` is, the ways to run a Live model through ADK, and a fix for the first scan of a session, which a real browser misread. Every measurement here was taken on 2026-12-11 on ADK 2.16.1, google-genai 3.9.0, FastAPI 0.167.0 and websockets 17.4, against the real Live API, with the same backend, the same five hand images and the same scoring script.
+ADK caught up in 2.16.1. ADK 2.6.3 and 2.16.0 recognise a Live model by a name starting with `gemini-3.`, so they drive `gemini-4-live` as a legacy model: camera frames go out in `mediaChunks`, a field Gemini 4 Live accepts and never shows the model, and the scanner scores 2 of 10. ADK 2.16.1 widens the check to every Gemini 3-or-later Live model, sends frames as `video`, removes `proactive_audio` from the connect config for Gemini 4, and copies `interaction_status` onto the turn-complete event. The agent takes the bare string, `Agent(model="gemini-4-live")`, with no monkey patch, and scores 10 of 10.
+
+This article walks the ADK biometric scanner demo from Gemini 3.1 Flash Live on ADK 2.6.3 to Gemini 4 Live on ADK 2.16.1: what `mediaChunks` is, the ways to run a Live model through ADK, what Gemini 4 Live accepts and refuses, and a fix for the first scan of a session, which a real browser misread. Every measurement here was taken on 2026-12-11 on ADK 2.16.1, google-genai 3.9.0, FastAPI 0.167.0 and websockets 17.4, against the real Live API, with the same backend, the same five hand images and the same scoring script.
 
 ```console
 git clone https://github.com/xbill9/way-back-home
