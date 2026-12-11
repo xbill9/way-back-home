@@ -277,7 +277,7 @@ custom               10/10 ##########   0.67s  0.72s   129.4kb   32.8kb  clean
 custom               10/10 ##########   0.69s  0.76s   129.4kb   31.8kb  clean
 ```
 
-Both sessions ended with 1,645 image tokens. The backend uses the bare string and strips a `models/` prefix from a `MODEL_ID` set in the environment.
+Both sessions ended with 1,645 image tokens. The backend uses the bare string and strips a `models/` prefix from a `MODEL_ID` set in the environment. The registry rejects the prefix for every Gemini model, `models/gemini-2.5-flash` included; that is google/adk-python issue #8618.
 
 ---
 
@@ -634,6 +634,7 @@ The strategy for moving a Gemini Live agent to a new model and ADK release was v
 - [ADK: Live models](https://adk.dev/live/models)
 - [ADK: Live architectures](https://adk.dev/live/architectures)
 - [google/adk-python issue #8494: Live models after Gemini 3.x get the legacy realtime protocol](https://github.com/google/adk-python/issues/8494)
+- [google/adk-python issue #8618: LLMRegistry rejects the `models/` prefix](https://github.com/google/adk-python/issues/8618)
 - [google/adk-python v2.16.1 release](https://github.com/google/adk-python/releases/tag/v2.16.1)
 - [Do I Still Need a Monkey Patch for Gemini Live?](https://dev.to/gde/do-i-still-need-a-monkey-patch-for-gemini-live-4c3e)
 - [Source for this article: level_3_gemini4](https://github.com/xbill9/way-back-home/tree/main/level_3_gemini4)
