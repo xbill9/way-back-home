@@ -290,6 +290,20 @@ rec(
     {"k": sum(h), "n": len(h)},
     "cloud-run-3-scan.json",
 )
+lf, ll = first_and_later(["first-scan-gap-0.2-now"])
+rec(
+    "local_primed_gap_0_2",
+    "Locally, primed, 0.2 s with the default wording: 23 of 24, one first scan naming the held hand",
+    {"k": 23, "n": 24, "first_misses_primed": 1},
+    {
+        "k": sum(hits(lf)) + sum(hits(ll)),
+        "n": len(lf) + len(ll),
+        "first_misses_primed": sum(
+            r["reported"] == 1 and r["outcome"] != "hit" for r in lf
+        ),
+    },
+    "first-scan-gap-0.2-now.json",
+)
 cf, cl = first_and_later(["cloud-run-3-es-primed"])
 rec(
     "cloud_run_es_primed",

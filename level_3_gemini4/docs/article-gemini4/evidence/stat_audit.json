@@ -504,6 +504,24 @@
       "conclusion": "HOLDS"
     },
     {
+      "id": "local_primed_gap_0_2",
+      "statement": "Locally, primed, 0.2 s with the default wording: 23 of 24, one first scan naming the held hand",
+      "paper_value": {
+        "k": 23,
+        "n": 24,
+        "first_misses_primed": 1
+      },
+      "paper_source": "devto-gemini4-live-adk216.md",
+      "computed": {
+        "k": 23,
+        "n": 24,
+        "first_misses_primed": 1
+      },
+      "verdict": "VERIFIED",
+      "reason": "first-scan-gap-0.2-now.json",
+      "conclusion": "HOLDS"
+    },
+    {
       "id": "cloud_run_es_primed",
       "statement": "Cloud Run, Spanish, primed: 6/6 first, 18/18 later",
       "paper_value": [
