@@ -45,7 +45,7 @@ Cloud Run service is **`biometric-scout-gemini4`**, so a deploy from here leaves
 
 The one-call line in instruction rule 5 is gated (`_SCAN_INDEPENDENCE` in `agent.py`) so the prompt stays byte-identical to `level_3_new` on every other model. Turn coverage defaults to `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO`, so every frame sent is billed and contextualised; the `VIDEO_FPS` clamp is the only bound on that.
 
-The walkie-talkie wire trace that found the repeat run (turn_complete arrives *before* our tool response, contrary to ADK's own comment), the clever-chatter 1007s, the SILENT-was-mute measurements are in `GEMINI.md` → "Live audio EAP … (history)".
+The walkie-talkie wire trace that found the repeat run (turn_complete arrives *before* our tool response, contrary to ADK's own comment), the clever-chatter 1007s and the SILENT-was-mute measurements are in `GEMINI.md` → "Live audio EAP … (history)".
 
 `./testmodels.sh` needs a root `.env` (`./init.sh` or `./set_env.sh`). **google-genai 3.x's `Client` defaults to API version `v1`, whose `models.list()` carries no Live models** (29 models, none Live, on 3.9.0 2026-12-10); `list_models.py` passes `http_options={"api_version": "v1beta"}`, where all 12 appear (`gemini-transcribe-live-1` joined on 2026-12-10), `gemini-4-live` included. ADK's own Live connection is unaffected.
 
