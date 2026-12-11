@@ -1,0 +1,23 @@
+# 2026-12-11T11:43:33-05:00 label=adk-2.16.1-pypi-no-patch rounds=2 scan: defaults env: ADK_PATCHES=0
+# google-adk==2.16.1 imported from /home/xbill/.pyenv/versions/3.14.7/lib/python3.14/site-packages/google/adk
+# google-genai==3.9.0
+# fastapi==0.167.0
+# uvicorn==0.56.0
+# websockets==17.4
+  custom              digit 1: OK       reported=1 latency=0.37s  speech="one digit."
+  custom              digit 2: OK       reported=2 latency=0.43s  speech="two digits."
+  custom              digit 3: OK       reported=3 latency=0.45s  speech="three digits."
+  custom              digit 4: OK       reported=4 latency=0.68s  speech="four digits."
+  custom              digit 5: OK       reported=5 latency=0.67s  speech="five digits."
+  custom              digit 1: OK       reported=1 latency=0.61s  speech="one digit."
+  custom              digit 2: OK       reported=2 latency=0.64s  speech="two digits."
+  custom              digit 3: OK       reported=3 latency=0.66s  speech="three digits."
+  custom              digit 4: OK       reported=4 latency=0.68s  speech="four digits."
+  custom              digit 5: OK       reported=5 latency=0.74s  speech="five digits."
+
+condition               hits     p50    p90         up      down  outcome
+--------------------------------------------------------------------------------------
+custom               10/10 ##########   0.66s  0.74s   129.4kb   32.0kb  clean
+
+mean uplink 129.4 kbit/s, downlink 32.0 kbit/s; video frame 16183 bytes at 1.0 FPS
+wrote docs/article-gemini4/evidence/adk-2.16.1-pypi-no-patch.json

@@ -113,7 +113,7 @@ def _live_check_name() -> str:
 def _patch_targets_this_adk() -> bool:
     from . import adk_patches
 
-    return adk_patches._ORIGINAL_IS_GEMINI_3_X_LIVE is not None
+    return adk_patches.needed()
 
 
 class TestAdkPatch(unittest.TestCase):
