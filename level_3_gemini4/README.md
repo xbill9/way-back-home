@@ -1,6 +1,6 @@
 # Alpha Rescue Drone - Biometric Security System (Mission Alpha)
 
-This project implements a real-time biometric security system for the Alpha Rescue Drone Fleet. It leverages **Gemini 4 Live** (`models/gemini-4-live`) and the **Google Agent Development Kit (ADK)** to verify hand gestures via a live multimodal stream.
+This project implements a real-time biometric security system for the Alpha Rescue Drone Fleet. It leverages **Gemini 4 Live** (`gemini-4-live`) and the **Google Agent Development Kit (ADK)** to verify hand gestures via a live multimodal stream.
 
 ## Overview
 
@@ -18,7 +18,7 @@ The system acts as a "Security Interrogator" that requires a specific sequence o
 -   **Mock Server Integration**: A high-fidelity mock mode (`mock.sh`) allows for frontend development with a persistent banner ticker and simulated model responses.
 
 -   **Multimodal Streaming**: Bidirectional WebSocket connection handling synchronized Video (frames), Audio (16kHz PCM), and Text.
--   **Gemini 4 Live Integration**: Runs on `models/gemini-4-live`, the Live API model announced 2026-12-02, including native audio processing and complex tool-calling.
+-   **Gemini 4 Live Integration**: Runs on `gemini-4-live`, the Live API model announced 2026-12-02, including native audio processing and complex tool-calling.
 
 ## Project Structure
 

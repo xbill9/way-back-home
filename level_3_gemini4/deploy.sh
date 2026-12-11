@@ -89,7 +89,7 @@ gcloud run deploy "${SERVICE_NAME}" \
   --timeout=3600 \
   --min-instances=1 \
   --labels=dev-tutorial=multi-modal \
-  --set-env-vars="GOOGLE_CLOUD_PROJECT=${PROJECT_ID},GOOGLE_CLOUD_LOCATION=${REGION},GOOGLE_GENAI_USE_VERTEXAI=False,MODEL_ID=models/gemini-4-live,ALLOWED_ORIGINS=${ALLOWED_ORIGINS}" \
+  --set-env-vars="GOOGLE_CLOUD_PROJECT=${PROJECT_ID},GOOGLE_CLOUD_LOCATION=${REGION},GOOGLE_GENAI_USE_VERTEXAI=False,MODEL_ID=gemini-4-live,ALLOWED_ORIGINS=${ALLOWED_ORIGINS}" \
   --set-secrets="GOOGLE_API_KEY=${SECRET_NAME}:latest,GEMINI_API_KEY=${SECRET_NAME}:latest,GEMINI_KEY=${SECRET_NAME}:latest"
 
 if [ -z "$ALLOWED_ORIGINS" ]; then

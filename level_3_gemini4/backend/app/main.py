@@ -829,11 +829,10 @@ async def websocket_endpoint(
             # hands the call over immediately instead of buffering it until the
             # next turn boundary. ADK 2.16.1 does that for every Gemini 3.0-or-later Live model.
             #
-            # The `interaction_status` field the EAP announced as the
-            # definitive idle signal cannot be surfaced here yet: ADK rebuilds
-            # every server message into an LlmResponse, which is
-            # `extra="forbid"` and has no such field, so the value is dropped
-            # before this loop regardless of which SDK is installed.
+            # ADK 2.16 copies the server's `interaction_status` onto the
+            # turn_complete event (`event.interaction_status`: IN_PROGRESS or
+            # IDLE). Nothing here needs it, since no code treats turn_complete
+            # as the end of the model's work.
             # Context size per turn, logged next to the calls so "why do later
             # scans repeat more?" can be answered with a correlation rather than
             # a theory: every video frame is folded into the turn, so context

@@ -4,7 +4,7 @@ Everything that depends on *which* Live model is in use lives here, so main.py
 and agent.py can ask a question instead of pattern-matching model names in
 three places.
 
-Production is `models/gemini-4-live` (Gemini 4 Live, announced 2026-12-02).
+Production is `gemini-4-live` (Gemini 4 Live, announced 2026-12-02).
 Measured against the real endpoint on 2026-12-05 with a `~/gemini.key` key:
 
     response_modalities=["TEXT"]          1007, AUDIO is the only modality
@@ -29,12 +29,11 @@ from __future__ import annotations
 import os
 import sys
 
-from google.adk.models.google_llm import Gemini
 from google.genai import types
 
 from . import wire_trace  # noqa: F401  -- diagnostic, inert unless WIRE_TRACE is set
 
-GEMINI_4_LIVE = "models/gemini-4-live"
+GEMINI_4_LIVE = "gemini-4-live"
 DEFAULT_MODEL_ID = GEMINI_4_LIVE
 
 # `adk run` drives generateContent, which every Live-only model 404s on.
@@ -47,11 +46,13 @@ DEFAULT_THINKING_LEVEL = "MINIMAL"
 
 
 def normalize_model_id(model_id: str) -> str:
-    """Strip quotes/whitespace and add the `models/` prefix to Gemini 4 Live ids."""
-    candidate = model_id.strip().strip('"').strip("'")
-    if candidate.startswith("gemini-4") and "-live" in candidate:
-        return f"models/{candidate}"
-    return candidate
+    """Strip quotes, whitespace and a `models/` prefix.
+
+    ADK's registry resolves `gemini-4-live` and rejects `models/gemini-4-live`,
+    and google-genai sends `models/gemini-4-live` in the setup message either
+    way, so the bare id is what goes to `Agent(model=...)`.
+    """
+    return model_id.strip().strip('"').strip("'").removeprefix("models/")
 
 
 def _bare_name(model_id: str) -> str:
@@ -107,20 +108,6 @@ def get_model_id() -> str:
 
     if is_adk_run and is_live_only(model_id):
         return CLI_FALLBACK_MODEL
-    return model_id
-
-
-def build_live_model(model_id: str) -> str | Gemini:
-    """The value to hand to `Agent(model=...)`.
-
-    Gemini 4 Live ids get a plain `Gemini` instance, because ADK's registry
-    does not resolve the `models/`-prefixed id (2.16.0 and 2.16.1: "Model
-    models/gemini-4-live not found"). Everything else stays a string, resolved
-    by ADK's registry as before.
-    """
-    model_id = normalize_model_id(model_id)
-    if is_gemini_4_live(model_id):
-        return Gemini(model=model_id)
     return model_id
 
 

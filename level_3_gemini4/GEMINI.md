@@ -42,7 +42,7 @@ https://developer.chrome.com/blog/audio-worklet
 
 ### Key Technical Specifications
 
--   **Model ID:** `models/gemini-4-live` (default in this project; see "Gemini 4 Live" below). This rig was copied from `level_3_walkie`, whose `models/walkie-talkie` EAP endpoint now answers `1008 ... not found` on the same key. The specifications in this section still describe `gemini-3.1-flash-live-preview`; the Gemini 4 audio model card is https://deepmind.google/models/model-cards/gemini-4-audio.
+-   **Model ID:** `gemini-4-live` (default in this project; see "Gemini 4 Live" below). This rig was copied from `level_3_walkie`, whose `models/walkie-talkie` EAP endpoint now answers `1008 ... not found` on the same key. The specifications in this section still describe `gemini-3.1-flash-live-preview`; the Gemini 4 audio model card is https://deepmind.google/models/model-cards/gemini-4-audio.
 -   **Context Window:** 128K tokens (Input) / 64K tokens (Output).
 -   **Modality:** Natively multimodal. Supports Text, Image, Audio, and Video as input; Text and Audio as output.
 -   **Audio architecture:** *Unresolved.* This file has claimed "native audio ... without external TTS/STT engines" while the `RESPONSE_MODALITY` comment in `main.py` calls the model half-cascade. Neither the model card nor the Live API guide states which is true -- the guide does not mention `gemini-3.1-flash-live-preview` at all yet. Circumstantially the half-cascade reading fits, since proactive audio and affective dialogue are native-audio features and 3.1 Flash Live supports neither, but that is inference. Do not rely on either claim; nothing in this project's behaviour depends on it.
@@ -121,9 +121,7 @@ from google.adk.agents import Agent
 
 root_agent = Agent(
     name="biometric_agent",
-    # A model id, or a Gemini instance when ADK's registry cannot resolve the
-    # id -- which is the case for both EAP models. See live_models.py.
-    model=build_live_model(MODEL_ID),
+    model=MODEL_ID,  # "gemini-4-live"; ADK's registry resolves the bare id
     generate_content_config=build_generate_content_config(MODEL_ID),
     tools=_build_tools(),
     instruction="..."
@@ -148,8 +146,8 @@ The `Runner` connects the agent to the FastAPI application and manages the execu
 ### Model Selection & Fallback
 
 The system selects the model ID based on the execution context (`live_models.get_model_id()`):
--   **Default**: `models/gemini-4-live`.
--   **Override**: `MODEL_ID`. A bare `gemini-4-live` is normalised to `models/gemini-4-live`.
+-   **Default**: `gemini-4-live`.
+-   **Override**: `MODEL_ID`. A `models/` prefix is stripped, because ADK's registry rejects `models/gemini-4-live`; google-genai adds the prefix to the setup message itself.
 -   **Fallback**: `gemini-2.5-flash` is used automatically when running via `adk run` (CLI) to avoid 404 errors, since every Live-only model rejects `generateContent`. The check is "is this model Live-only", not "is this model the default" -- an explicit `MODEL_ID` pointing at another Live model used to sail past it into the 404 it exists to prevent.
 
 ### WebSocket Integration & Proactivity
@@ -374,7 +372,7 @@ This was drift from `level_3_new`, which the EAP port was only supposed to chang
 
 Three EAP config rules, all of them "do not set the field": affective dialogue is **removed** from the API; proactive audio is permanently on and `proactiveAudio: false` is a **hard error**; `RESPONSE_MODALITY=TEXT` is unsupported (`main.py` logs an error and forces AUDIO — read the output transcript instead). Turn coverage defaults to `TURN_INCLUDES_AUDIO_ACTIVITY_AND_ALL_VIDEO` (as it already did on 3.1), so every frame sent is billed and contextualised; the `VIDEO_FPS` clamp is the only bound on that.
 
-**`interaction_status` cannot be surfaced through ADK**, despite the EAP follow-up recommending it as the definitive idle signal. ADK rebuilds every server message into an `LlmResponse`, which is `extra="forbid"` and has no such field, so the value is dropped before `main.py` sees it — installing the private `google_genai-2.14.0` wheel changes nothing, and that wheel is both a downgrade from the pinned 2.17.0 and mTLS-only (so unavailable to the Docker build). Nothing here needs it: no client code ever treated `turn_complete` as an idle signal. See `GEMINI.md` → "Live audio EAP".
+**`interaction_status` reaches the app through ADK 2.16** as `event.interaction_status` on the turn_complete event (`IN_PROGRESS` / `IDLE`); ADK copies it from `server_content` in `gemini_llm_connection.py`. Nothing here needs it: no client code treats `turn_complete` as an idle signal.
 
 ## Developer Workflow
 

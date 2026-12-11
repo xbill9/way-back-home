@@ -80,7 +80,8 @@ def _rewrite(msg: dict) -> dict:
             if mime.startswith("image/"):
                 return {key: {"video": chunks[0]}}
     if ri is not None and FORCE_VIDEO == "media" and ri.get("video"):
-        return {key: {"media_chunks": [ri["video"]]}}
+        # The key google-genai itself writes for send_realtime_input(media=...).
+        return {key: {"mediaChunks": [ri["video"]]}}
     if ri is not None and FORCE_TEXT == "client" and ri.get("text"):
         return {
             "client_content": {

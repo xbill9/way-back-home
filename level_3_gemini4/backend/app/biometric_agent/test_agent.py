@@ -50,7 +50,7 @@ class TestBiometricAgent(unittest.TestCase):
         first call (STORM_NUDGE_AFTER defaults to 1 when this is SILENT). SILENT
         on its own is a mute scanner -- which is exactly how it shipped once.
         """
-        for model in ("models/gemini-4-live",):
+        for model in ("gemini-4-live",):
             for tool in _build_tools(model):
                 self.assertEqual(
                     tool.response_scheduling,
@@ -71,7 +71,7 @@ class TestBiometricAgent(unittest.TestCase):
         for level in ("LOW", "MEDIUM", "HIGH"):
             env = {"THINKING_LEVEL": level, "SCHEDULING": "SILENT"}
             with self.subTest(level=level), mock.patch.dict(os.environ, env):
-                for tool in _build_tools("models/gemini-4-live"):
+                for tool in _build_tools("gemini-4-live"):
                     self.assertIsNone(tool.response_scheduling, tool.name)
                     self.assertEqual(tool.behavior, types.Behavior.NON_BLOCKING)
 
@@ -79,7 +79,7 @@ class TestBiometricAgent(unittest.TestCase):
         from unittest import mock
 
         with mock.patch.dict(os.environ, {"THINKING_LEVEL": "minimal"}):
-            for tool in _build_tools("models/gemini-4-live"):
+            for tool in _build_tools("gemini-4-live"):
                 self.assertEqual(
                     tool.response_scheduling, types.FunctionResponseScheduling.SILENT
                 )
@@ -108,7 +108,7 @@ class TestBiometricAgent(unittest.TestCase):
         sys.argv = ["test_agent.py"]
 
         model_id = get_model_id()
-        self.assertEqual(model_id, "models/gemini-4-live")
+        self.assertEqual(model_id, "gemini-4-live")
 
         sys.argv = original_argv
         if original_model:

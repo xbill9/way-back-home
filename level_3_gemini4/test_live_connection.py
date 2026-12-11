@@ -3,7 +3,7 @@
 BILLED. Excluded from default collection (see pytest.ini); run it by path:
 
     python -m pytest test_live_connection.py -s
-    MODEL_ID=models/gemini-4-live-translate python test_live_connection.py
+    MODEL_ID=gemini-4-live-translate python test_live_connection.py
 
 This is the fastest way to prove EAP access, since the only symptom of a
 non-allowlisted project is the socket refusing to open. It talks to google-genai
@@ -24,9 +24,9 @@ load_dotenv("backend/app/biometric_agent/.env")
 api_key = os.getenv("GOOGLE_API_KEY")
 client = genai.Client(api_key=api_key)
 
-# Matches the project default (models/gemini-4-live). Override to check
+# Matches the project default (gemini-4-live). Override to check
 # another Live model.
-model_id = os.getenv("MODEL_ID", "models/gemini-4-live").strip("\"'")
+model_id = os.getenv("MODEL_ID", "gemini-4-live").strip("\"'")
 
 
 @pytest.mark.anyio

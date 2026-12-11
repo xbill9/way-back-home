@@ -41,7 +41,7 @@ GENAI_MODEL="gemini-2.5-flash"
 GOOGLE_API_KEY=$GOOGLE_API_KEY
 GEMINI_API_KEY=$GOOGLE_API_KEY
 GEMINI_KEY=$GOOGLE_API_KEY
-MODEL_ID="models/gemini-4-live"
+MODEL_ID="gemini-4-live"
 SERVICE_NAME=biometric-scout-gemini4
 EOF
 

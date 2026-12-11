@@ -20,7 +20,6 @@ from .live_models import (
     DEFAULT_MODEL_ID,
     GEMINI_4_LIVE,
     build_generate_content_config,
-    build_live_model,
     get_model_id,
     is_gemini_4_live,
     normalize_model_id,
@@ -28,7 +27,7 @@ from .live_models import (
 )
 
 PRE_4 = "gemini-3.1-flash-live-preview"
-TRANSLATE = "models/gemini-4-live-translate"
+TRANSLATE = "gemini-4-live-translate"
 
 
 class TestModelIdResolution(unittest.TestCase):
@@ -41,7 +40,7 @@ class TestModelIdResolution(unittest.TestCase):
             self.assertEqual(get_model_id(), GEMINI_4_LIVE)
         self.assertEqual(DEFAULT_MODEL_ID, GEMINI_4_LIVE)
 
-    def test_bare_name_gets_the_models_prefix(self):
+    def test_bare_name_is_kept(self):
         self.assertEqual(normalize_model_id("gemini-4-live"), GEMINI_4_LIVE)
         self.assertEqual(normalize_model_id('"gemini-4-live"'), GEMINI_4_LIVE)
         self.assertEqual(normalize_model_id(" gemini-2.5-flash "), "gemini-2.5-flash")
@@ -89,15 +88,14 @@ class TestCapabilityMatrix(unittest.TestCase):
 
 
 class TestModelConstruction(unittest.TestCase):
-    def test_gemini_4_live_becomes_a_plain_gemini_instance(self):
-        """ADK's registry rejects the `models/`-prefixed id, so hand it an instance."""
-        model = build_live_model(GEMINI_4_LIVE)
-        self.assertIs(type(model), Gemini)
-        self.assertEqual(model.model, GEMINI_4_LIVE)
+    def test_prefixed_id_is_stripped(self):
+        """ADK's registry rejects `models/gemini-4-live`; the bare id resolves."""
+        self.assertEqual(normalize_model_id("models/gemini-4-live"), GEMINI_4_LIVE)
 
-    def test_other_ids_stay_strings(self):
-        """Unchanged path: ADK resolves the name exactly as it did before."""
-        self.assertEqual(build_live_model(PRE_4), PRE_4)
+    def test_adk_registry_resolves_the_bare_id(self):
+        from google.adk.models.registry import LLMRegistry
+
+        self.assertIs(LLMRegistry.resolve(GEMINI_4_LIVE), Gemini)
 
 
 def _live_check_name() -> str:

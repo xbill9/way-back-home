@@ -51,7 +51,7 @@ def write_session(
         json.dumps(
             {
                 "session_id": "abc123",
-                "model_id": "models/gemini-4-live",
+                "model_id": "gemini-4-live",
                 "duration_ms": 20000,
                 "audio": {
                     "input": {
@@ -95,7 +95,7 @@ def test_recorder_round_trips_a_session(tmp_path):
         tmp_path,
         user_id="user1",
         session_id="s1",
-        model_id="models/gemini-4-live",
+        model_id="gemini-4-live",
         config={"input_sample_rate": 16000, "video_fps": 1.0},
     )
     rec.add_input_audio(b"\x01\x02" * 100)
@@ -108,7 +108,7 @@ def test_recorder_round_trips_a_session(tmp_path):
     assert out is not None
 
     manifest = json.loads((out / "manifest.json").read_text())
-    assert manifest["model_id"] == "models/gemini-4-live"
+    assert manifest["model_id"] == "gemini-4-live"
     assert manifest["audio"]["input"]["sample_rate"] == 16000
     assert manifest["audio"]["input"]["bytes"] == 200
     assert manifest["audio"]["output"]["sample_rate"] == 24000
@@ -724,4 +724,4 @@ def test_submission_md_surfaces_the_anomaly(tmp_path):
 
     assert "Anomalies" in body
     assert "markdown_in_audio_transcript" in body
-    assert "models/gemini-4-live" in body
+    assert "gemini-4-live" in body

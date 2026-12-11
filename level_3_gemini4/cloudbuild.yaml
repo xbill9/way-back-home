@@ -32,7 +32,7 @@ steps:
       # ALLOWED_ORIGINS gates the WebSocket handshake, which CORS does not cover.
       # Empty means accept any origin -- set _ALLOWED_ORIGINS to the service URL.
       - '--set-env-vars'
-      - 'GOOGLE_GENAI_USE_VERTEXAI=False,GOOGLE_CLOUD_PROJECT=$PROJECT_ID,GOOGLE_CLOUD_LOCATION=${_REGION},MODEL_ID=models/gemini-4-live,ALLOWED_ORIGINS=${_ALLOWED_ORIGINS}'
+      - 'GOOGLE_GENAI_USE_VERTEXAI=False,GOOGLE_CLOUD_PROJECT=$PROJECT_ID,GOOGLE_CLOUD_LOCATION=${_REGION},MODEL_ID=gemini-4-live,ALLOWED_ORIGINS=${_ALLOWED_ORIGINS}'
       # The API key comes from Secret Manager, never from a build substitution
       # (substitutions are retained in build history and readable there).
       - '--set-secrets'

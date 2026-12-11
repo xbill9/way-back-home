@@ -9,7 +9,6 @@ from google.genai import types
 
 from .live_models import (
     build_generate_content_config,
-    build_live_model,
     get_model_id,
     is_gemini_4_live,
     thinks_deeply,
@@ -241,9 +240,7 @@ _SCAN_INDEPENDENCE = (
 
 root_agent = Agent(
     name="biometric_agent",
-    # An id, or a model instance when the id is one ADK's registry cannot
-    # resolve. See live_models.build_live_model().
-    model=build_live_model(MODEL_ID),
+    model=MODEL_ID,
     generate_content_config=build_generate_content_config(MODEL_ID),
     tools=_build_tools(),
     instruction=f"""

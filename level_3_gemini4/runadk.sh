@@ -29,7 +29,7 @@ GOOGLE_GENAI_USE_VERTEXAI=False
 GOOGLE_API_KEY=$GOOGLE_API_KEY
 GEMINI_API_KEY=$GOOGLE_API_KEY
 GEMINI_KEY=$GOOGLE_API_KEY
-MODEL_ID=models/gemini-4-live
+MODEL_ID=gemini-4-live
 EOF
 
 # The dev UI loads a live API key, so it binds to loopback by default.
