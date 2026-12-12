@@ -1,5 +1,3 @@
-# 2026-12-11T13:39:00-05:00 browser rounds, local server on 8081 (backend at 74e640d), current client (burst, then SCAN_SETTLE_MS=500; bundle index-D4ikG_Of.js), default SCAN_STIMULUS; google-adk 2.16.1, google-genai 3.9.0, fastapi 0.167.0, uvicorn 0.56.0, websockets 17.4; tab visible throughout
+# 2026-12-11T19:54:02-05:00 browser rounds, local server on 8081 (backend at a32a0f8), current client (burst, then SCAN_SETTLE_MS=500; bundle index-D4ikG_Of.js), default SCAN_STIMULUS; google-adk 2.16.1, google-genai 3.9.0, fastapi 0.168.0, uvicorn 0.56.0, websockets 17.4; tab visible throughout
 # scripts/browser_standin.js, standin.rounds(6, {hold: 12000, poseToSay: 700, between: 7000})
-1:5->5 1:3->3 1:2->2 1:1->1 2:5->5 2:1->1 2:3->3 2:2->2 3:3->3 3:5->5 3:4->4 3:2->2 4:2->2 4:4->4 4:5->5 4:3->3 5:5->5 5:4->4 5:2->2 5:1->1 6:2->2 6:3->3 6:5->5 6:1->1
-correct 24/24, one match frame per scan
-wire: 24 scans, 24 report_digit calls; ms from the later burst frame to the scan text: min 352 max 503 over 20 scans with an identifiable burst
+1:2->2 1:4->4 1:3->3 1:1->1 2:2->2 2:5->5 2:3->3 2:1->1 3:3->3 3:4->4 3:2->2 3:1->1 4:5->5 4:2->2 4:4->4 4:3->3 5:4->4 5:5->5 5:3->3 5:1->1 6:1->1 6:2->2 6:5->5 6:3->3

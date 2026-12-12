@@ -1,121 +1,121 @@
-# 2026-12-11T12:43:08-05:00 label=first-scan-stimulus-now rounds=1 scan: --prime 1:12 --digits 4,2 --hold 7 --stimulus-delay 0.5 --sessions 36 env: SCAN_STIMULUS=Scan now: count the fingers on the hand in the newest frame.
+# 2026-12-11T19:14:07-05:00 label=first-scan-stimulus-now rounds=1 scan: --prime 1:12 --digits 4,2 --hold 7 --stimulus-delay 0.5 --sessions 36 env: SCAN_STIMULUS=Scan now: count the fingers on the hand in the newest frame.
 # google-adk==2.16.1 imported from /home/xbill/.pyenv/versions/3.14.7/lib/python3.14/site-packages/google/adk
 # google-genai==3.9.0
-# fastapi==0.167.0
+# fastapi==0.168.0
 # uvicorn==0.56.0
 # websockets==17.4
-  custom#1            digit 4: OK       reported=4 latency=0.65s  speech="four digits."
-  custom#1            digit 2: OK       reported=2 latency=0.62s  speech="two digits."
-  custom#2            digit 4: OK       reported=4 latency=0.36s  speech="four digits."
-  custom#2            digit 2: OK       reported=2 latency=0.57s  speech="two digits."
-  custom#3            digit 4: OK       reported=4 latency=0.55s  speech="four digits."
-  custom#3            digit 2: OK       reported=2 latency=0.64s  speech="two digits."
-  custom#4            digit 4: OK       reported=4 latency=0.54s  speech="four digits."
-  custom#4            digit 2: OK       reported=2 latency=0.51s  speech="two digits."
-  custom#5            digit 4: OK       reported=4 latency=0.34s  speech="four digits."
-  custom#5            digit 2: OK       reported=2 latency=0.36s  speech="two digits."
-  custom#6            digit 4: OK       reported=4 latency=0.34s  speech="four digits."
-  custom#6            digit 2: OK       reported=2 latency=0.4s   speech="two digits."
-  custom#7            digit 4: OK       reported=4 latency=0.36s  speech="ready. four digits."
-  custom#7            digit 2: OK       reported=2 latency=0.4s   speech="two digits."
-  custom#8            digit 4: OK       reported=4 latency=0.52s  speech="four digits."
-  custom#8            digit 2: OK       reported=2 latency=0.38s  speech="two digits."
-  custom#9            digit 4: OK       reported=4 latency=0.39s  speech="four digits."
-  custom#9            digit 2: OK       reported=2 latency=0.65s  speech="two digits."
-  custom#10           digit 4: OK       reported=4 latency=0.33s  speech="four digits."
-  custom#10           digit 2: OK       reported=2 latency=0.69s  speech="two digits."
-  custom#11           digit 4: OK       reported=4 latency=0.57s  speech="four digits."
-  custom#11           digit 2: OK       reported=2 latency=0.66s  speech="two digits."
-  custom#12           digit 4: OK       reported=4 latency=0.31s  speech="four digits."
-  custom#12           digit 2: OK       reported=2 latency=0.4s   speech="two digits."
-  custom#13           digit 4: OK       reported=4 latency=0.46s  speech="four digits."
-  custom#13           digit 2: OK       reported=2 latency=0.38s  speech="two digits."
-  custom#14           digit 4: OK       reported=4 latency=0.41s  speech="four digits."
-  custom#14           digit 2: OK       reported=2 latency=0.4s   speech="two digits."
-  custom#15           digit 4: OK       reported=4 latency=0.76s  speech="four digits."
-  custom#15           digit 2: OK       reported=2 latency=0.66s  speech="two digits."
-  custom#16           digit 4: OK       reported=4 latency=0.56s  speech="four digits."
-  custom#16           digit 2: OK       reported=2 latency=0.67s  speech="two digits."
-  custom#17           digit 4: OK       reported=4 latency=0.36s  speech="four digits."
-  custom#17           digit 2: OK       reported=2 latency=0.41s  speech="two digits."
-  custom#18           digit 4: OK       reported=4 latency=0.41s  speech="four digits."
-  custom#18           digit 2: OK       reported=2 latency=0.65s  speech="two digits."
-  custom#19           digit 4: OK       reported=4 latency=0.57s  speech="four digits."
-  custom#19           digit 2: OK       reported=2 latency=0.35s  speech="two digits."
-  custom#20           digit 4: OK       reported=4 latency=0.34s  speech="four digits."
-  custom#20           digit 2: OK       reported=2 latency=0.67s  speech="two digits."
-  custom#21           digit 4: OK       reported=4 latency=0.71s  speech="four digits."
+  custom#1            digit 4: OK       reported=4 latency=0.47s  speech="four digits."
+  custom#1            digit 2: OK       reported=2 latency=0.56s  speech="two digits."
+  custom#2            digit 4: OK       reported=4 latency=0.5s   speech="four digits."
+  custom#2            digit 2: OK       reported=2 latency=0.63s  speech="two digits."
+  custom#3            digit 4: OK       reported=4 latency=0.39s  speech="four digits."
+  custom#3            digit 2: OK       reported=2 latency=0.53s  speech="two digits."
+  custom#4            digit 4: OK       reported=4 latency=0.47s  speech="four digits."
+  custom#4            digit 2: OK       reported=2 latency=0.59s  speech="two digits."
+  custom#5            digit 4: OK       reported=4 latency=0.3s   speech="four digits."
+  custom#5            digit 2: OK       reported=2 latency=0.42s  speech="two digits."
+  custom#6            digit 4: OK       reported=4 latency=0.46s  speech="four digits."
+  custom#6            digit 2: OK       reported=2 latency=0.47s  speech="two digits."
+  custom#7            digit 4: OK       reported=4 latency=0.57s  speech="ready. four digits."
+  custom#7            digit 2: OK       reported=2 latency=0.54s  speech="two digits."
+  custom#8            digit 4: OK       reported=4 latency=0.42s  speech="four digits."
+  custom#8            digit 2: OK       reported=2 latency=0.53s  speech="two digits."
+  custom#9            digit 4: OK       reported=4 latency=0.59s  speech="four digits."
+  custom#9            digit 2: OK       reported=2 latency=0.37s  speech="two digits."
+  custom#10           digit 4: OK       reported=4 latency=0.48s  speech="four digits."
+  custom#10           digit 2: OK       reported=2 latency=0.62s  speech="two digits."
+  custom#11           digit 4: OK       reported=4 latency=0.41s  speech="four digits."
+  custom#11           digit 2: OK       reported=2 latency=0.62s  speech="two digits."
+  custom#12           digit 4: OK       reported=4 latency=0.37s  speech="four digits."
+  custom#12           digit 2: OK       reported=2 latency=0.54s  speech="two digits."
+  custom#13           digit 4: OK       reported=4 latency=0.58s  speech="four digits."
+  custom#13           digit 2: OK       reported=2 latency=0.54s  speech="two digits."
+  custom#14           digit 4: OK       reported=4 latency=0.42s  speech="four digits."
+  custom#14           digit 2: OK       reported=2 latency=0.54s  speech="two digits."
+  custom#15           digit 4: OK       reported=4 latency=0.37s  speech="four digits."
+  custom#15           digit 2: OK       reported=2 latency=0.53s  speech="two digits."
+  custom#16           digit 4: OK       reported=4 latency=0.39s  speech="four digits."
+  custom#16           digit 2: OK       reported=2 latency=0.36s  speech="two digits."
+  custom#17           digit 4: OK       reported=4 latency=0.38s  speech="four digits."
+  custom#17           digit 2: OK       reported=2 latency=0.52s  speech="two digits."
+  custom#18           digit 4: OK       reported=4 latency=0.44s  speech="four digits."
+  custom#18           digit 2: OK       reported=2 latency=0.56s  speech="two digits."
+  custom#19           digit 4: OK       reported=4 latency=0.36s  speech="four digits."
+  custom#19           digit 2: OK       reported=2 latency=0.67s  speech="two digits."
+  custom#20           digit 4: OK       reported=4 latency=0.4s   speech="four digits."
+  custom#20           digit 2: OK       reported=2 latency=0.61s  speech="two digits."
+  custom#21           digit 4: OK       reported=4 latency=0.32s  speech="four digits."
   custom#21           digit 2: OK       reported=2 latency=0.39s  speech="two digits."
-  custom#22           digit 4: OK       reported=4 latency=0.57s  speech="four digits."
-  custom#22           digit 2: OK       reported=2 latency=0.63s  speech="two digits."
-  custom#23           digit 4: OK       reported=4 latency=0.36s  speech="four digits."
-  custom#23           digit 2: OK       reported=2 latency=0.33s  speech="two digits."
-  custom#24           digit 4: OK       reported=4 latency=0.64s  speech="four digits."
-  custom#24           digit 2: OK       reported=2 latency=0.44s  speech="two digits."
-  custom#25           digit 4: OK       reported=4 latency=0.35s  speech="four digits."
-  custom#25           digit 2: OK       reported=2 latency=0.55s  speech="two digits."
-  custom#26           digit 4: OK       reported=4 latency=0.4s   speech="four digits."
-  custom#26           digit 2: OK       reported=2 latency=0.47s  speech="two digits."
-  custom#27           digit 4: OK       reported=4 latency=0.35s  speech="four digits."
-  custom#27           digit 2: OK       reported=2 latency=0.37s  speech="two digits."
-  custom#28           digit 4: OK       reported=4 latency=0.35s  speech="four digits."
-  custom#28           digit 2: OK       reported=2 latency=0.37s  speech="two digits."
-  custom#29           digit 4: OK       reported=4 latency=0.34s  speech="four digits."
-  custom#29           digit 2: OK       reported=2 latency=0.47s  speech="two digits."
-  custom#30           digit 4: OK       reported=4 latency=0.69s  speech="four digits."
-  custom#30           digit 2: OK       reported=2 latency=0.51s  speech="two digits."
-  custom#31           digit 4: OK       reported=4 latency=0.64s  speech="four digits."
-  custom#31           digit 2: OK       reported=2 latency=0.39s  speech="two digits."
-  custom#32           digit 4: OK       reported=4 latency=0.38s  speech="four digits."
-  custom#32           digit 2: OK       reported=2 latency=0.59s  speech="two digits."
-  custom#33           digit 4: OK       reported=4 latency=0.52s  speech="four digits."
-  custom#33           digit 2: OK       reported=2 latency=0.42s  speech="two digits."
-  custom#34           digit 4: OK       reported=4 latency=0.63s  speech="four digits."
-  custom#34           digit 2: OK       reported=2 latency=0.57s  speech="two digits."
-  custom#35           digit 4: OK       reported=4 latency=0.37s  speech="four digits."
-  custom#35           digit 2: OK       reported=2 latency=0.58s  speech="two digits."
-  custom#36           digit 4: OK       reported=4 latency=0.45s  speech="four digits."
-  custom#36           digit 2: OK       reported=2 latency=0.91s  speech="two digits."
+  custom#22           digit 4: OK       reported=4 latency=0.39s  speech="four digits."
+  custom#22           digit 2: OK       reported=2 latency=0.62s  speech="two digits."
+  custom#23           digit 4: OK       reported=4 latency=0.63s  speech="four digits."
+  custom#23           digit 2: OK       reported=2 latency=0.29s  speech="two digits."
+  custom#24           digit 4: OK       reported=4 latency=0.45s  speech="four digits."
+  custom#24           digit 2: OK       reported=2 latency=0.66s  speech="two digits."
+  custom#25           digit 4: OK       reported=4 latency=0.36s  speech="four digits."
+  custom#25           digit 2: OK       reported=2 latency=0.49s  speech="two digits."
+  custom#26           digit 4: OK       reported=4 latency=0.32s  speech="four digits."
+  custom#26           digit 2: OK       reported=2 latency=0.42s  speech="two digits."
+  custom#27           digit 4: OK       reported=4 latency=0.65s  speech="four digits."
+  custom#27           digit 2: OK       reported=2 latency=0.61s  speech="two digits."
+  custom#28           digit 4: OK       reported=4 latency=0.55s  speech="four digits."
+  custom#28           digit 2: OK       reported=2 latency=0.54s  speech="two digits."
+  custom#29           digit 4: OK       reported=4 latency=0.63s  speech="four digits."
+  custom#29           digit 2: OK       reported=2 latency=0.54s  speech="two digits."
+  custom#30           digit 4: OK       reported=4 latency=0.29s  speech="four digits."
+  custom#30           digit 2: OK       reported=2 latency=0.58s  speech="two digits."
+  custom#31           digit 4: OK       reported=4 latency=0.6s   speech="four digits."
+  custom#31           digit 2: OK       reported=2 latency=0.55s  speech="two digits."
+  custom#32           digit 4: OK       reported=4 latency=0.62s  speech="four digits."
+  custom#32           digit 2: OK       reported=2 latency=0.49s  speech="two digits."
+  custom#33           digit 4: OK       reported=4 latency=0.63s  speech="four digits."
+  custom#33           digit 2: OK       reported=2 latency=0.4s   speech="two digits."
+  custom#34           digit 4: OK       reported=4 latency=0.59s  speech="four digits."
+  custom#34           digit 2: OK       reported=2 latency=0.4s   speech="two digits."
+  custom#35           digit 4: OK       reported=4 latency=0.38s  speech="four digits."
+  custom#35           digit 2: OK       reported=2 latency=0.62s  speech="two digits."
+  custom#36           digit 4: OK       reported=4 latency=0.58s  speech="four digits."
+  custom#36           digit 2: OK       reported=2 latency=0.3s   speech="two digits."
 
 condition               hits     p50    p90         up      down  outcome
 --------------------------------------------------------------------------------------
-custom#1             2/2 ##########   0.65s  0.65s   229.8kb   52.5kb  clean
-custom#2             2/2 ##########   0.57s  0.57s   229.8kb   47.9kb  clean
-custom#3             2/2 ##########   0.64s  0.64s   229.8kb   48.8kb  clean
-custom#4             2/2 ##########   0.54s  0.54s   229.8kb   56.7kb  clean
-custom#5             2/2 ##########   0.36s  0.36s   229.8kb   57.7kb  clean
-custom#6             2/2 ##########   0.40s  0.40s   229.8kb   53.6kb  clean
-custom#7             2/2 ##########   0.40s  0.40s   229.8kb  295.8kb  clean
-custom#8             2/2 ##########   0.52s  0.52s   229.8kb   66.0kb  clean
-custom#9             2/2 ##########   0.65s  0.65s   229.8kb   50.9kb  clean
-custom#10            2/2 ##########   0.69s  0.69s   229.8kb   50.9kb  clean
-custom#11            2/2 ##########   0.66s  0.66s   229.8kb   57.7kb  clean
-custom#12            2/2 ##########   0.40s  0.40s   229.8kb   53.0kb  clean
-custom#13            2/2 ##########   0.46s  0.46s   229.8kb   49.3kb  clean
-custom#14            2/2 ##########   0.41s  0.41s   229.8kb   50.7kb  clean
-custom#15            2/2 ##########   0.76s  0.76s   229.8kb   47.1kb  clean
-custom#16            2/2 ##########   0.67s  0.67s   229.8kb   58.9kb  clean
-custom#17            2/2 ##########   0.41s  0.41s   229.8kb   47.4kb  clean
-custom#18            2/2 ##########   0.65s  0.65s   229.8kb   45.8kb  clean
-custom#19            2/2 ##########   0.57s  0.57s   229.8kb   53.6kb  clean
-custom#20            2/2 ##########   0.67s  0.67s   229.8kb   52.0kb  clean
-custom#21            2/2 ##########   0.71s  0.71s   229.8kb   52.0kb  clean
-custom#22            2/2 ##########   0.63s  0.63s   229.8kb   54.4kb  clean
-custom#23            2/2 ##########   0.36s  0.36s   229.8kb   50.0kb  clean
-custom#24            2/2 ##########   0.64s  0.64s   229.8kb   56.9kb  clean
-custom#25            2/2 ##########   0.55s  0.55s   229.8kb   53.6kb  clean
-custom#26            2/2 ##########   0.47s  0.47s   229.8kb   60.8kb  clean
-custom#27            2/2 ##########   0.37s  0.37s   229.8kb   48.3kb  clean
-custom#28            2/2 ##########   0.37s  0.37s   229.8kb   57.5kb  clean
-custom#29            2/2 ##########   0.47s  0.47s   229.8kb   51.6kb  clean
-custom#30            2/2 ##########   0.69s  0.69s   229.8kb   46.9kb  clean
-custom#31            2/2 ##########   0.64s  0.64s   229.8kb   55.5kb  clean
-custom#32            2/2 ##########   0.59s  0.59s   229.8kb   51.6kb  clean
-custom#33            2/2 ##########   0.52s  0.52s   229.8kb   47.8kb  clean
-custom#34            2/2 ##########   0.63s  0.63s   229.8kb   60.5kb  clean
-custom#35            2/2 ##########   0.58s  0.58s   229.8kb   50.4kb  clean
-custom#36            2/2 ##########   0.91s  0.91s   229.8kb   67.1kb  clean
+custom#1             2/2 ##########   0.56s  0.56s   229.7kb   49.4kb  clean
+custom#2             2/2 ##########   0.63s  0.63s   229.7kb   37.7kb  clean
+custom#3             2/2 ##########   0.53s  0.53s   229.7kb   52.4kb  clean
+custom#4             2/2 ##########   0.59s  0.59s   229.7kb   40.7kb  clean
+custom#5             2/2 ##########   0.42s  0.42s   229.7kb   39.6kb  clean
+custom#6             2/2 ##########   0.47s  0.47s   229.7kb   53.3kb  clean
+custom#7             2/2 ##########   0.57s  0.57s   229.8kb  290.1kb  clean
+custom#8             2/2 ##########   0.53s  0.53s   229.7kb   34.4kb  clean
+custom#9             2/2 ##########   0.59s  0.59s   229.7kb   58.9kb  clean
+custom#10            2/2 ##########   0.62s  0.62s   229.7kb   49.8kb  clean
+custom#11            2/2 ##########   0.62s  0.62s   229.7kb   55.2kb  clean
+custom#12            2/2 ##########   0.54s  0.54s   229.7kb   46.8kb  clean
+custom#13            2/2 ##########   0.58s  0.58s   229.7kb   54.2kb  clean
+custom#14            2/2 ##########   0.54s  0.54s   229.7kb   55.2kb  clean
+custom#15            2/2 ##########   0.53s  0.53s   229.7kb   60.2kb  clean
+custom#16            2/2 ##########   0.39s  0.39s   229.7kb   52.0kb  clean
+custom#17            2/2 ##########   0.52s  0.52s   229.7kb   36.2kb  clean
+custom#18            2/2 ##########   0.56s  0.56s   229.7kb   51.5kb  clean
+custom#19            2/2 ##########   0.67s  0.67s   229.8kb   55.1kb  clean
+custom#20            2/2 ##########   0.61s  0.61s   229.8kb   46.0kb  clean
+custom#21            2/2 ##########   0.39s  0.39s   229.7kb   50.6kb  clean
+custom#22            2/2 ##########   0.62s  0.62s   229.7kb   62.8kb  clean
+custom#23            2/2 ##########   0.63s  0.63s   229.7kb   48.7kb  clean
+custom#24            2/2 ##########   0.66s  0.66s   229.7kb   63.7kb  clean
+custom#25            2/2 ##########   0.49s  0.49s   229.7kb   54.5kb  clean
+custom#26            2/2 ##########   0.42s  0.42s   229.7kb   50.6kb  clean
+custom#27            2/2 ##########   0.65s  0.65s   229.7kb   57.0kb  clean
+custom#28            2/2 ##########   0.55s  0.55s   229.7kb   44.7kb  clean
+custom#29            2/2 ##########   0.63s  0.63s   229.7kb   47.4kb  clean
+custom#30            2/2 ##########   0.58s  0.58s   229.7kb   51.3kb  clean
+custom#31            2/2 ##########   0.60s  0.60s   229.7kb   49.8kb  clean
+custom#32            2/2 ##########   0.62s  0.62s   229.7kb   39.0kb  clean
+custom#33            2/2 ##########   0.63s  0.63s   229.7kb   65.4kb  clean
+custom#34            2/2 ##########   0.59s  0.59s   229.7kb   38.9kb  clean
+custom#35            2/2 ##########   0.62s  0.62s   229.7kb   51.6kb  clean
+custom#36            2/2 ##########   0.58s  0.58s   229.7kb   53.6kb  clean
 
-mean uplink 229.8 kbit/s, downlink 60.0 kbit/s; video frame 15472 bytes at 1.0 FPS
+mean uplink 229.7 kbit/s, downlink 56.9 kbit/s; video frame 15472 bytes at 1.0 FPS
 first scan of a session: 36/36 correct (0 reported the primed pose); later scans: 36/36
 wrote docs/article-gemini4/evidence/first-scan-stimulus-now.json

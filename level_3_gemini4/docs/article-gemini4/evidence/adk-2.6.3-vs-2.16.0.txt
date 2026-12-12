@@ -1,4 +1,4 @@
-# 2026-12-11T14:13:45-05:00 google-adk 2.6.3 (wheel from PyPI, unpacked) vs google-adk 2.16.0 (pip --no-deps --target build); read with google-genai 3.9.0, fastapi 0.167.0, uvicorn 0.56.0, websockets 17.4; both functions below re-extracted and identical to this file's text
+# 2026-12-11T20:28:07-05:00 google-adk 2.6.3 (wheel from PyPI, unpacked) vs google-adk 2.16.0 (pip --no-deps --target build); read with google-genai 3.9.0, fastapi 0.168.0, uvicorn 0.56.0, websockets 17.4; both functions below re-extracted and identical to this file's text
 ## _is_gemini_3_x_live() in 2.6.3
 def _is_gemini_3_x_live(model_string: Optional[str]) -> bool:
   """Check if the model is a Gemini 3.x Live model.

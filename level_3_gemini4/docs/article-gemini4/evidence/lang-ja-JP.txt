@@ -1,23 +1,23 @@
-# 2026-12-11T13:04:27-05:00 label=lang-ja-JP rounds=2 scan: --lang ja-JP env: 
+# 2026-12-11T18:44:59-05:00 label=lang-ja-JP rounds=2 scan: --lang ja-JP env: 
 # google-adk==2.16.1 imported from /home/xbill/.pyenv/versions/3.14.7/lib/python3.14/site-packages/google/adk
 # google-genai==3.9.0
-# fastapi==0.167.0
+# fastapi==0.168.0
 # uvicorn==0.56.0
 # websockets==17.4
-  custom              digit 1: OK       reported=1 latency=0.45s  speech="1本。"
-  custom              digit 2: OK       reported=2 latency=0.74s  speech="2本。"
-  custom              digit 3: OK       reported=3 latency=0.53s  speech="3本。"
-  custom              digit 4: OK       reported=4 latency=0.59s  speech="4本。"
-  custom              digit 5: OK       reported=5 latency=0.41s  speech="5本。"
-  custom              digit 1: OK       reported=1 latency=0.65s  speech="1本。"
-  custom              digit 2: OK       reported=2 latency=0.71s  speech="2本。"
-  custom              digit 3: OK       reported=3 latency=0.69s  speech="3本。"
-  custom              digit 4: OK       reported=4 latency=0.8s   speech="4本。"
-  custom              digit 5: OK       reported=5 latency=0.68s  speech="5本。"
+  custom              digit 1: OK       reported=1 latency=0.57s  speech="1本。"
+  custom              digit 2: OK       reported=2 latency=0.58s  speech="2本。"
+  custom              digit 3: OK       reported=3 latency=0.41s  speech="3本。"
+  custom              digit 4: OK       reported=4 latency=0.6s   speech="4本。"
+  custom              digit 5: OK       reported=5 latency=0.59s  speech="5本。"
+  custom              digit 1: OK       reported=1 latency=0.56s  speech="1本。"
+  custom              digit 2: OK       reported=2 latency=0.62s  speech="2本。"
+  custom              digit 3: OK       reported=3 latency=0.58s  speech="3本。"
+  custom              digit 4: OK       reported=4 latency=0.66s  speech="4本。"
+  custom              digit 5: OK       reported=5 latency=0.57s  speech="5本。"
 
 condition               hits     p50    p90         up      down  outcome
 --------------------------------------------------------------------------------------
-custom               10/10 ##########   0.68s  0.80s   129.4kb   28.1kb  clean
+custom               10/10 ##########   0.58s  0.66s   129.4kb   29.0kb  clean
 
-mean uplink 129.4 kbit/s, downlink 28.1 kbit/s; video frame 16183 bytes at 1.0 FPS
+mean uplink 129.4 kbit/s, downlink 29.0 kbit/s; video frame 16183 bytes at 1.0 FPS
 wrote docs/article-gemini4/evidence/lang-ja-JP.json

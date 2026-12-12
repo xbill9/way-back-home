@@ -1,7 +1,7 @@
-# 2026-12-11T12:08:01-05:00 installed by ./scripts/install_deps.sh --dev (unpinned, --upgrade); checked against versions.lock
+# 2026-12-11T19:54:54-05:00 installed by ./scripts/install_deps.sh --dev (unpinned, --upgrade; the run raised only fastapi, to 0.168.0, and lowered nothing); checked against versions.lock
 google-adk==2.16.1
 google-genai==3.9.0
-fastapi==0.167.0
+fastapi==0.168.0
 uvicorn==0.56.0
 websockets==17.4
 httpx2==2.18.1

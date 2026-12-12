@@ -73,9 +73,9 @@ for name, label, k_paper in [
     ("plain-2.16.1", "Gemini 4 Live on ADK 2.16.1", 10),
     ("stock", "Gemini 4 Live on ADK 2.16.0", 2),
     ("gemini-3.1-flash-live", "Gemini 3.1 Flash Live", 10),
-    ("media-field-2.16.1", "ADK 2.16.1 with frames forced to mediaChunks", 0),
+    ("media-field-2.16.1", "ADK 2.16.1 with frames forced to mediaChunks", 2),
     ("stock-video-field", "ADK 2.16.0 with frames forced to video", 10),
-    ("stock-realtime-text", "ADK 2.16.0 with text forced to realtime", 1),
+    ("stock-realtime-text", "ADK 2.16.0 with text forced to realtime", 3),
     ("stock-both", "ADK 2.16.0 with both forced", 10),
     ("patched", "ADK 2.16.0 with the check rebound", 10),
     ("model-id-bare", "bare gemini-4-live", 10),
@@ -90,20 +90,24 @@ for name, label, k_paper in [
         f"{name}.json",
     )
 rec(
-    "stock_reported_one",
-    "ADK 2.16.0: one finger reported on 9 calls, 1 scan with no call",
-    [9, 1],
+    "stock_reported_five",
+    "ADK 2.16.0: one call per scan, five fingers reported on all 10",
+    [10, 10],
     [
-        sum(r["reported"] == 1 for r in results("stock")),
-        sum(r["reported"] is None for r in results("stock")),
+        sum(r["calls"] for r in results("stock")),
+        sum(r["reported"] == 5 for r in results("stock")),
     ],
     "stock.json",
 )
 rec(
-    "media_2161_zero",
-    "ADK 2.16.1, frames in mediaChunks: zero fingers on all 10 calls",
-    10,
-    sum(r["reported"] == 0 for r in results("media-field-2.16.1")),
+    "media_2161_spread",
+    "ADK 2.16.1, frames in mediaChunks: 2/10, 8 wrong, five different counts reported",
+    [2, 8, 5],
+    [
+        sum(hits(results("media-field-2.16.1"))),
+        sum(r["outcome"] == "wrong" for r in results("media-field-2.16.1")),
+        len({r["reported"] for r in results("media-field-2.16.1")}),
+    ],
     "media-field-2.16.1.json",
 )
 rec(
@@ -135,26 +139,27 @@ rec(
 
 # 3. True medians and slowest scans
 for name, med, mx in [
-    ("plain-2.16.1", 0.62, 0.77),
-    ("stock", 0.30, 0.48),
-    ("gemini-3.1-flash-live", 0.66, 0.69),
+    ("plain-2.16.1", 0.645, 0.67),
+    ("stock", 0.295, 0.54),
+    ("gemini-3.1-flash-live", 0.61, 0.68),
 ]:
     lat = latencies(results(name))
     rec(
         f"latency_{name}",
-        f"{name}: median {med:.2f} s, slowest {mx:.2f} s",
+        f"{name}: median {med:g} s, slowest {mx:g} s",
         {"median": med, "max": mx},
-        {"median": round(statistics.median(lat), 2), "max": round(max(lat), 2)},
+        {"median": round(statistics.median(lat), 3), "max": round(max(lat), 3)},
         f"true median of {len(lat)} latencies in {name}.json",
     )
 lat = latencies(results("thinking-high"))
 rec(
     "thinking_high",
-    "HIGH thinking: 4/5, median 3.38 s",
-    {"k": 4, "median": 3.38},
+    "HIGH thinking: 5/5, median 2.10 s, 3 of 5 replies say the count",
+    {"k": 5, "median": 2.1, "said_count": 3},
     {
         "k": sum(hits(results("thinking-high"))),
-        "median": round(statistics.median(lat), 2),
+        "median": round(statistics.median(lat), 3),
+        "said_count": sum("digit" in r["speech"] for r in results("thinking-high")),
     },
     f"true median of {len(lat)} latencies in thinking-high.json",
 )
@@ -162,7 +167,7 @@ rec(
 # 4. One call per scan, and BLOCKING repeats
 for name, total in [
     ("plain-2.16.1", 10),
-    ("blocking", 17),
+    ("blocking", 23),
     ("gemini-3.1-flash-live", 10),
 ]:
     rec(
@@ -174,9 +179,9 @@ for name, total in [
     )
 rec(
     "blocking_spoken",
-    "BLOCKING: one of ten scans got no spoken reply",
-    1,
-    sum(not r["speech"] for r in results("blocking")),
+    "BLOCKING: all ten scans got a spoken reply",
+    10,
+    sum(bool(r["speech"]) for r in results("blocking")),
     "blocking.json",
 )
 
@@ -211,11 +216,11 @@ said_prev = sum(
 )
 rec(
     "gap_0.05_previous",
-    "at 0.05 s: 6 wrong, 4 with no call; after the first, 5 named the hand before through the tool and 4 out loud",
-    [6, 4, 5, 4],
+    "at 0.05 s: 9 wrong, 1 refused; every scan after the first named the hand before through the tool",
+    [9, 1, 9, 0],
     [
         sum(r["outcome"] == "wrong" for r in g),
-        sum(r["outcome"] == "silent" for r in g),
+        sum(r["outcome"] == "refused" for r in g),
         tool_prev,
         said_prev,
     ],
@@ -239,15 +244,15 @@ plain_miss = sum(r["outcome"] != "hit" for r in plain_first)
 new_miss = sum(r["outcome"] != "hit" for r in new_first)
 rec(
     "first_scan_plain",
-    "bare 'scan' after a held hand: 13/24 first scans",
-    {"k": 13, "n": 24},
+    "bare 'scan' after a held hand: 20/24 first scans",
+    {"k": 20, "n": 24},
     {"k": len(plain_first) - plain_miss, "n": len(plain_first)},
     "first-scan-gap-0.5.json + first-scan-gap-2.0.json",
 )
 rec(
     "first_scan_plain_primed",
-    "every first-scan miss named the held hand (11 of 11)",
-    11,
+    "every first-scan miss named the held hand (4 of 4)",
+    4,
     sum(r["outcome"] == "wrong" and r["reported"] == 1 for r in plain_first),
     "primed digit is 1",
 )
@@ -267,8 +272,8 @@ rec(
 )
 rec(
     "fisher_first_scan",
-    "36/36 against 13/24, two-sided Fisher p = 0.000007",
-    0.000007,
+    "36/36 against 20/24, two-sided Fisher p = 0.022",
+    0.022,
     round(
         fisher_exact(
             [
@@ -276,12 +281,12 @@ rec(
                 [new_miss, len(new_first) - new_miss],
             ]
         )[1],
-        6,
+        3,
     ),
     "independent sessions, misses vs hits",
 )
 
-# 8. Cloud Run, revision 00003-7kt (ADK 2.16.1, client SCAN_SETTLE_MS=500)
+# 8. Cloud Run, revision 00001-fpp (ADK 2.16.1, FastAPI 0.168.0, client SCAN_SETTLE_MS=500)
 h = hits(results("cloud-run-3-scan"))
 rec(
     "cloud_run_scan",

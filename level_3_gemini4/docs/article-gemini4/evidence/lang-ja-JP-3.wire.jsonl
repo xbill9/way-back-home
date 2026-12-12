@@ -1,256 +1,244 @@
-{"dir": "session", "event": "open", "force_video": null, "force_text": null, "t": 1.443}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "Initialize now. For this entire session speak only Japanese, including every digit confirmation. Say the Japanese for \"Ready.\" and nothing else.", "t": 1.444}
-{"dir": "in", "out_text": "\u6e96\u5099\u5b8c\u4e86\u3002", "audio_b64_chars": 12800, "t": 2.059}
-{"dir": "in", "audio_b64_chars": 7680, "t": 2.073}
-{"dir": "in", "audio_b64_chars": 7680, "t": 2.075}
-{"dir": "in", "audio_b64_chars": 7680, "t": 2.077}
-{"dir": "in", "audio_b64_chars": 10240, "t": 2.09}
-{"dir": "in", "audio_b64_chars": 7680, "t": 2.105}
-{"dir": "in", "audio_b64_chars": 15360, "t": 2.139}
-{"dir": "in", "audio_b64_chars": 7680, "t": 2.152}
-{"dir": "in", "audio_b64_chars": 10240, "t": 2.258}
-{"dir": "in", "audio_b64_chars": 7680, "t": 2.416}
-{"dir": "in", "audio_b64_chars": 10240, "t": 2.54}
-{"dir": "in", "generationComplete": true, "t": 3.694}
-{"dir": "in", "prompt_tokens": 882, "by_modality": {"TEXT": 807}, "turnComplete": true, "t": 3.702}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 5.074}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 6.069}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 7.07}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 8.069}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 9.07}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "Scan now: count the fingers on the hand in the newest frame.", "t": 9.07}
-{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 1}}], "t": 9.52}
-{"dir": "in", "generationComplete": true, "t": 9.523}
-{"dir": "in", "prompt_tokens": 1238, "by_modality": {"TEXT": 824, "AUDIO": 41, "IMAGE": 266}, "turnComplete": true, "t": 9.523}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "1 is recorded. Stop calling report_digit and say the confirmation now.", "t": 9.524}
-{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 9.525}
-{"dir": "in", "out_text": "1\u672c\u3002", "audio_b64_chars": 10240, "t": 10.038}
-{"dir": "in", "audio_b64_chars": 10240, "t": 10.041}
-{"dir": "in", "audio_b64_chars": 7680, "t": 10.043}
-{"dir": "in", "audio_b64_chars": 12800, "t": 10.046}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 10.068}
-{"dir": "in", "audio_b64_chars": 10240, "t": 10.07}
-{"dir": "in", "audio_b64_chars": 7680, "t": 10.098}
-{"dir": "in", "audio_b64_chars": 12800, "t": 10.124}
-{"dir": "in", "audio_b64_chars": 7680, "t": 10.16}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 11.07}
-{"dir": "in", "generationComplete": true, "t": 11.274}
-{"dir": "in", "prompt_tokens": 1283, "by_modality": {"TEXT": 847, "AUDIO": 41, "IMAGE": 266}, "turnComplete": true, "t": 11.274}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 12.069}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 13.069}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 14.07}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 15.071}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 16.072}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 17.071}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 18.072}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "Scan now: count the fingers on the hand in the newest frame.", "t": 18.072}
-{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 2}}], "t": 18.819}
-{"dir": "in", "generationComplete": true, "t": 18.82}
-{"dir": "in", "prompt_tokens": 1445, "by_modality": {"TEXT": 871, "AUDIO": 72, "IMAGE": 329}, "turnComplete": true, "t": 18.82}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "2 is recorded. Stop calling report_digit and say the confirmation now.", "t": 18.82}
-{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 18.821}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 19.071}
-{"dir": "in", "out_text": "2\u672c\u3002", "audio_b64_chars": 7680, "t": 19.48}
-{"dir": "in", "audio_b64_chars": 7680, "t": 19.481}
-{"dir": "in", "audio_b64_chars": 7680, "t": 19.484}
-{"dir": "in", "audio_b64_chars": 17920, "t": 19.51}
-{"dir": "in", "audio_b64_chars": 10240, "t": 19.524}
-{"dir": "in", "audio_b64_chars": 10240, "t": 19.539}
-{"dir": "in", "audio_b64_chars": 10240, "t": 19.575}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 20.071}
-{"dir": "in", "generationComplete": true, "t": 20.606}
-{"dir": "in", "prompt_tokens": 1490, "by_modality": {"TEXT": 894, "AUDIO": 72, "IMAGE": 329}, "turnComplete": true, "t": 20.61}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 21.07}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 22.072}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 23.072}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 24.073}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 25.074}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 26.073}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 27.074}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "Scan now: count the fingers on the hand in the newest frame.", "t": 27.074}
-{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 3}}], "t": 27.686}
-{"dir": "in", "generationComplete": true, "t": 27.687}
-{"dir": "in", "prompt_tokens": 1850, "by_modality": {"TEXT": 918, "AUDIO": 100, "IMAGE": 595}, "turnComplete": true, "t": 27.687}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "3 is recorded. Stop calling report_digit and say the confirmation now.", "t": 27.688}
-{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 27.688}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 28.073}
-{"dir": "in", "out_text": "3\u672c\u3002", "audio_b64_chars": 4, "t": 28.289}
-{"dir": "in", "audio_b64_chars": 8320, "t": 28.29}
-{"dir": "in", "audio_b64_chars": 7680, "t": 28.291}
-{"dir": "in", "audio_b64_chars": 15360, "t": 28.293}
-{"dir": "in", "audio_b64_chars": 10240, "t": 28.295}
-{"dir": "in", "audio_b64_chars": 12800, "t": 28.298}
-{"dir": "in", "audio_b64_chars": 10240, "t": 28.301}
-{"dir": "in", "audio_b64_chars": 2560, "t": 28.302}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 29.074}
-{"dir": "in", "generationComplete": true, "t": 29.343}
-{"dir": "in", "prompt_tokens": 1905, "by_modality": {"TEXT": 945, "AUDIO": 100, "IMAGE": 595}, "turnComplete": true, "t": 29.347}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 30.073}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 31.073}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 32.073}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 33.075}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 34.075}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 35.076}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 36.075}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "Scan now: count the fingers on the hand in the newest frame.", "t": 36.076}
-{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 4}}], "t": 36.785}
-{"dir": "in", "generationComplete": true, "t": 36.786}
-{"dir": "in", "prompt_tokens": 2049, "by_modality": {"TEXT": 962, "AUDIO": 132, "IMAGE": 658}, "turnComplete": true, "t": 36.786}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "4 is recorded. Stop calling report_digit and say the confirmation now.", "t": 36.787}
-{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 36.787}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 37.075}
-{"dir": "in", "out_text": "4\u672c\u3002", "audio_b64_chars": 17920, "t": 37.338}
-{"dir": "in", "audio_b64_chars": 10240, "t": 37.34}
-{"dir": "in", "audio_b64_chars": 10240, "t": 37.341}
-{"dir": "in", "audio_b64_chars": 10240, "t": 37.341}
-{"dir": "in", "audio_b64_chars": 10240, "t": 37.342}
-{"dir": "in", "audio_b64_chars": 10240, "t": 37.343}
-{"dir": "in", "audio_b64_chars": 12800, "t": 37.416}
-{"dir": "in", "audio_b64_chars": 2560, "t": 37.614}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 38.074}
-{"dir": "in", "generationComplete": true, "t": 38.647}
-{"dir": "in", "prompt_tokens": 2094, "by_modality": {"TEXT": 985, "AUDIO": 132, "IMAGE": 658}, "turnComplete": true, "t": 38.649}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 39.075}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 40.075}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 41.076}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 42.077}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 43.077}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 44.077}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 45.077}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "Scan now: count the fingers on the hand in the newest frame.", "t": 45.077}
-{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 5}}], "t": 45.789}
-{"dir": "in", "generationComplete": true, "t": 45.79}
-{"dir": "in", "prompt_tokens": 2461, "by_modality": {"TEXT": 1009, "AUDIO": 165, "IMAGE": 924}, "turnComplete": true, "t": 45.79}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "5 is recorded. Stop calling report_digit and say the confirmation now.", "t": 45.791}
-{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 45.792}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 46.076}
-{"dir": "in", "out_text": "5\u672c\u3002", "audio_b64_chars": 12800, "t": 46.274}
-{"dir": "in", "audio_b64_chars": 7680, "t": 46.276}
-{"dir": "in", "audio_b64_chars": 12800, "t": 46.276}
-{"dir": "in", "audio_b64_chars": 15360, "t": 46.278}
-{"dir": "in", "audio_b64_chars": 7680, "t": 46.278}
-{"dir": "in", "audio_b64_chars": 12800, "t": 46.279}
-{"dir": "in", "audio_b64_chars": 7680, "t": 46.353}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 47.077}
-{"dir": "in", "generationComplete": true, "t": 47.479}
-{"dir": "in", "prompt_tokens": 2506, "by_modality": {"TEXT": 1032, "AUDIO": 165, "IMAGE": 924}, "turnComplete": true, "t": 47.483}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 48.077}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 49.077}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 50.076}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 51.078}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 52.078}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 53.078}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 54.079}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "Scan now: count the fingers on the hand in the newest frame.", "t": 54.079}
-{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 1}}], "t": 54.843}
-{"dir": "in", "generationComplete": true, "t": 54.844}
-{"dir": "in", "prompt_tokens": 2667, "by_modality": {"TEXT": 1056, "AUDIO": 195, "IMAGE": 987}, "turnComplete": true, "t": 54.844}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "1 is recorded. Stop calling report_digit and say the confirmation now.", "t": 54.845}
-{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 54.846}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 55.078}
-{"dir": "in", "out_text": "1\u672c\u3002", "audio_b64_chars": 15360, "t": 55.516}
-{"dir": "in", "audio_b64_chars": 12800, "t": 55.519}
-{"dir": "in", "audio_b64_chars": 20480, "t": 55.52}
-{"dir": "in", "audio_b64_chars": 7680, "t": 55.521}
-{"dir": "in", "audio_b64_chars": 7680, "t": 55.522}
-{"dir": "in", "audio_b64_chars": 12800, "t": 55.523}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 56.078}
-{"dir": "in", "generationComplete": true, "t": 56.715}
-{"dir": "in", "prompt_tokens": 2722, "by_modality": {"TEXT": 1083, "AUDIO": 195, "IMAGE": 987}, "turnComplete": true, "t": 56.716}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 57.078}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 58.078}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 59.078}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 60.079}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 61.079}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 62.08}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 63.08}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "Scan now: count the fingers on the hand in the newest frame.", "t": 63.08}
-{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 2}}], "t": 63.75}
-{"dir": "in", "generationComplete": true, "t": 63.751}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "2 is recorded. Stop calling report_digit and say the confirmation now.", "t": 63.751}
-{"dir": "in", "prompt_tokens": 3066, "by_modality": {"TEXT": 1100, "AUDIO": 225, "IMAGE": 1253}, "turnComplete": true, "t": 63.751}
-{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 63.751}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 64.079}
-{"dir": "in", "out_text": "2\u672c\u3002", "audio_b64_chars": 4, "t": 64.452}
-{"dir": "in", "audio_b64_chars": 4, "t": 64.452}
-{"dir": "in", "audio_b64_chars": 19200, "t": 64.453}
-{"dir": "in", "audio_b64_chars": 17920, "t": 64.454}
-{"dir": "in", "audio_b64_chars": 15360, "t": 64.455}
-{"dir": "in", "audio_b64_chars": 7680, "t": 64.456}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 65.079}
-{"dir": "in", "generationComplete": true, "t": 65.392}
-{"dir": "in", "prompt_tokens": 3111, "by_modality": {"TEXT": 1123, "AUDIO": 225, "IMAGE": 1253}, "turnComplete": true, "t": 65.394}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 66.08}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 67.08}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 68.08}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 69.081}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 70.082}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 71.082}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 72.082}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "Scan now: count the fingers on the hand in the newest frame.", "t": 72.082}
-{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 3}}], "t": 72.813}
-{"dir": "in", "generationComplete": true, "t": 72.814}
-{"dir": "in", "prompt_tokens": 3272, "by_modality": {"TEXT": 1147, "AUDIO": 255, "IMAGE": 1316}, "turnComplete": true, "t": 72.814}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "3 is recorded. Stop calling report_digit and say the confirmation now.", "t": 72.815}
-{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 72.815}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 73.081}
-{"dir": "in", "out_text": "3\u672c\u3002", "audio_b64_chars": 4, "t": 73.451}
-{"dir": "in", "audio_b64_chars": 5120, "t": 73.452}
-{"dir": "in", "audio_b64_chars": 10240, "t": 73.452}
-{"dir": "in", "audio_b64_chars": 15360, "t": 73.454}
-{"dir": "in", "audio_b64_chars": 15360, "t": 73.455}
-{"dir": "in", "audio_b64_chars": 15360, "t": 73.455}
-{"dir": "in", "audio_b64_chars": 2560, "t": 73.456}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 74.082}
-{"dir": "in", "generationComplete": true, "t": 74.454}
-{"dir": "in", "prompt_tokens": 3327, "by_modality": {"TEXT": 1174, "AUDIO": 255, "IMAGE": 1316}, "turnComplete": true, "t": 74.455}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 75.081}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 76.081}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 77.082}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 78.083}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 79.084}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 80.084}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 81.083}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "Scan now: count the fingers on the hand in the newest frame.", "t": 81.083}
-{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 4}}], "t": 81.765}
-{"dir": "in", "generationComplete": true, "t": 81.766}
-{"dir": "in", "prompt_tokens": 3673, "by_modality": {"TEXT": 1191, "AUDIO": 286, "IMAGE": 1582}, "turnComplete": true, "t": 81.766}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "4 is recorded. Stop calling report_digit and say the confirmation now.", "t": 81.767}
-{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 81.767}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 82.082}
-{"dir": "in", "out_text": "4\u672c\u3002", "audio_b64_chars": 4, "t": 82.302}
-{"dir": "in", "audio_b64_chars": 8320, "t": 82.303}
-{"dir": "in", "audio_b64_chars": 15360, "t": 82.304}
-{"dir": "in", "audio_b64_chars": 15360, "t": 82.305}
-{"dir": "in", "audio_b64_chars": 15360, "t": 82.306}
-{"dir": "in", "audio_b64_chars": 7680, "t": 82.324}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 83.083}
-{"dir": "in", "generationComplete": true, "t": 83.272}
-{"dir": "in", "prompt_tokens": 3718, "by_modality": {"TEXT": 1214, "AUDIO": 286, "IMAGE": 1582}, "turnComplete": true, "t": 83.276}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 84.084}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 85.082}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 86.083}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 87.085}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 88.085}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 89.085}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 90.085}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "Scan now: count the fingers on the hand in the newest frame.", "t": 90.086}
-{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 5}}], "t": 90.71}
-{"dir": "in", "generationComplete": true, "t": 90.711}
-{"dir": "in", "prompt_tokens": 3879, "by_modality": {"TEXT": 1238, "AUDIO": 317, "IMAGE": 1645}, "turnComplete": true, "t": 90.711}
-{"dir": "out", "msg": "realtime_input", "field": "text", "text": "5 is recorded. Stop calling report_digit and say the confirmation now.", "t": 90.712}
-{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 90.712}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 91.084}
-{"dir": "in", "out_text": "5\u672c\u3002", "audio_b64_chars": 4, "t": 91.326}
-{"dir": "in", "audio_b64_chars": 4, "t": 91.327}
-{"dir": "in", "audio_b64_chars": 7680, "t": 91.328}
-{"dir": "in", "audio_b64_chars": 12800, "t": 91.328}
-{"dir": "in", "audio_b64_chars": 10240, "t": 91.329}
-{"dir": "in", "audio_b64_chars": 7680, "t": 91.33}
-{"dir": "in", "audio_b64_chars": 12800, "t": 91.331}
-{"dir": "in", "audio_b64_chars": 5120, "t": 91.331}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 92.084}
-{"dir": "in", "generationComplete": true, "t": 92.211}
-{"dir": "in", "prompt_tokens": 3924, "by_modality": {"TEXT": 1261, "AUDIO": 317, "IMAGE": 1645}, "turnComplete": true, "t": 92.213}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 93.085}
-{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 94.085}
+{"dir": "session", "event": "open", "force_video": null, "force_text": null, "t": 1.478}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "Initialize now. For this entire session speak only Japanese, including every digit confirmation. Say the Japanese for \"Ready.\" and nothing else.", "t": 1.479}
+{"dir": "in", "out_text": "\u6e96\u5099\u5b8c\u4e86\u3002", "audio_b64_chars": 2560, "t": 1.881}
+{"dir": "in", "audio_b64_chars": 10240, "t": 1.886}
+{"dir": "in", "audio_b64_chars": 10240, "t": 1.908}
+{"dir": "in", "audio_b64_chars": 10240, "t": 1.925}
+{"dir": "in", "audio_b64_chars": 7680, "t": 1.941}
+{"dir": "in", "audio_b64_chars": 10240, "t": 1.959}
+{"dir": "in", "audio_b64_chars": 15360, "t": 2.004}
+{"dir": "in", "generationComplete": true, "t": 2.914}
+{"dir": "in", "prompt_tokens": 883, "by_modality": {"TEXT": 808}, "turnComplete": true, "t": 2.915}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 5.114}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 6.113}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 7.111}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 8.113}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 9.113}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "Scan now: count the fingers on the hand in the newest frame.", "t": 9.114}
+{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 1}}], "t": 9.604}
+{"dir": "in", "generationComplete": true, "t": 9.607}
+{"dir": "in", "prompt_tokens": 1231, "by_modality": {"TEXT": 825, "AUDIO": 33, "IMAGE": 266}, "turnComplete": true, "t": 9.607}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "1 is recorded. Stop calling report_digit and say the confirmation now.", "t": 9.608}
+{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 9.608}
+{"dir": "in", "out_text": "1\u672c\u6307\u3002", "audio_b64_chars": 6400, "t": 9.973}
+{"dir": "in", "audio_b64_chars": 7680, "t": 9.977}
+{"dir": "in", "audio_b64_chars": 12800, "t": 10.005}
+{"dir": "in", "audio_b64_chars": 10240, "t": 10.015}
+{"dir": "in", "audio_b64_chars": 10240, "t": 10.031}
+{"dir": "in", "audio_b64_chars": 15360, "t": 10.067}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 10.109}
+{"dir": "in", "generationComplete": true, "t": 10.951}
+{"dir": "in", "prompt_tokens": 1276, "by_modality": {"TEXT": 848, "AUDIO": 33, "IMAGE": 266}, "turnComplete": true, "t": 10.955}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 11.11}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 12.114}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 13.114}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 14.113}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 15.118}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 16.119}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 17.116}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 18.119}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "Scan now: count the fingers on the hand in the newest frame.", "t": 18.12}
+{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 2}}], "t": 18.751}
+{"dir": "in", "generationComplete": true, "t": 18.751}
+{"dir": "in", "prompt_tokens": 1438, "by_modality": {"TEXT": 873, "AUDIO": 63, "IMAGE": 329}, "turnComplete": true, "t": 18.752}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "2 is recorded. Stop calling report_digit and say the confirmation now.", "t": 18.752}
+{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 18.753}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 19.116}
+{"dir": "in", "out_text": "2\u672c\u6307\u3002", "audio_b64_chars": 12800, "t": 19.15}
+{"dir": "in", "audio_b64_chars": 10240, "t": 19.154}
+{"dir": "in", "audio_b64_chars": 12800, "t": 19.158}
+{"dir": "in", "audio_b64_chars": 10240, "t": 19.169}
+{"dir": "in", "audio_b64_chars": 10240, "t": 19.201}
+{"dir": "in", "audio_b64_chars": 7680, "t": 19.236}
+{"dir": "in", "audio_b64_chars": 7680, "t": 19.246}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 20.119}
+{"dir": "in", "generationComplete": true, "t": 20.264}
+{"dir": "in", "prompt_tokens": 1483, "by_modality": {"TEXT": 896, "AUDIO": 63, "IMAGE": 329}, "turnComplete": true, "t": 20.264}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 21.114}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 22.118}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 23.115}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 24.121}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 25.119}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 26.119}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 27.12}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "Scan now: count the fingers on the hand in the newest frame.", "t": 27.12}
+{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 3}}], "t": 27.708}
+{"dir": "in", "generationComplete": true, "t": 27.709}
+{"dir": "in", "prompt_tokens": 1845, "by_modality": {"TEXT": 921, "AUDIO": 91, "IMAGE": 595}, "turnComplete": true, "t": 27.709}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "3 is recorded. Stop calling report_digit and say the confirmation now.", "t": 27.71}
+{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 27.71}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 28.119}
+{"dir": "in", "out_text": "3\u672c\u6307\u3002", "audio_b64_chars": 12800, "t": 28.292}
+{"dir": "in", "audio_b64_chars": 10240, "t": 28.293}
+{"dir": "in", "audio_b64_chars": 20480, "t": 28.296}
+{"dir": "in", "audio_b64_chars": 7680, "t": 28.297}
+{"dir": "in", "audio_b64_chars": 15360, "t": 28.31}
+{"dir": "in", "audio_b64_chars": 12800, "t": 28.329}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 29.119}
+{"dir": "in", "generationComplete": true, "t": 29.529}
+{"dir": "in", "prompt_tokens": 1900, "by_modality": {"TEXT": 948, "AUDIO": 91, "IMAGE": 595}, "turnComplete": true, "t": 29.531}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 30.119}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 31.122}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 32.121}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 33.127}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 34.127}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 35.123}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 36.123}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "Scan now: count the fingers on the hand in the newest frame.", "t": 36.124}
+{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 4}}], "t": 36.742}
+{"dir": "in", "generationComplete": true, "t": 36.743}
+{"dir": "in", "prompt_tokens": 2044, "by_modality": {"TEXT": 966, "AUDIO": 122, "IMAGE": 658}, "turnComplete": true, "t": 36.743}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "4 is recorded. Stop calling report_digit and say the confirmation now.", "t": 36.744}
+{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 36.744}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 37.124}
+{"dir": "in", "out_text": "4\u672c\u6307\u3002", "audio_b64_chars": 4, "t": 37.415}
+{"dir": "in", "audio_b64_chars": 15360, "t": 37.416}
+{"dir": "in", "audio_b64_chars": 7680, "t": 37.417}
+{"dir": "in", "audio_b64_chars": 12800, "t": 37.418}
+{"dir": "in", "audio_b64_chars": 15360, "t": 37.419}
+{"dir": "in", "audio_b64_chars": 7680, "t": 37.42}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 38.123}
+{"dir": "in", "generationComplete": true, "t": 38.335}
+{"dir": "in", "prompt_tokens": 2089, "by_modality": {"TEXT": 989, "AUDIO": 122, "IMAGE": 658}, "turnComplete": true, "t": 38.336}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 39.123}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 40.123}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 41.122}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 42.127}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 43.127}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 44.128}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 45.124}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "Scan now: count the fingers on the hand in the newest frame.", "t": 45.124}
+{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 5}}], "t": 45.667}
+{"dir": "in", "generationComplete": true, "t": 45.668}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "5 is recorded. Stop calling report_digit and say the confirmation now.", "t": 45.668}
+{"dir": "in", "prompt_tokens": 2453, "by_modality": {"TEXT": 1014, "AUDIO": 151, "IMAGE": 924}, "turnComplete": true, "t": 45.668}
+{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 45.669}
+{"dir": "in", "out_text": "5\u672c\u6307\u3002", "audio_b64_chars": 7680, "t": 46.087}
+{"dir": "in", "audio_b64_chars": 10240, "t": 46.094}
+{"dir": "in", "audio_b64_chars": 7680, "t": 46.103}
+{"dir": "in", "audio_b64_chars": 7680, "t": 46.121}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 46.123}
+{"dir": "in", "audio_b64_chars": 15360, "t": 46.155}
+{"dir": "in", "audio_b64_chars": 10240, "t": 46.17}
+{"dir": "in", "audio_b64_chars": 17920, "t": 46.205}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 47.127}
+{"dir": "in", "generationComplete": true, "t": 47.285}
+{"dir": "in", "prompt_tokens": 2498, "by_modality": {"TEXT": 1037, "AUDIO": 151, "IMAGE": 924}, "turnComplete": true, "t": 47.286}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 48.127}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 49.127}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 50.128}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 51.133}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 52.134}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 53.134}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 54.134}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "Scan now: count the fingers on the hand in the newest frame.", "t": 54.134}
+{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 1}}], "t": 54.658}
+{"dir": "in", "generationComplete": true, "t": 54.659}
+{"dir": "in", "prompt_tokens": 2659, "by_modality": {"TEXT": 1062, "AUDIO": 181, "IMAGE": 987}, "turnComplete": true, "t": 54.659}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "1 is recorded. Stop calling report_digit and say the confirmation now.", "t": 54.66}
+{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 54.66}
+{"dir": "in", "out_text": "1\u672c\u6307\u3002", "audio_b64_chars": 12800, "t": 55.021}
+{"dir": "in", "audio_b64_chars": 15360, "t": 55.023}
+{"dir": "in", "audio_b64_chars": 10240, "t": 55.03}
+{"dir": "in", "audio_b64_chars": 10240, "t": 55.072}
+{"dir": "in", "audio_b64_chars": 10240, "t": 55.082}
+{"dir": "in", "audio_b64_chars": 12800, "t": 55.116}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 55.129}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 56.134}
+{"dir": "in", "generationComplete": true, "t": 56.142}
+{"dir": "in", "prompt_tokens": 2704, "by_modality": {"TEXT": 1085, "AUDIO": 181, "IMAGE": 987}, "turnComplete": true, "t": 56.143}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 57.134}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "18e65a20c7d2", "t": 58.134}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 59.131}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 60.136}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 61.132}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 62.138}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 63.136}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "Scan now: count the fingers on the hand in the newest frame.", "t": 63.136}
+{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 2}}], "t": 63.748}
+{"dir": "in", "generationComplete": true, "t": 63.749}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "2 is recorded. Stop calling report_digit and say the confirmation now.", "t": 63.75}
+{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 63.75}
+{"dir": "in", "prompt_tokens": 3067, "by_modality": {"TEXT": 1110, "AUDIO": 209, "IMAGE": 1253}, "turnComplete": true, "t": 63.75}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 64.134}
+{"dir": "in", "out_text": "2\u672c\u6307\u3002", "audio_b64_chars": 4, "t": 64.39}
+{"dir": "in", "audio_b64_chars": 10240, "t": 64.391}
+{"dir": "in", "audio_b64_chars": 15360, "t": 64.392}
+{"dir": "in", "audio_b64_chars": 15360, "t": 64.393}
+{"dir": "in", "audio_b64_chars": 10240, "t": 64.394}
+{"dir": "in", "audio_b64_chars": 5120, "t": 64.395}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 65.136}
+{"dir": "in", "generationComplete": true, "t": 65.27}
+{"dir": "in", "prompt_tokens": 3112, "by_modality": {"TEXT": 1133, "AUDIO": 209, "IMAGE": 1253}, "turnComplete": true, "t": 65.271}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 66.136}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "7ce72bdb3791", "t": 67.137}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 68.136}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 69.142}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 70.142}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 71.143}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 72.142}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "Scan now: count the fingers on the hand in the newest frame.", "t": 72.142}
+{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 3}}], "t": 72.809}
+{"dir": "in", "generationComplete": true, "t": 72.81}
+{"dir": "in", "prompt_tokens": 3271, "by_modality": {"TEXT": 1158, "AUDIO": 237, "IMAGE": 1316}, "turnComplete": true, "t": 72.81}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "3 is recorded. Stop calling report_digit and say the confirmation now.", "t": 72.811}
+{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 72.811}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 73.139}
+{"dir": "in", "out_text": "3\u672c\u6307\u3002", "audio_b64_chars": 4, "t": 73.423}
+{"dir": "in", "audio_b64_chars": 14720, "t": 73.424}
+{"dir": "in", "audio_b64_chars": 7680, "t": 73.426}
+{"dir": "in", "audio_b64_chars": 7680, "t": 73.427}
+{"dir": "in", "audio_b64_chars": 10240, "t": 73.428}
+{"dir": "in", "audio_b64_chars": 7680, "t": 73.433}
+{"dir": "in", "audio_b64_chars": 15360, "t": 73.433}
+{"dir": "in", "audio_b64_chars": 5120, "t": 73.434}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 74.142}
+{"dir": "in", "generationComplete": true, "t": 74.478}
+{"dir": "in", "prompt_tokens": 3316, "by_modality": {"TEXT": 1181, "AUDIO": 237, "IMAGE": 1316}, "turnComplete": true, "t": 74.483}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 75.141}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "84a6aad2d12e", "t": 76.142}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 77.143}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 78.147}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 79.147}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 80.147}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 81.144}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "Scan now: count the fingers on the hand in the newest frame.", "t": 81.145}
+{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 4}}], "t": 81.755}
+{"dir": "in", "generationComplete": true, "t": 81.756}
+{"dir": "in", "prompt_tokens": 3683, "by_modality": {"TEXT": 1206, "AUDIO": 269, "IMAGE": 1582}, "turnComplete": true, "t": 81.757}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "4 is recorded. Stop calling report_digit and say the confirmation now.", "t": 81.757}
+{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 81.758}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 82.146}
+{"dir": "in", "out_text": "4\u672c\u6307\u3002", "audio_b64_chars": 7680, "t": 82.362}
+{"dir": "in", "audio_b64_chars": 12800, "t": 82.363}
+{"dir": "in", "audio_b64_chars": 17920, "t": 82.364}
+{"dir": "in", "audio_b64_chars": 10240, "t": 82.365}
+{"dir": "in", "audio_b64_chars": 7680, "t": 82.365}
+{"dir": "in", "audio_b64_chars": 20480, "t": 82.366}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 83.147}
+{"dir": "in", "generationComplete": true, "t": 83.561}
+{"dir": "in", "prompt_tokens": 3728, "by_modality": {"TEXT": 1229, "AUDIO": 269, "IMAGE": 1582}, "turnComplete": true, "t": 83.562}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 84.146}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "d7c097e6a62c", "t": 85.147}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 86.149}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 87.153}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 88.153}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 89.153}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 90.156}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "Scan now: count the fingers on the hand in the newest frame.", "t": 90.157}
+{"dir": "in", "tool_call": [{"name": "report_digit", "args": {"count": 5}}], "t": 90.768}
+{"dir": "in", "generationComplete": true, "t": 90.77}
+{"dir": "in", "prompt_tokens": 3890, "by_modality": {"TEXT": 1254, "AUDIO": 299, "IMAGE": 1645}, "turnComplete": true, "t": 90.77}
+{"dir": "out", "msg": "realtime_input", "field": "text", "text": "5 is recorded. Stop calling report_digit and say the confirmation now.", "t": 90.771}
+{"dir": "out", "msg": "tool_response", "tool": ["report_digit"], "scheduling": ["SILENT"], "t": 90.771}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 91.151}
+{"dir": "in", "out_text": "5\u672c\u6307\u3002", "audio_b64_chars": 4, "t": 91.445}
+{"dir": "in", "audio_b64_chars": 5760, "t": 91.446}
+{"dir": "in", "audio_b64_chars": 15360, "t": 91.447}
+{"dir": "in", "audio_b64_chars": 20480, "t": 91.448}
+{"dir": "in", "audio_b64_chars": 15360, "t": 91.449}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 92.154}
+{"dir": "in", "generationComplete": true, "t": 92.336}
+{"dir": "in", "prompt_tokens": 3935, "by_modality": {"TEXT": 1277, "AUDIO": 299, "IMAGE": 1645}, "turnComplete": true, "t": 92.337}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 93.152}
+{"dir": "out", "msg": "realtime_input", "field": "video", "mime": "image/jpeg", "sha": "a7470e47cc7a", "t": 94.152}

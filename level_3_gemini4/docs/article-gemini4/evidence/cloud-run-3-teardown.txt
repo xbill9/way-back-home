@@ -1,17 +1,15 @@
-# 2026-12-11T14:12:39-05:00 teardown after the 2026-12-11 runs, project aisprint-491218
+# 2026-12-11T20:27:12-05:00 teardown after the FastAPI 0.168.0 runs, project aisprint-491218
 $ gcloud run services delete biometric-scout-gemini4 --project aisprint-491218 --region us-central1 --quiet
 Deleting [biometric-scout-gemini4]...
-................done.
+...............done.
 Deleted service [biometric-scout-gemini4].
-$ gcloud container images delete gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:d0ab65360a7ad662e99d162a863eb2afab30bb372a950c34aae7493bddba46c8 --force-delete-tags --quiet
+$ gcloud container images delete gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:c17f70f6cde8 --force-delete-tags --quiet
+Digests:
+- gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:c17f70f6cde882c28466e0032a2b947247225c55826c0abdbe29262afe537b9b
   Associated tags:
  - latest
 Deleted [gcr.io/aisprint-491218/biometric-scout-gemini4:latest].
-Deleted [gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:d0ab65360a7ad662e99d162a863eb2afab30bb372a950c34aae7493bddba46c8].
-$ gcloud container images delete gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:7e1c6dee8b8d88530a42f9ffea504170c9682ed390d4b71a4a410c3b849e6934 --force-delete-tags --quiet
-Deleted [gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:7e1c6dee8b8d88530a42f9ffea504170c9682ed390d4b71a4a410c3b849e6934].
-$ gcloud container images delete gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:ed9aa626800dece98c47868f953326afa93ba1c4c850d6421c6bf77eb817fe22 --force-delete-tags --quiet
-Deleted [gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:ed9aa626800dece98c47868f953326afa93ba1c4c850d6421c6bf77eb817fe22].
+Deleted [gcr.io/aisprint-491218/biometric-scout-gemini4@sha256:c17f70f6cde882c28466e0032a2b947247225c55826c0abdbe29262afe537b9b].
 $ gcloud run services list --project aisprint-491218 --region us-central1 --filter metadata.name=biometric-scout-gemini4
 Listed 0 items.
 remaining image tags: 0

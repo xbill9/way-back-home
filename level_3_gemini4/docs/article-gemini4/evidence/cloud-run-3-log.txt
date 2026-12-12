@@ -1,8 +1,12 @@
-# 2026-12-11T14:12:28-05:00 gcloud logging read, revision biometric-scout-gemini4-00003-7kt, project aisprint-491218
-entries: 2516
-severity count: 2495 
-severity count: 12 INFO
-severity count: 9 WARNING
-ERROR or above: 0
-WARNING entries:
-      9 WARNING	https://biometric-scout-gemini4-289270257791.us-central1.run.app/config.json	404
+# 2026-12-11T20:27:03-05:00 gcloud logging read, revision biometric-scout-gemini4-00001-fpp, project aisprint-491218
+entries: 2515
+severity count: (none)=2492 INFO=14 WARNING=9
+WARNING 2026-12-12T01:26:11.531922Z GET https://biometric-scout-gemini4-289270257791.us-central1.run.app/config.json 404
+WARNING 2026-12-12T01:25:23.206247Z GET https://biometric-scout-gemini4-289270257791.us-central1.run.app/config.json 404
+WARNING 2026-12-12T01:24:34.959475Z GET https://biometric-scout-gemini4-289270257791.us-central1.run.app/config.json 404
+WARNING 2026-12-12T01:23:12.216055Z GET https://biometric-scout-gemini4-289270257791.us-central1.run.app/config.json 404
+WARNING 2026-12-12T01:22:23.927818Z GET https://biometric-scout-gemini4-289270257791.us-central1.run.app/config.json 404
+WARNING 2026-12-12T01:21:35.621870Z GET https://biometric-scout-gemini4-289270257791.us-central1.run.app/config.json 404
+WARNING 2026-12-12T01:20:46.045798Z GET https://biometric-scout-gemini4-289270257791.us-central1.run.app/config.json 404
+WARNING 2026-12-12T01:19:58.070873Z GET https://biometric-scout-gemini4-289270257791.us-central1.run.app/config.json 404
+WARNING 2026-12-12T01:19:09.676969Z GET https://biometric-scout-gemini4-289270257791.us-central1.run.app/config.json 404

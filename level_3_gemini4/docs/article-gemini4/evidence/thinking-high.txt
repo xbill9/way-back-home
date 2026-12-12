@@ -1,18 +1,18 @@
-# 2026-12-11T12:22:03-05:00 label=thinking-high rounds=1 scan: defaults env: SCAN_STIMULUS= THINKING_LEVEL=HIGH
+# 2026-12-11T18:32:47-05:00 label=thinking-high rounds=1 scan: defaults env: SCAN_STIMULUS= THINKING_LEVEL=HIGH
 # google-adk==2.16.1 imported from /home/xbill/.pyenv/versions/3.14.7/lib/python3.14/site-packages/google/adk
 # google-genai==3.9.0
-# fastapi==0.167.0
+# fastapi==0.168.0
 # uvicorn==0.56.0
 # websockets==17.4
-  custom              digit 1: OK       reported=1 latency=4.73s  speech=""
-  custom              digit 2: OK       reported=2 latency=2.66s  speech=""
-  custom              digit 3: OK       reported=3 latency=1.95s  speech="checking the count now."
-  custom              digit 4: SILENT   reported=None latency=--     speech="let me scan this. let me try scanning that a"
-  custom              digit 5: OK       reported=5 latency=4.1s   speech="let me assess this hand."
+  custom              digit 1: OK       reported=1 latency=2.1s   speech="let me verify that hand gesture."
+  custom              digit 2: OK       reported=2 latency=1.68s  speech="checking the visual scan. two digits."
+  custom              digit 3: OK       reported=3 latency=1.85s  speech="processing the current frame. three digits."
+  custom              digit 4: OK       reported=4 latency=2.61s  speech="evaluating the live feed."
+  custom              digit 5: OK       reported=5 latency=2.24s  speech="let me analyze the open palm. five digits."
 
 condition               hits     p50    p90         up      down  outcome
 --------------------------------------------------------------------------------------
-custom               4/5 ########..   4.10s  4.73s   129.4kb   56.1kb  1 silent
+custom               5/5 ##########   2.10s  2.61s   129.4kb   81.2kb  clean
 
-mean uplink 129.4 kbit/s, downlink 56.1 kbit/s; video frame 16183 bytes at 1.0 FPS
+mean uplink 129.4 kbit/s, downlink 81.2 kbit/s; video frame 16183 bytes at 1.0 FPS
 wrote docs/article-gemini4/evidence/thinking-high.json

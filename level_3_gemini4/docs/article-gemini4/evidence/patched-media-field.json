@@ -8,18 +8,18 @@
     "wrong": 8,
     "refused": 0,
     "silent": 0,
-    "p50": 0.34,
-    "p90": 0.41,
+    "p50": 0.28,
+    "p90": 0.32,
     "up_kbps": 129.4,
     "video_kbps": 129.4,
     "audio_kbps": 0.0,
-    "down_kbps": 35.2,
+    "down_kbps": 32.7,
     "avg_frame_bytes": 16183,
     "results": [
       {
         "outcome": "wrong",
         "reported": 5,
-        "latency": 0.34,
+        "latency": 0.28,
         "calls": 1,
         "speech": "five digits.",
         "condition": "custom",
@@ -31,7 +31,7 @@
       {
         "outcome": "wrong",
         "reported": 5,
-        "latency": 0.34,
+        "latency": 0.24,
         "calls": 1,
         "speech": "five digits.",
         "condition": "custom",
@@ -43,7 +43,7 @@
       {
         "outcome": "wrong",
         "reported": 5,
-        "latency": 0.39,
+        "latency": 0.29,
         "calls": 1,
         "speech": "five digits.",
         "condition": "custom",
@@ -55,7 +55,7 @@
       {
         "outcome": "wrong",
         "reported": 5,
-        "latency": 0.36,
+        "latency": 0.32,
         "calls": 1,
         "speech": "five digits.",
         "condition": "custom",
@@ -67,7 +67,7 @@
       {
         "outcome": "hit",
         "reported": 5,
-        "latency": 0.32,
+        "latency": 0.27,
         "calls": 1,
         "speech": "five digits.",
         "condition": "custom",
@@ -79,7 +79,7 @@
       {
         "outcome": "wrong",
         "reported": 5,
-        "latency": 0.41,
+        "latency": 0.31,
         "calls": 1,
         "speech": "five digits.",
         "condition": "custom",
@@ -91,7 +91,7 @@
       {
         "outcome": "wrong",
         "reported": 5,
-        "latency": 0.29,
+        "latency": 0.27,
         "calls": 1,
         "speech": "five digits.",
         "condition": "custom",
@@ -103,7 +103,7 @@
       {
         "outcome": "wrong",
         "reported": 5,
-        "latency": 0.27,
+        "latency": 0.26,
         "calls": 1,
         "speech": "five digits.",
         "condition": "custom",
@@ -115,7 +115,7 @@
       {
         "outcome": "wrong",
         "reported": 5,
-        "latency": 0.31,
+        "latency": 0.26,
         "calls": 1,
         "speech": "five digits.",
         "condition": "custom",
@@ -127,7 +127,7 @@
       {
         "outcome": "hit",
         "reported": 5,
-        "latency": 0.36,
+        "latency": 0.29,
         "calls": 1,
         "speech": "five digits.",
         "condition": "custom",

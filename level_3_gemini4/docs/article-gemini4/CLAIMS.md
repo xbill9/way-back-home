@@ -9,6 +9,6 @@ recomputes every statistic into `evidence/stat_audit.json`.
 ## ENV
 - google-adk 2.16.1, 2.16.0, 2.6.3
 - google-genai 3.9.0
-- fastapi 0.167.0
+- fastapi 0.168.0
 - uvicorn 0.56.0
 - websockets 17.4

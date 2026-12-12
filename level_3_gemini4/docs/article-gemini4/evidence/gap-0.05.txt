@@ -1,23 +1,23 @@
-# 2026-12-11T12:22:56-05:00 label=gap-0.05 rounds=2 scan: --stimulus-delay 0.05 env: SCAN_STIMULUS=
+# 2026-12-11T18:35:16-05:00 label=gap-0.05 rounds=2 scan: --stimulus-delay 0.05 env: SCAN_STIMULUS=
 # google-adk==2.16.1 imported from /home/xbill/.pyenv/versions/3.14.7/lib/python3.14/site-packages/google/adk
 # google-genai==3.9.0
-# fastapi==0.167.0
+# fastapi==0.168.0
 # uvicorn==0.56.0
 # websockets==17.4
-  custom              digit 1: WRONG    reported=5 latency=0.28s  speech="one digit."
-  custom              digit 2: WRONG    reported=1 latency=0.58s  speech=""
-  custom              digit 3: SILENT   reported=None latency=--     speech="two digits."
-  custom              digit 4: WRONG    reported=3 latency=0.38s  speech=""
-  custom              digit 5: SILENT   reported=None latency=--     speech="four digits."
-  custom              digit 1: WRONG    reported=5 latency=0.4s   speech=""
-  custom              digit 2: SILENT   reported=None latency=--     speech="one digit."
-  custom              digit 3: WRONG    reported=2 latency=0.65s  speech=""
-  custom              digit 4: SILENT   reported=None latency=--     speech="three digits."
-  custom              digit 5: WRONG    reported=4 latency=0.59s  speech=""
+  custom              digit 1: REFUSED  reported=None latency=--     speech="i cannot detect a hand. stabilize hand."
+  custom              digit 2: WRONG    reported=1 latency=0.62s  speech="one digit."
+  custom              digit 3: WRONG    reported=2 latency=0.86s  speech="two digits."
+  custom              digit 4: WRONG    reported=3 latency=0.53s  speech="three digits."
+  custom              digit 5: WRONG    reported=4 latency=0.63s  speech="four digits."
+  custom              digit 1: WRONG    reported=5 latency=0.64s  speech="five digits."
+  custom              digit 2: WRONG    reported=1 latency=0.66s  speech="two digits."
+  custom              digit 3: WRONG    reported=2 latency=0.59s  speech="three digits."
+  custom              digit 4: WRONG    reported=3 latency=0.66s  speech="four digits."
+  custom              digit 5: WRONG    reported=4 latency=0.65s  speech="five digits."
 
 condition               hits     p50    p90         up      down  outcome
 --------------------------------------------------------------------------------------
-custom               0/10 ..........   0.58s  0.65s   129.4kb   17.2kb  6 wrong, 4 silent
+custom               0/10 ..........   0.64s  0.86s   129.4kb   35.0kb  9 wrong, 1 refused
 
-mean uplink 129.4 kbit/s, downlink 17.2 kbit/s; video frame 16183 bytes at 1.0 FPS
+mean uplink 129.4 kbit/s, downlink 35.0 kbit/s; video frame 16183 bytes at 1.0 FPS
 wrote docs/article-gemini4/evidence/gap-0.05.json

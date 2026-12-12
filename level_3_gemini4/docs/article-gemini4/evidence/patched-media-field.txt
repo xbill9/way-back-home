@@ -1,24 +1,23 @@
-# 2026-12-11T12:12:55-05:00 label=patched-media-field rounds=2 scan: defaults env: PYTHONPATH=/tmp/claude-1000/s/298056587346/scratchpad/adk-2160 SCAN_STIMULUS= WIRE_FORCE_VIDEO=media
-# google-adk==2.16.0 imported from /tmp/claude-1000/s/298056587346/scratchpad/adk-2160/google/adk
+# 2026-12-11T19:40:20-05:00 label=patched-media-field rounds=2 scan: defaults env: PYTHONPATH=/home/xbill/.cache/g4-article/adk-2160:/home/xbill/.cache/g4-article/patch SCAN_STIMULUS= WIRE_FORCE_VIDEO=media
+# google-adk==2.16.0 imported from /home/xbill/.cache/g4-article/adk-2160/google/adk
 # google-genai==3.9.0
-# fastapi==0.167.0
+# fastapi==0.168.0
 # uvicorn==0.56.0
 # websockets==17.4
-  custom              digit 1: WRONG    reported=5 latency=0.34s  speech="five digits."
-  custom              digit 2: WRONG    reported=5 latency=0.34s  speech="five digits."
-  custom              digit 3: WRONG    reported=5 latency=0.39s  speech="five digits."
-  custom              digit 4: WRONG    reported=5 latency=0.36s  speech="five digits."
-  custom              digit 5: OK       reported=5 latency=0.32s  speech="five digits."
-  custom              digit 1: WRONG    reported=5 latency=0.41s  speech="five digits."
-  custom              digit 2: WRONG    reported=5 latency=0.29s  speech="five digits."
-  custom              digit 3: WRONG    reported=5 latency=0.27s  speech="five digits."
-  custom              digit 4: WRONG    reported=5 latency=0.31s  speech="five digits."
-  custom              digit 5: OK       reported=5 latency=0.36s  speech="five digits."
+  custom              digit 1: WRONG    reported=5 latency=0.28s  speech="five digits."
+  custom              digit 2: WRONG    reported=5 latency=0.24s  speech="five digits."
+  custom              digit 3: WRONG    reported=5 latency=0.29s  speech="five digits."
+  custom              digit 4: WRONG    reported=5 latency=0.32s  speech="five digits."
+  custom              digit 5: OK       reported=5 latency=0.27s  speech="five digits."
+  custom              digit 1: WRONG    reported=5 latency=0.31s  speech="five digits."
+  custom              digit 2: WRONG    reported=5 latency=0.27s  speech="five digits."
+  custom              digit 3: WRONG    reported=5 latency=0.26s  speech="five digits."
+  custom              digit 4: WRONG    reported=5 latency=0.26s  speech="five digits."
+  custom              digit 5: OK       reported=5 latency=0.29s  speech="five digits."
 
 condition               hits     p50    p90         up      down  outcome
 --------------------------------------------------------------------------------------
-custom               2/10 ##........   0.34s  0.41s   129.4kb   35.2kb  8 wrong
+custom               2/10 ##........   0.28s  0.32s   129.4kb   32.7kb  8 wrong
 
-mean uplink 129.4 kbit/s, downlink 35.2 kbit/s; video frame 16183 bytes at 1.0 FPS
+mean uplink 129.4 kbit/s, downlink 32.7 kbit/s; video frame 16183 bytes at 1.0 FPS
 wrote docs/article-gemini4/evidence/patched-media-field.json
-# post-run version check run by hand at 2026-12-11T12:15:30-05:00 because the script was interrupted after the scan: match

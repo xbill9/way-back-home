@@ -8,18 +8,18 @@
     "wrong": 0,
     "refused": 0,
     "silent": 0,
-    "p50": 0.68,
-    "p90": 0.8,
+    "p50": 0.58,
+    "p90": 0.66,
     "up_kbps": 129.4,
     "video_kbps": 129.4,
     "audio_kbps": 0.0,
-    "down_kbps": 28.1,
+    "down_kbps": 29.0,
     "avg_frame_bytes": 16183,
     "results": [
       {
         "outcome": "hit",
         "reported": 1,
-        "latency": 0.45,
+        "latency": 0.57,
         "calls": 1,
         "speech": "1\u672c\u3002",
         "condition": "custom",
@@ -31,7 +31,7 @@
       {
         "outcome": "hit",
         "reported": 2,
-        "latency": 0.74,
+        "latency": 0.58,
         "calls": 1,
         "speech": "2\u672c\u3002",
         "condition": "custom",
@@ -43,7 +43,7 @@
       {
         "outcome": "hit",
         "reported": 3,
-        "latency": 0.53,
+        "latency": 0.41,
         "calls": 1,
         "speech": "3\u672c\u3002",
         "condition": "custom",
@@ -55,7 +55,7 @@
       {
         "outcome": "hit",
         "reported": 4,
-        "latency": 0.59,
+        "latency": 0.6,
         "calls": 1,
         "speech": "4\u672c\u3002",
         "condition": "custom",
@@ -67,7 +67,7 @@
       {
         "outcome": "hit",
         "reported": 5,
-        "latency": 0.41,
+        "latency": 0.59,
         "calls": 1,
         "speech": "5\u672c\u3002",
         "condition": "custom",
@@ -79,7 +79,7 @@
       {
         "outcome": "hit",
         "reported": 1,
-        "latency": 0.65,
+        "latency": 0.56,
         "calls": 1,
         "speech": "1\u672c\u3002",
         "condition": "custom",
@@ -91,7 +91,7 @@
       {
         "outcome": "hit",
         "reported": 2,
-        "latency": 0.71,
+        "latency": 0.62,
         "calls": 1,
         "speech": "2\u672c\u3002",
         "condition": "custom",
@@ -103,7 +103,7 @@
       {
         "outcome": "hit",
         "reported": 3,
-        "latency": 0.69,
+        "latency": 0.58,
         "calls": 1,
         "speech": "3\u672c\u3002",
         "condition": "custom",
@@ -115,7 +115,7 @@
       {
         "outcome": "hit",
         "reported": 4,
-        "latency": 0.8,
+        "latency": 0.66,
         "calls": 1,
         "speech": "4\u672c\u3002",
         "condition": "custom",
@@ -127,7 +127,7 @@
       {
         "outcome": "hit",
         "reported": 5,
-        "latency": 0.68,
+        "latency": 0.57,
         "calls": 1,
         "speech": "5\u672c\u3002",
         "condition": "custom",

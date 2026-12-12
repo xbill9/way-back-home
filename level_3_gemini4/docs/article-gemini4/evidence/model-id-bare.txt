@@ -1,21 +1,24 @@
-# 2026-12-11T13:02:31-05:00 model id test 'bare' (copy of the backend at 94cf930 with live_models.py: bare gemini-4-live string handed to Agent)
-# agent model='gemini-4-live'; google-adk==2.16.1 google-genai==3.9.0 fastapi==0.167.0 websockets==17.4
-  custom              digit 1: OK       reported=1 latency=0.4s   speech="one digit."
-  custom              digit 2: OK       reported=2 latency=0.41s  speech="two digits."
-  custom              digit 3: OK       reported=3 latency=0.53s  speech="three digits."
-  custom              digit 4: OK       reported=4 latency=0.68s  speech="four digits."
-  custom              digit 5: OK       reported=5 latency=0.7s   speech=""
-  custom              digit 1: OK       reported=1 latency=0.65s  speech="five  one digit."
-  custom              digit 2: OK       reported=2 latency=0.68s  speech="two digits."
-  custom              digit 3: OK       reported=3 latency=0.67s  speech="three digits."
-  custom              digit 4: OK       reported=4 latency=0.67s  speech="four digits."
-  custom              digit 5: OK       reported=5 latency=0.72s  speech="five digits."
+# 2026-12-11T19:41:57-05:00 label=model-id-bare rounds=2 scan: defaults env: 
+# agent model='gemini-4-live' (from the app as committed)
+# google-adk==2.16.1 imported from /home/xbill/.pyenv/versions/3.14.7/lib/python3.14/site-packages/google/adk
+# google-genai==3.9.0
+# fastapi==0.168.0
+# uvicorn==0.56.0
+# websockets==17.4
+  custom              digit 1: OK       reported=1 latency=0.42s  speech="one digit."
+  custom              digit 2: OK       reported=2 latency=0.54s  speech="two digits."
+  custom              digit 3: OK       reported=3 latency=0.66s  speech="three digits."
+  custom              digit 4: OK       reported=4 latency=0.55s  speech="four digits."
+  custom              digit 5: OK       reported=5 latency=0.51s  speech="five digits."
+  custom              digit 1: OK       reported=1 latency=0.52s  speech="one digit."
+  custom              digit 2: OK       reported=2 latency=0.74s  speech="two digits."
+  custom              digit 3: OK       reported=3 latency=0.56s  speech="three digits."
+  custom              digit 4: OK       reported=4 latency=0.61s  speech="four digits."
+  custom              digit 5: OK       reported=5 latency=0.52s  speech="five digits."
 
 condition               hits     p50    p90         up      down  outcome
 --------------------------------------------------------------------------------------
-custom               10/10 ##########   0.67s  0.72s   129.4kb   32.8kb  clean
+custom               10/10 ##########   0.55s  0.74s   129.4kb   30.7kb  clean
 
-mean uplink 129.4 kbit/s, downlink 32.8 kbit/s; video frame 16183 bytes at 1.0 FPS
-wrote /home/xbill/way-back-home/level_3_gemini4/docs/article-gemini4/evidence/model-id-bare.json
-# setup message model field: 
-# IMAGE tokens at end: "IMAGE": 1645
+mean uplink 129.4 kbit/s, downlink 30.7 kbit/s; video frame 16183 bytes at 1.0 FPS
+wrote docs/article-gemini4/evidence/model-id-bare.json

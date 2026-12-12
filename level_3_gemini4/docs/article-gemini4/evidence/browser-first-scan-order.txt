@@ -1,0 +1,14 @@
+# 2026-12-11T19:56:29-05:00 computed from browser-first-scan.wire.jsonl (old client, fastapi 0.168.0): for each 'scan', the ms from the text leaving the server to each of the next two frames
+scan at   24.70s  next two frames after it: +11 ms, +127 ms
+scan at   32.40s  next two frames after it: +9 ms, +126 ms
+scan at   40.11s  next two frames after it: +19 ms, +136 ms
+scan at   47.81s  next two frames after it: +19 ms, +135 ms
+scan at   75.52s  next two frames after it: +12 ms, +127 ms
+scan at   83.22s  next two frames after it: +6 ms, +136 ms
+scan at   90.92s  next two frames after it: +20 ms, +135 ms
+scan at   98.62s  next two frames after it: +21 ms, +136 ms
+scan at  127.76s  next two frames after it: +17 ms, +150 ms
+scan at  135.47s  next two frames after it: +95 ms, +125 ms
+scan at  143.17s  next two frames after it: +44 ms, +194 ms
+scan at  150.88s  next two frames after it: +17 ms, +135 ms
+scans: 12; 'scan' left ahead of both its frames every time, by 6 to 95 ms before the first
