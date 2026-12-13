@@ -30,6 +30,7 @@ advocu-devto-gemini4-live-adk216-cover.webp (1200x675 WebP, 64 KB, from builder-
 
 ---
 draft id: 6b1ed40682b62829ad054719
+submitted: 2026-12-13, with the WebP cover; Activities 426 -> 427
 
 The draft is in app.advocu.com -> My activities -> Drafts. The API has no
 image field and no submit: open the draft, attach the cover on step 2,
