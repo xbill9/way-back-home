@@ -1,0 +1,11 @@
+Gemini 4 Live needs ADK 2.16.1 or later. On ADK 2.16.0 the agent connects, answers and calls its tools while the model never sees a camera frame, and the scanner gets 2 of 10 counts right. On ADK 2.16.1 the same agent, passed the bare string Agent(model="gemini-4-live") with no monkey patch, gets 10 of 10.
+
+The reason is a name check. ADK 2.6.3 and 2.16.0 recognise a current Live model by a name starting with gemini-3., so they drive gemini-4-live as a legacy model and send its camera frames in mediaChunks, a field Gemini 4 Live accepts and never shows the model. ADK 2.16.1 widens the check to every Gemini 3-or-later Live model, sends frames as video, removes proactive_audio from the connect config for Gemini 4, and lets a Gemini 4 Live session take context updates.
+
+Gemini 4 Live is a single Live endpoint, gemini-4-live. The previews came as a family of names: Gemini 2.5 Flash Native Audio, Gemini 3.1 Flash Live Preview, and Gemini 3.8 Live beside a separate Extended Thinking model, both of which Gemini 4 Live replaces. It keeps the token limits of Gemini 3.1 Flash Live and its refusals of TEXT output and affective dialog. Three things change for an agent: an explicit proactive_audio=False closes the session, thinking above MINIMAL refuses tool response scheduling, and a BLOCKING tool result makes the model call the tool again. It also holds 1,645 image tokens for 90 camera frames where Gemini 3.1 Flash Live holds 10,710, and answers a scan in a median 0.645 s against 0.61 s.
+
+Dev.to is here: https://dev.to/gde/gemini-4-live-models-and-adk-agents-what-changed-npc
+
+Medium is here: https://medium.com/@xbill999/gemini-4-live-models-and-adk-agents-what-changed-0f0bc162c056
+
+Substack is here: https://xbill9.substack.com/p/gemini-4-live-models-and-adk-agents
