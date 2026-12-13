@@ -6,4 +6,4 @@ medium = https://medium.com/@xbill999/gemini-4-live-models-and-adk-agents-what-c
 substack = https://xbill9.substack.com/p/gemini-4-live-models-and-adk-agents
 linkedin-article = https://www.linkedin.com/pulse/gemini-4-live-models-adk-agents-what-changed-william-mclean-lfs0c/
 repo = https://github.com/xbill9/way-back-home/tree/main/level_3_gemini4
-linkedin = PENDING
+linkedin = https://www.linkedin.com/feed/update/urn:li:activity:7537929463515475968/
