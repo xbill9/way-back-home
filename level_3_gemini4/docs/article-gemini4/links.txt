@@ -1,0 +1,9 @@
+# Destination URLs for the LinkedIn post. Keys are make-linkedin.py's fixed set.
+devto-gde = https://dev.to/gde/gemini-4-live-models-and-adk-agents-what-changed-npc
+devto-aws = SKIP
+builder = SKIP
+medium = PENDING
+substack = PENDING
+linkedin-article = PENDING
+repo = https://github.com/xbill9/way-back-home/tree/main/level_3_gemini4
+linkedin = PENDING

@@ -337,16 +337,16 @@ Each setting below opens one session directly through google-genai 3.9.0 on `v1b
 
 | Setting | Gemini 3.1 Flash Live | Gemini 4 Live |
 |---|---|---|
-| `AUDIO` response modality | ✅ | ✅ |
+| `AUDIO` response modality | ✅ accepted | ✅ accepted |
 | `TEXT` response modality | ❌ 1007 | ❌ 1007 |
-| `proactive_audio=False` | ✅ | ❌ 1007 |
-| `proactive_audio=True` | ✅ | ✅ |
+| `proactive_audio=False` | ✅ accepted | ❌ 1007 |
+| `proactive_audio=True` | ✅ accepted | ✅ accepted |
 | `enable_affective_dialog=True` | ❌ 1007 | ❌ 1007 |
-| `thinking_level` `MINIMAL` / `HIGH` | ✅ | ✅ |
-| Tool, `BLOCKING` or `NON_BLOCKING` | ✅ | ✅ |
-| `MINIMAL` + tool response `SILENT` | ✅ | ✅ |
-| `HIGH` + tool response `SILENT` | ✅ | ❌ 1007 |
-| Voice `Charon` | ✅ | ✅ |
+| `thinking_level` `MINIMAL` / `HIGH` | ✅ accepted | ✅ accepted |
+| Tool, `BLOCKING` or `NON_BLOCKING` | ✅ accepted | ✅ accepted |
+| `MINIMAL` + tool response `SILENT` | ✅ accepted | ✅ accepted |
+| `HIGH` + tool response `SILENT` | ✅ accepted | ❌ 1007 |
+| Voice `Charon` | ✅ accepted | ✅ accepted |
 
 The refusals, verbatim:
 
